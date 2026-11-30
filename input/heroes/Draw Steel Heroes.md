@@ -18838,7 +18838,7 @@ Six types of perks are available to your character. Five of those types reflect 
 
 Whenever a feature allows you to gain a perk, that feature tells you which type of perk to choose.
 
-<!-- @type: feature-group | @id: crafting-perks -->
+<!-- @type: feature-group | @id: crafting-perks | @perk-group: Crafting -->
 ### Crafting Perks
 
 This section presents crafting perks in alphabetical order.
@@ -18879,7 +18879,7 @@ On any day when you don't take a [respite](scc.v1:mcdm.heroes.v1/rule.resource/r
 >
 > For example, can a hero catch a falling ally if they don't have the I've Got You perk? A Director can absolutely allow it, but might decide that the hero needs to succeed on a [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test) to accomplish the task, using a main action or maneuver to prepare for it. Being able to catch an ally automatically as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) is what the perk gets you!
 
-<!-- @type: feature-group | @id: exploration-perks -->
+<!-- @type: feature-group | @id: exploration-perks | @perk-group: Exploration -->
 ### Exploration Perks
 
 This section presents exploration perks in alphabetical order.
@@ -18934,7 +18934,7 @@ When you take your first [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) during a
 
 When you make a [test](scc.v1:mcdm.heroes.v1/rule.test/test) using a skill from the [exploration skill group](scc.v1:mcdm.heroes.v1/skill.group/exploration) and at least one of the d10s rolled is a 1, you can reroll one d10. You can use this perk only once per [test](scc.v1:mcdm.heroes.v1/rule.test/test).
 
-<!-- @type: feature-group | @id: interpersonal-perks -->
+<!-- @type: feature-group | @id: interpersonal-perks | @perk-group: Interpersonal -->
 ### Interpersonal Perks
 
 This section presents interpersonal perks in alphabetical order.
@@ -18989,7 +18989,7 @@ Whenever you succeed on a [Presence](scc.v1:mcdm.heroes.v1/rule.character/presen
 
 Whenever you make a [test](scc.v1:mcdm.heroes.v1/rule.test/test) to read a person and obtain a tier 3 outcome, you notice several tells that give away their true feelings. Any [test](scc.v1:mcdm.heroes.v1/rule.test/test) you make to read that person in the future gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge).
 
-<!-- @type: feature-group | @id: intrigue-perks -->
+<!-- @type: feature-group | @id: intrigue-perks | @perk-group: Intrigue -->
 ### Intrigue Perks
 
 This section presents intrigue perks in alphabetical order.
@@ -19024,7 +19024,7 @@ You can don or remove a disguise as part of any [test](scc.v1:mcdm.heroes.v1/rul
 
 You gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to escape bonds. Given 1 uninterrupted minute, you can escape any mundane bonds without making a [test](scc.v1:mcdm.heroes.v1/rule.test/test). Additionally, it's not immediately obvious when you've escaped bonds until you do something that makes it clear you have done so (cast them off, use an ability that harms one or more creatures, and so forth).
 
-<!-- @type: feature-group | @id: lore-perks -->
+<!-- @type: feature-group | @id: lore-perks | @perk-group: Lore -->
 ### Lore Perks
 
 This section presents lore perks in alphabetical order.
@@ -19075,7 +19075,7 @@ You are a leading expert on a particular subject. Choose one skill you have from
 
 On any day when you don't take a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can spend 1 uninterrupted hour working on a [research project](scc.v1:mcdm.heroes.v1/rule.downtime/research-project) using a skill you have from the [lore skill group](scc.v1:mcdm.heroes.v1/skill.group/lore). If you do so, you gain 1d10 [project points](scc.v1:mcdm.heroes.v1/rule.downtime/project-points) toward that project.
 
-<!-- @type: feature-group | @id: supernatural-perks -->
+<!-- @type: feature-group | @id: supernatural-perks | @perk-group: Supernatural -->
 ### Supernatural Perks
 
 This section presents [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) perks in alphabetical order.

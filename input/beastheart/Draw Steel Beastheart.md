@@ -2760,12 +2760,12 @@ The following perks can be taken only by beastheart characters.
 
 This section presents exploration perks in alphabetical order.
 
-<!-- @type: perk | @id: born-tracker -->
+<!-- @type: perk | @id: born-tracker | @perk-group: Exploration -->
 ### Born Tracker
 
 You and your companion gain an edge on tests made to track creatures, find your way, or search for hidden creatures.
 
-<!-- @type: perk | @id: ride-along -->
+<!-- @type: perk | @id: ride-along | @perk-group: Exploration -->
 ### Ride Along
 
 Your bond with your companion has permeated your very soul; you are just as much beast as you are beastheart. You can leave behind your mortal body and join your consciousness to that of your companion. You have the following ability.
@@ -2786,7 +2786,7 @@ Your bond with your companion has permeated your very soul; you are just as much
 >
 > While you are riding along, you can't act except to spend a free maneuver to regain your body. You also regain your body if your companion dies or chooses to eject you. When you regain your body, you reappear in a space adjacent to your companion.
 
-<!-- @type: perk | @id: wild-rumpus -->
+<!-- @type: perk | @id: wild-rumpus | @perk-group: Exploration -->
 ### Wild Rumpus
 
 You have the following ability.
@@ -2801,7 +2801,7 @@ You have the following ability.
 >
 > **Effect:** For one minute or until you or your companion takes damage, you and your companion gain each other's movement types in addition to your own. You and your companion both use your speed or your companion's speed, whichever is higher. Each additional time you use this ability after the first, you take damage equal to your level until you finish a respite or gain 1 or more Victories. This damage can't be reduced in any way and doesn't end this ability's effect.
 
-<!-- @type: perk | @id: wilds-explorer -->
+<!-- @type: perk | @id: wilds-explorer | @perk-group: Exploration -->
 ### Wilds Explorer
 
 You and your companion gain an edge on tests made to overcome environmental cold, heat, weather, unsteady ground, or challenging terrain. During your turn, you and your companion can ignore the first square of [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) you each enter.
@@ -2810,7 +2810,7 @@ You and your companion gain an edge on tests made to overcome environmental cold
 
 This section presents an intrigue perk.
 
-<!-- @type: perk | @id: trained-thief -->
+<!-- @type: perk | @id: trained-thief | @perk-group: Intrigue -->
 ### Trained Thief
 
 You have the Conceal Object or Pick Pocket skill. Your companion can make a test using that skill as a maneuver.
@@ -2819,17 +2819,17 @@ You have the Conceal Object or Pick Pocket skill. Your companion can make a test
 
 This section presents interpersonal perks in alphabetical order.
 
-<!-- @type: perk | @id: people-sense -->
+<!-- @type: perk | @id: people-sense | @perk-group: Interpersonal -->
 ### People Sense
 
 Whenever you or your companion makes a test to determine a creature's motives, emotions, or body language while within 5 squares of each other, your partner can make the same test as a free triggered action. You both use the higher result.
 
-<!-- @type: perk | @id: voice-of-the-wild -->
+<!-- @type: perk | @id: voice-of-the-wild | @perk-group: Interpersonal -->
 ### Voice of the Wild
 
 Your companion can speak any language you can speak.
 
-<!-- @type: perk | @id: you-can-pet-them-theyre-friendly -->
+<!-- @type: perk | @id: you-can-pet-them-theyre-friendly | @perk-group: Interpersonal -->
 ### You Can Pet Them, They're Friendly
 
 Whenever you make a Presence test to interact with a creature while you are within 5 squares of your companion, you can use your companion's Presence instead of your own.

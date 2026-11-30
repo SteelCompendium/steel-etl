@@ -52,6 +52,7 @@ HTML comments placed immediately before a heading. The annotation applies to tha
 | `@keywords` | Keyword list override | When parser can't extract from content |
 | `@level` | Feature level | On `feature-group` containers |
 | `@echelon` | Echelon (`1`–`4`) inherited by children via context | On `treasure-group` containers and the `N-echelon-titles` `feature-group`s (child titles read it into `echelon` frontmatter) |
+| `@perk-group` | Perk group (`Crafting`, `Exploration`, `Interpersonal`, `Intrigue`, `Lore`, `Supernatural`), written to `perk_group` | On the `<group>-perks` `feature-group`s (child perks inherit it via context), or on a single `perk` whose group heading is unannotated (Beastheart) |
 | `@subtype` | Classification hint | `signature`, `heroic`, `triggered` |
 | `@trigger` | Trigger condition override | Only when parser can't extract trigger from body text |
 | `@note` | Free-text note | Metadata-only, no parser runs |
