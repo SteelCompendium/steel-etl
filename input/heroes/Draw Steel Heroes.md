@@ -19233,17 +19233,17 @@ Complications are presented in alphabetical order.
 | 23   | [Dragon Dreams](scc.v1:mcdm.heroes.v1/complication/dragon-dreams)                      | 73   | [Searching for a Cure](scc.v1:mcdm.heroes.v1/complication/searching-for-a-cure)       |
 | 24   | [Elemental Inside](scc.v1:mcdm.heroes.v1/complication/elemental-inside)                   | 74   | [Secret Identity](scc.v1:mcdm.heroes.v1/complication/secret-identity)            |
 | 25   | [Evanesceria](scc.v1:mcdm.heroes.v1/complication/evanesceria)                        | 75   | [Secret Twin](scc.v1:mcdm.heroes.v1/complication/secret-twin)                |
-| 26   | [Exile](scc.v1:mcdm.heroes.v1/complication/exile)                              | 76   | Self-Taught                |
+| 26   | [Exile](scc.v1:mcdm.heroes.v1/complication/exile)                              | 76   | [Self-Taught](scc.v1:mcdm.heroes.v1/complication/self-taught) |
 | 27   | [Fallen Immortal](scc.v1:mcdm.heroes.v1/complication/fallen-immortal)                    | 77   | [Sewer Folk](scc.v1:mcdm.heroes.v1/complication/sewer-folk)                 |
 | 28   | [Famous Relative](scc.v1:mcdm.heroes.v1/complication/famous-relative)                    | 78   | [Shadow Born](scc.v1:mcdm.heroes.v1/complication/shadow-born)                |
 | 29   | [Feytouched](scc.v1:mcdm.heroes.v1/complication/feytouched)                         | 79   | [Shared Spirit](scc.v1:mcdm.heroes.v1/complication/shared-spirit)              |
 | 30   | [Fiery Ideal](scc.v1:mcdm.heroes.v1/complication/fiery-ideal)                        | 80   | [Shattered Legacy](scc.v1:mcdm.heroes.v1/complication/shattered-legacy)           |
 | 31   | [Fire and Chaos](scc.v1:mcdm.heroes.v1/complication/fire-and-chaos)                     | 81   | [Shipwrecked](scc.v1:mcdm.heroes.v1/complication/shipwrecked)                |
-| 32   | [Following in the Footsteps](scc.v1:mcdm.heroes.v1/complication/following-in-the-footsteps)         | 82   | Sibling's Shield           |
+| 32   | [Following in the Footsteps](scc.v1:mcdm.heroes.v1/complication/following-in-the-footsteps)         | 82   | [Sibling's Shield](scc.v1:mcdm.heroes.v1/complication/siblings-shield) |
 | 33   | [Forbidden Romance](scc.v1:mcdm.heroes.v1/complication/forbidden-romance)                  | 83   | [Silent Sentinel](scc.v1:mcdm.heroes.v1/complication/silent-sentinel)            |
 | 34   | [Frostheart](scc.v1:mcdm.heroes.v1/complication/frostheart)                         | 84   | [Slight Case of Lycanthropy](scc.v1:mcdm.heroes.v1/complication/slight-case-of-lycanthropy) |
 | 35   | [Getting Too Old for This](scc.v1:mcdm.heroes.v1/complication/getting-too-old-for-this)           | 85   | [Stolen Face](scc.v1:mcdm.heroes.v1/complication/stolen-face)                |
-| 36   | Gnoll-Mauled                       | 86   | [Strange Inheritance](scc.v1:mcdm.heroes.v1/complication/strange-inheritance)        |
+| 36   | [Gnoll-Mauled](scc.v1:mcdm.heroes.v1/complication/gnoll-mauled) | 86   | [Strange Inheritance](scc.v1:mcdm.heroes.v1/complication/strange-inheritance)        |
 | 37   | [Greening](scc.v1:mcdm.heroes.v1/complication/greening)                           | 87   | [Stripped of Rank](scc.v1:mcdm.heroes.v1/complication/stripped-of-rank)           |
 | 38   | [Grifter](scc.v1:mcdm.heroes.v1/complication/grifter)                            | 88   | [Thrill Seeker](scc.v1:mcdm.heroes.v1/complication/thrill-seeker)              |
 | 39   | [Grounded](scc.v1:mcdm.heroes.v1/complication/grounded)                           | 89   | [Vampire Scion](scc.v1:mcdm.heroes.v1/complication/vampire-scion)              |
@@ -19298,7 +19298,7 @@ Complications are presented in alphabetical order.
 | 33   | [Forbidden Romance](scc.v1:mcdm.heroes.v1/complication/forbidden-romance)                  |
 | 34   | [Frostheart](scc.v1:mcdm.heroes.v1/complication/frostheart)                         |
 | 35   | [Getting Too Old for This](scc.v1:mcdm.heroes.v1/complication/getting-too-old-for-this)           |
-| 36   | Gnoll-Mauled                       |
+| 36   | [Gnoll-Mauled](scc.v1:mcdm.heroes.v1/complication/gnoll-mauled) |
 | 37   | [Greening](scc.v1:mcdm.heroes.v1/complication/greening)                           |
 | 38   | [Grifter](scc.v1:mcdm.heroes.v1/complication/grifter)                            |
 | 39   | [Grounded](scc.v1:mcdm.heroes.v1/complication/grounded)                           |
@@ -19338,13 +19338,13 @@ Complications are presented in alphabetical order.
 | 73   | [Searching for a Cure](scc.v1:mcdm.heroes.v1/complication/searching-for-a-cure)               |
 | 74   | [Secret Identity](scc.v1:mcdm.heroes.v1/complication/secret-identity)                    |
 | 75   | [Secret Twin](scc.v1:mcdm.heroes.v1/complication/secret-twin)                        |
-| 76   | Self-Taught                        |
+| 76   | [Self-Taught](scc.v1:mcdm.heroes.v1/complication/self-taught) |
 | 77   | [Sewer Folk](scc.v1:mcdm.heroes.v1/complication/sewer-folk)                         |
 | 78   | [Shadow Born](scc.v1:mcdm.heroes.v1/complication/shadow-born)                        |
 | 79   | [Shared Spirit](scc.v1:mcdm.heroes.v1/complication/shared-spirit)                      |
 | 80   | [Shattered Legacy](scc.v1:mcdm.heroes.v1/complication/shattered-legacy)                   |
 | 81   | [Shipwrecked](scc.v1:mcdm.heroes.v1/complication/shipwrecked)                        |
-| 82   | Sibling's Shield                   |
+| 82   | [Sibling's Shield](scc.v1:mcdm.heroes.v1/complication/siblings-shield) |
 | 83   | [Silent Sentinel](scc.v1:mcdm.heroes.v1/complication/silent-sentinel)                    |
 | 84   | [Slight Case of Lycanthropy](scc.v1:mcdm.heroes.v1/complication/slight-case-of-lycanthropy)         |
 | 85   | [Stolen Face](scc.v1:mcdm.heroes.v1/complication/stolen-face)                        |
