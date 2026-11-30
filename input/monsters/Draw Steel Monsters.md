@@ -336,7 +336,7 @@ Unless otherwise specified, a creature or object summoned into a combat encounte
 
 #### Creatures Who Heal Via Damage
 
-Some creatures have abilities that deal damage and allow the creautre using the ability to regain Stamina equal to the damage dealt. Unless otherwise specified, if this ability deals damage to multiple targets, the creature only regains Stamina equal to one instance of the damage, not the total damage dealt to all targets.
+Some creatures have abilities that deal damage and allow the creature using the ability to regain Stamina equal to the damage dealt. Unless otherwise specified, if this ability deals damage to multiple targets, the creature only regains Stamina equal to one instance of the damage, not the total damage dealt to all targets.
 
 <!-- @type: monster-group | @category: noncombatant -->
 #### Harmless Creatures
@@ -8830,7 +8830,7 @@ At the start of any high elf's turn, you can spend [Malice](scc.v1:mcdm.monsters
 > |-------------|-------------:|
 > | **📏 Self** |  **🎯 Self** |
 >
-> **Effect:** The zephyr [flies](scc.v1:mcdm.heroes.v1/movement/fly) up to their speed. If they don't end this movment on solid ground, they are [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+> **Effect:** The zephyr [flies](scc.v1:mcdm.heroes.v1/movement/fly) up to their speed. If they don't end this movement on solid ground, they are [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 > ⭐️ **Like the Wind**
 >
@@ -9452,7 +9452,7 @@ At the start of any shadow elf's turn, you can spend [Malice](scc.v1:mcdm.monste
 
 When under order of the Shadow Queen, shadow elf missions outside of Equinox are usually short, dangerous, and targeted. They rarely last more than a week or two, and the force often appears in Orden not far from their target. Mission goals trend towards the nefarious—kidnapping, assassination, theft, and general skullduggery are the order of the day.
 
-However, not every shadow elf force is affiliate d wit h th queen. Some are exiled rebels plotting their return, others independent groups searching for lost magic to restore their world, and yet others have left Equinox permanently to seek new lives in the caverns and deep woods of Orden. No matter their affiliation, these groups will brook no attempts to thwart their goals and are all deadly warriors.
+However, not every shadow elf force is affiliated with the queen. Some are exiled rebels plotting their return, others independent groups searching for lost magic to restore their world, and yet others have left Equinox permanently to seek new lives in the caverns and deep woods of Orden. No matter their affiliation, these groups will brook no attempts to thwart their goals and are all deadly warriors.
 
 **Shadow Elf Sample Encounters**
 
@@ -10162,7 +10162,7 @@ Wode elves are highly mobile and adept at hindering their enemies. A common tact
 
 > ⭐️ **Sure-Footed**
 >
-> The wodenelg ignores [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) and doesn't provoke oppotunity attacks by moving.
+> The wodenelg ignores [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) and doesn't provoke opportunity attacks by moving.
 
 > 👤 **Where I End the Woods Begin (3 [Malice](scc.v1:mcdm.monsters.v1/rule.monster/malice))**
 >
@@ -21017,7 +21017,7 @@ The deadliest of undead creatures can be placed into one of two categories: terr
 
 ### Bonecage
 
-The weakness of many undead minions means that necromancers at war often find themselves shy of corpses when their forces lose more numbers than they slay. The bonecage offers a horrifi c solutio n t o thi problem. This hulking creature made from giants' bones is structured like a massive cage that they can cram dead and near-dead corpses into. Trawling the scenes of great battles, the bonecage fills themself with the fallen, stealing them away for ill purposes. Of course, when no mass casualty site presents itself, the bonecage is more than capable of making corpses of their own.
+The weakness of many undead minions means that necromancers at war often find themselves shy of corpses when their forces lose more numbers than they slay. The bonecage offers a horrific solution to this problem. This hulking creature made from giants' bones is structured like a massive cage that they can cram dead and near-dead corpses into. Trawling the scenes of great battles, the bonecage fills themself with the fallen, stealing them away for ill purposes. Of course, when no mass casualty site presents itself, the bonecage is more than capable of making corpses of their own.
 
 ### Lithgekh
 
@@ -21893,7 +21893,7 @@ Most valok communicate exclusively in Rallarian.
 > - **12-16:** 18 damage; M < 3 [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **17+:** 22 damage; [prone](scc.v1:mcdm.heroes.v1/condition/prone); M < 4 [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
 >
-> **Effect:** In suitably soft ground, a target [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) this way is etrenched in a 1-square-deep hole.
+> **Effect:** In suitably soft ground, a target [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) this way is entrenched in a 1-square-deep hole.
 
 > 🔳 **Unload Rocks (3 Malice)**
 >
@@ -22207,7 +22207,7 @@ At the start of any voiceless talker's turn, you can spend [Malice](scc.v1:mcdm.
 > |-------------|-------------:|
 > | **📏 Self** |  **🎯 Self** |
 >
-> **Effect:** The hulking brain [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to 4 squares, ignoring difficu terrain.
+> **Effect:** The hulking brain [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to 4 squares, ignoring [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain).
 
 > ❗️ **Brawny Buffe (1 Malice)**
 >
@@ -23860,7 +23860,7 @@ Making war dogs is more art than science, and happy little accidents can create 
 
 #### Made to Order
 
-War dogs are most often made by playing the odds, with each new reurrection assumed to create certain ratios of infantry, mages, specialists, and so on. However, by radically altering their creation processes and providing special materials, war dogs can be made who bear little resemblance to any humanoid, and who possess power beyond that of any typical conscript.
+War dogs are most often made by playing the odds, with each new resurrection assumed to create certain ratios of infantry, mages, specialists, and so on. However, by radically altering their creation processes and providing special materials, war dogs can be made who bear little resemblance to any humanoid, and who possess power beyond that of any typical conscript.
 
 These monstrous war dogs are developed to fulfill specific roles and combat niches, and are often fused with inorganic materials after their rebirth as living war machines. Monstrous war dogs are uniformly respected for having been chosen for greatness, and they consider their unnatural forms a badge of honor bestowed by Ajax.
 
@@ -24950,7 +24950,7 @@ At the start of a werewolf's turn, you can spend [Malice](scc.v1:mcdm.monsters.v
 > - **12-16:** 13 damage; the target gains 4 rage
 > - **17+:** 16 damage; the target gains 5 rage
 >
-> **2 Malice:** If the target has P < 0, they are afflicted with lycanthpy. Each time the target is unaffected by the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) effect, the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in "Draw Steel: Heroes" to end this effect.
+> **2 Malice:** If the target has P < 0, they are afflicted with lycanthropy. Each time the target is unaffected by the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) effect, the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in "Draw Steel: Heroes" to end this effect.
 
 > 🗡 **Ripping Claws**
 >
@@ -29124,7 +29124,7 @@ If a role advancement ability has the Magic or Psionic keyword, a retainer can s
 > |---------------------------|--------------------:|
 > | **📏 Ranged 5**           | **🎯 One creature** |
 >
-> **Effect:** If the target has P < STRONG, they are phased until the end of their next turn. A phased target gains the unquiet spirit's Corruptive Phasing trait and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). They are visible but can't affect or be affed by other creatures or objects. A willing creature not subject to the ability's [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) can choose to automatically be affected.
+> **Effect:** If the target has P < STRONG, they are phased until the end of their next turn. A phased target gains the unquiet spirit's Corruptive Phasing trait and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). They are visible but can't affect or be affected by other creatures or objects. A willing creature not subject to the ability's [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) can choose to automatically be affected.
 
 <!-- @type: statblock -->
 ####### Vampire Rebel
