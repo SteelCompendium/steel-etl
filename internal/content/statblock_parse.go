@@ -254,12 +254,18 @@ func ParseStatblockFields(name, body string) map[string]any {
 		fm["flavor"] = flavor
 	}
 
-	// Immunity / Weakness become arrays (split on comma).
-	if v, ok := grid.labels["Immunity"]; ok && v != "-" {
-		fm["immunities"] = splitCommaList(v)
+	// Immunity / Weakness become arrays (split on comma). A "none" Immunity or
+	// Weakness (any dash) leaves the key out: splitCommaList returns nil, which
+	// would serialize as null.
+	if v, ok := grid.labels["Immunity"]; ok {
+		if im := splitCommaList(v); len(im) > 0 {
+			fm["immunities"] = im
+		}
 	}
-	if v, ok := grid.labels["Weakness"]; ok && v != "-" {
-		fm["weaknesses"] = splitCommaList(v)
+	if v, ok := grid.labels["Weakness"]; ok {
+		if wk := splitCommaList(v); len(wk) > 0 {
+			fm["weaknesses"] = wk
+		}
 	}
 	if v, ok := grid.labels["With Captain"]; ok && v != "-" {
 		fm["with_captain"] = v
@@ -340,12 +346,16 @@ func parseOneFeature(block string) map[string]any {
 	rows := featureTableRows(rest)
 	switch {
 	case len(rows) >= 2:
-		f["keywords"] = splitCommaList(stripBold(rows[0][0]))
+		if kw := splitCommaList(stripBold(rows[0][0])); len(kw) > 0 {
+			f["keywords"] = kw
+		}
 		f["usage"] = stripBold(rows[0][1])
 		f["distance"] = cleanIconCell(rows[1][0])
 		f["target"] = cleanIconCell(rows[1][1])
 	case len(rows) == 1:
-		f["keywords"] = splitCommaList(stripBold(rows[0][0]))
+		if kw := splitCommaList(stripBold(rows[0][0])); len(kw) > 0 {
+			f["keywords"] = kw
+		}
 		f["usage"] = stripBold(rows[0][1])
 	}
 

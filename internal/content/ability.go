@@ -48,8 +48,8 @@ func (p *AbilityParser) Parse(ctx *context.ContextStack, section *parser.Section
 		if v, ok := ann["target"]; ok {
 			fm["target"] = v
 		}
-		if v, ok := ann["keywords"]; ok {
-			fm["keywords"] = parseKeywords(v)
+		if kw := parseKeywords(ann["keywords"]); len(kw) > 0 {
+			fm["keywords"] = kw
 		}
 		if v, ok := ann["trigger"]; ok {
 			fm["trigger"] = v
@@ -63,6 +63,11 @@ func (p *AbilityParser) Parse(ctx *context.ContextStack, section *parser.Section
 
 	// Auto-extract from body content (only fill in what annotations didn't provide)
 	extractAbilityFields(body, fm)
+	// An explicit @keywords annotation wins over the table even when it is empty or
+	// a lone dash ("none"): the table must not fill in keywords it ruled out.
+	if v, ok := section.Annotation["keywords"]; ok && len(parseKeywords(v)) == 0 {
+		delete(fm, "keywords")
+	}
 
 	// Look up parent class/kit/ancestry/treasure from context. When none of
 	// those is the nearest recognised ancestor, an ability may instead sit
@@ -444,8 +449,9 @@ func extractAbilityTable(lines []string, fm map[string]any) {
 	row1Cells := splitTableRow(tableRows[0])
 	if len(row1Cells) >= 2 {
 		if _, exists := fm["keywords"]; !exists {
-			kw := extractBoldText(row1Cells[0])
-			fm["keywords"] = parseKeywords(kw)
+			if kw := parseKeywords(extractBoldText(row1Cells[0])); len(kw) > 0 {
+				fm["keywords"] = kw
+			}
 		}
 		if _, exists := fm["action_type"]; !exists {
 			fm["action_type"] = extractBoldText(row1Cells[1])

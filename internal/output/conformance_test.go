@@ -217,7 +217,7 @@ func TestConformance_NoUnevaluatedProperties(t *testing.T) {
 		"name": true, "icon": true, "type": true, "feature_type": true,
 		"usage": true, "cost": true, "ability_type": true, "keywords": true,
 		"distance": true, "target": true, "trigger": true, "effects": true,
-		"flavor": true, "metadata": true,
+		"flavor": true, "ability": true, "metadata": true,
 	}
 
 	abilities := findAbilitiesInDoc(t, "Fury", "1st-Level Features")

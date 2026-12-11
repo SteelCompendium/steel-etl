@@ -51,10 +51,12 @@ func (p *TreasureParser) Parse(ctx *context.ContextStack, section *parser.Sectio
 	}
 
 	// Extract keywords as array
-	if v := extractField(body, "Keywords"); v != "" {
-		fm["keywords"] = splitCommaList(v)
-	} else if v := extractField(body, "Keyword"); v != "" {
-		fm["keywords"] = splitCommaList(v)
+	v := extractField(body, "Keywords")
+	if v == "" {
+		v = extractField(body, "Keyword")
+	}
+	if kw := splitCommaList(v); len(kw) > 0 {
+		fm["keywords"] = kw
 	}
 
 	// Extract project-related fields. Source label is "Item Prerequisite" /
@@ -88,9 +90,12 @@ func (p *TreasureParser) Parse(ctx *context.ContextStack, section *parser.Sectio
 		for _, key := range []string{"keywords", "item_prerequisite", "project_source", "effect"} {
 			if v, ok := ann[key]; ok {
 				if key == "keywords" {
-					fm[key] = strings.Split(v, ",")
-					for i, s := range fm[key].([]string) {
-						fm[key].([]string)[i] = strings.TrimSpace(s)
+					// Same filtering as the body's keywords. An explicit "none"
+					// (a lone dash) still overrides the body, leaving the key out.
+					if kw := splitCommaList(v); len(kw) > 0 {
+						fm[key] = kw
+					} else {
+						delete(fm, key)
 					}
 				} else {
 					fm[key] = v

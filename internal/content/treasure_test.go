@@ -260,3 +260,38 @@ func TestTreasureGroupParser_NoOutput(t *testing.T) {
 		t.Errorf("treasure_type = %v, want consumable", result.Frontmatter["treasure_type"])
 	}
 }
+
+// TestTreasureParser_KeywordsAnnotationFiltersDash checks the @keywords override
+// drops a lone-dash item like the body's keywords do, and that an all-dash
+// override ("none") removes the body's keywords rather than writing ["-"].
+func TestTreasureParser_KeywordsAnnotationFiltersDash(t *testing.T) {
+	cases := []struct {
+		annotation string
+		want       []string
+	}{
+		{"Magic, -", []string{"Magic"}},
+		{"-", nil},
+	}
+	for _, c := range cases {
+		section := &parser.Section{
+			Heading:      "Color Cloak",
+			HeadingLevel: 4,
+			Annotation:   map[string]string{"type": "treasure", "keywords": c.annotation},
+			BodySource:   "**Keywords:** Neck, Magic\n\nA cloak.",
+		}
+		result, err := (&TreasureParser{}).Parse(context.NewContextStack(nil), section)
+		if err != nil {
+			t.Fatalf("Parse failed: %v", err)
+		}
+		got, ok := result.Frontmatter["keywords"]
+		if c.want == nil {
+			if ok {
+				t.Errorf("@keywords: %q: keywords should be absent, got %#v", c.annotation, got)
+			}
+			continue
+		}
+		if !reflect.DeepEqual(got, c.want) {
+			t.Errorf("@keywords: %q: keywords = %#v, want %#v", c.annotation, got, c.want)
+		}
+	}
+}
