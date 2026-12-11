@@ -3304,6 +3304,7 @@ Choose one [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-abili
 
 **Effect:** The target gains a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) equal to your [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) score (your choice) until the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
+<!-- @type: feature -->
 ##### Unstoppable Mind (2 Points)
 
 Your mind allows you to maintain your focus in any situation. You can't be made [dazed](scc.v1:mcdm.heroes.v1/condition/dazed).
