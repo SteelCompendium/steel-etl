@@ -71,7 +71,13 @@ func (p *CareerParser) Parse(ctx *context.ContextStack, section *parser.Section)
 			fm["skills"] = []string{v}
 		}
 		if v, ok := ann["skills"]; ok {
-			fm["skills"] = splitCommaList(v)
+			// An explicit "none" (a lone dash) leaves the key out rather than
+			// storing splitCommaList's nil, which serializes as null.
+			if sk := splitCommaList(v); len(sk) > 0 {
+				fm["skills"] = sk
+			} else {
+				delete(fm, "skills")
+			}
 		}
 		if v, ok := ann["skill_group"]; ok {
 			fm["skill_group"] = v

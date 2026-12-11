@@ -38,7 +38,10 @@ func (p *ClassParser) Parse(ctx *context.ContextStack, section *parser.Section) 
 
 	// Extract primary characteristics
 	if v := extractField(body, "Primary Characteristics"); v != "" {
-		fm["primary_characteristics"] = splitCommaList(v)
+		// A lone-dash "none" leaves the key out (splitCommaList returns nil, which serializes as null).
+		if pc := splitCommaList(v); len(pc) > 0 {
+			fm["primary_characteristics"] = pc
+		}
 	} else if v := extractField(body, "Starting Characteristics"); v != "" {
 		// Heroes 1.x phrasing: "You start with a Might of 2 and an Agility of
 		// 2, and you can choose one of the following arrays…" — the named

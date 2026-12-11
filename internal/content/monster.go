@@ -172,15 +172,13 @@ func parseCompanionStatblock(ctx *context.ContextStack, section *parser.Section,
 			fm["level"] = n
 		}
 	}
-	// The grid prints an em-dash for "none" (Immunity, Movement). ParseStatblockFields
-	// only treats an ASCII "-" as empty, so drop the em-dash placeholders here — a
-	// companion must not carry `movement: "—"` or `immunities: null`. (Other
-	// statblocks keep the long-standing behaviour; see the SC-390 follow-up.)
+	// The grid prints an em-dash for "none" (Immunity, Weakness, Movement).
+	// ParseStatblockFields leaves out a dash-only Immunity or Weakness, but it only
+	// treats an ASCII "-" as an empty Movement, so drop the em-dash placeholder here —
+	// a companion must not carry `movement: "—"`. (Other statblocks keep the
+	// long-standing behaviour for Movement; see the SC-390 follow-up.)
 	if mv, _ := fm["movement"].(string); isDashPlaceholder(mv) {
 		delete(fm, "movement")
-	}
-	if im, ok := fm["immunities"].([]string); ok && len(im) == 0 {
-		delete(fm, "immunities")
 	}
 	classID := findAncestorID(ctx, section.HeadingLevel, "class")
 	return &ParsedContent{

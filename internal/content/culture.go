@@ -63,7 +63,13 @@ func (p *CultureParser) Parse(ctx *context.ContextStack, section *parser.Section
 			fm["skill_options"] = []string{v}
 		}
 		if v, ok := ann["skill_options"]; ok {
-			fm["skill_options"] = splitCommaList(v)
+			// An explicit "none" (a lone dash) leaves the key out rather than
+			// storing splitCommaList's nil, which serializes as null.
+			if so := splitCommaList(v); len(so) > 0 {
+				fm["skill_options"] = so
+			} else {
+				delete(fm, "skill_options")
+			}
 		}
 		if v, ok := ann["quick_build_skill"]; ok {
 			fm["quick_build_skill"] = v
