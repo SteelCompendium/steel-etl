@@ -1668,7 +1668,7 @@ Your innate magic allows you to twist how your words are perceived to get a bett
 
 #### Purchased Devil Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Beast Legs, Impressive Horns.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Beast Legs](scc.v1:mcdm.heroes.v1/feature.trait.devil/beast-legs), [Impressive Horns](scc.v1:mcdm.heroes.v1/feature.trait.devil/impressive-horns).)
 
 <!-- @type: feature -->
 ##### Barbed Tail (1 Point)
@@ -1804,7 +1804,7 @@ Your hardened scales grant you [damage immunity](scc.v1:mcdm.heroes.v1/rule.dama
 
 #### Purchased Dragon Knight Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Dragon Breath](scc.v1:mcdm.heroes.v1/feature.ability.dragon-knight/dragon-breath), Prismatic Scales.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Dragon Breath](scc.v1:mcdm.heroes.v1/feature.trait.dragon-knight/dragon-breath), [Prismatic Scales](scc.v1:mcdm.heroes.v1/feature.trait.dragon-knight/prismatic-scales).)
 
 <!-- @type: feature -->
 ##### Draconian Guard (1 Point)
@@ -1995,7 +1995,7 @@ You can have one rune active at a time, and can change or remove a rune with 10 
 
 #### Purchased Dwarf Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Grounded, Spark Off Your Skin.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Grounded](scc.v1:mcdm.heroes.v1/feature.trait.dwarf/grounded), [Spark Off Your Skin](scc.v1:mcdm.heroes.v1/feature.trait.dwarf/spark-off-your-skin).)
 
 <!-- @type: feature -->
 ##### Great Fortitude (2 Points)
@@ -2119,7 +2119,7 @@ You can magically alter your appearance to better blend in with your surrounding
 
 #### Purchased Wode Elf Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Swift, Otherworldly Grace.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Swift](scc.v1:mcdm.heroes.v1/feature.trait.wode-elf/swift), [Otherworldly Grace](scc.v1:mcdm.heroes.v1/feature.trait.wode-elf/otherworldly-grace).)
 
 <!-- @type: feature -->
 ##### Forest Walk (1 Point)
@@ -2251,7 +2251,7 @@ A magic glamor makes others perceive you as interesting and engaging, granting y
 
 #### Purchased High Elf Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* High Senses, Otherworldly Grace.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [High Senses](scc.v1:mcdm.heroes.v1/feature.trait.high-elf/high-senses), [Otherworldly Grace](scc.v1:mcdm.heroes.v1/feature.trait.high-elf/otherworldly-grace).)
 
 <!-- @type: feature -->
 ##### Glamor of Terror (2 Points)
@@ -2394,7 +2394,7 @@ Your stature reflects your giant forebears. Your [size](scc.v1:mcdm.heroes.v1/ru
 
 #### Purchased Hakaan Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Doomsight, Forceful.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Doomsight](scc.v1:mcdm.heroes.v1/feature.trait.hakaan/doomsight), [Forceful](scc.v1:mcdm.heroes.v1/feature.trait.hakaan/forceful).)
 
 <!-- @type: feature -->
 ##### All Is a Feather (1 Point)
@@ -2480,7 +2480,7 @@ As a maneuver, you can open your awareness to detect [supernatural](scc.v1:mcdm.
 
 #### Purchased Human Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Perseverance, Staying Power.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Perseverance](scc.v1:mcdm.heroes.v1/feature.trait.human/perseverance), [Staying Power](scc.v1:mcdm.heroes.v1/feature.trait.human/staying-power).)
 
 <!-- @type: feature -->
 ##### Can't Take Hold (1 Point)
@@ -2615,7 +2615,7 @@ Your body is light for a creature of your height. Whenever another creature atte
 
 #### Purchased Memonek Traits
 
-You have 4 ancestry points to spend on the following traits. (*Quick Build:* Lightning Nimbleness, Nonstop.)
+You have 4 ancestry points to spend on the following traits. (*Quick Build:* [Lightning Nimbleness](scc.v1:mcdm.heroes.v1/feature.trait.memonek/lightning-nimbleness), [Nonstop](scc.v1:mcdm.heroes.v1/feature.trait.memonek/nonstop).)
 
 <!-- @type: feature -->
 ##### I Am Law (1 Point)
@@ -2789,7 +2789,7 @@ Whenever a creature deals damage to you that leaves you [dying](scc.v1:mcdm.hero
 
 #### Purchased Orc Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Glowing [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), Grounded.)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Glowing Recovery](scc.v1:mcdm.heroes.v1/feature.trait.orc/glowing-recovery), [Grounded](scc.v1:mcdm.heroes.v1/feature.trait.orc/grounded).)
 
 <!-- @type: feature -->
 ##### Bloodfire Rush (1 Point)
@@ -2963,7 +2963,7 @@ Your diminutive stature lets you easily get out of—or into—trouble. Your [si
 
 #### Purchased Polder Traits
 
-You have 4 ancestry points to spend on the following traits. (*Quick Build:* Corruption Immunity, Fearless, Graceful Retreat.)
+You have 4 ancestry points to spend on the following traits. (*Quick Build:* [Corruption Immunity](scc.v1:mcdm.heroes.v1/feature.trait.polder/corruption-immunity), [Fearless](scc.v1:mcdm.heroes.v1/feature.trait.polder/fearless), [Graceful Retreat](scc.v1:mcdm.heroes.v1/feature.trait.polder/graceful-retreat).)
 
 <!-- @type: feature -->
 ##### Corruption Immunity (1 Point)
@@ -3079,7 +3079,7 @@ Additionally, when your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) rea
 
 #### Purchased Revenant Traits
 
-You have 2 ancestry points to spend on the following traits, or 3 ancestry points if your [size](scc.v1:mcdm.heroes.v1/rule.character/size) is 1S. (*Quick Build:* Bloodless, plus Undead Influence if [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1S.)
+You have 2 ancestry points to spend on the following traits, or 3 ancestry points if your [size](scc.v1:mcdm.heroes.v1/rule.character/size) is 1S. (*Quick Build:* [Bloodless](scc.v1:mcdm.heroes.v1/feature.trait.revenant/bloodless), plus [Undead Influence](scc.v1:mcdm.heroes.v1/feature.trait.revenant/undead-influence) if [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1S.)
 
 <!-- @type: feature -->
 ##### Bloodless (2 Points)
@@ -3236,7 +3236,7 @@ Your mind is a formidable layer of defense. You have psychic immunity equal to y
 
 #### Purchased Time Raider Traits
 
-You have 3 ancestry points to spend on the following traits. (*Quick Build:* Beyondsight, Psionic Gift with [Psionic Bolt](scc.v1:mcdm.heroes.v1/feature.ability.time-raider/psionic-bolt).)
+You have 3 ancestry points to spend on the following traits. (*Quick Build:* [Beyondsight](scc.v1:mcdm.heroes.v1/feature.trait.time-raider/beyondsight), [Psionic Gift](scc.v1:mcdm.heroes.v1/feature.trait.time-raider/psionic-gift) with [Psionic Bolt](scc.v1:mcdm.heroes.v1/feature.ability.time-raider/psionic-bolt).)
 
 <!-- @type: feature -->
 ##### Beyondsight (1 Point)
