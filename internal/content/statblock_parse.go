@@ -210,11 +210,12 @@ func ParseStatblockFields(name, body string) map[string]any {
 		fm["cost"] = grid.header.cost
 	}
 
-	// String labels.
+	// String labels. The book prints a lone dash for "none"; that leaves the key
+	// out, here and for every other optional stat cell below.
 	for label, key := range map[string]string{
 		"Stamina": "stamina", "Size": "size", "Movement": "movement",
 	} {
-		if v, ok := grid.labels[label]; ok && v != "-" {
+		if v, ok := grid.labels[label]; ok && !isDashPlaceholder(v) {
 			fm[key] = v
 		}
 	}
@@ -267,7 +268,7 @@ func ParseStatblockFields(name, body string) map[string]any {
 			fm["weaknesses"] = wk
 		}
 	}
-	if v, ok := grid.labels["With Captain"]; ok && v != "-" {
+	if v, ok := grid.labels["With Captain"]; ok && !isDashPlaceholder(v) {
 		fm["with_captain"] = v
 	}
 	// Summoner-book statblocks carry no captain concept; their grid uses this
@@ -276,7 +277,7 @@ func ParseStatblockFields(name, body string) map[string]any {
 	// and its summons — carries it; site-only, not part of the SDK schema, so
 	// it's deliberately absent from statblockScalarKeys). Consumed by
 	// statblock_page.go's statblockMeta4 (FOLLOWUPS #7 piece 2).
-	if v, ok := grid.labels["Free Strike Damage Type"]; ok && v != "-" && v != "—" {
+	if v, ok := grid.labels["Free Strike Damage Type"]; ok && !isDashPlaceholder(v) {
 		fm["free_strike_damage_type"] = v
 	}
 

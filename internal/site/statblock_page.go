@@ -165,8 +165,8 @@ func buildStatblockIslandPage(data []byte) ([]byte, bool) {
 //     classified Summoner statblock's grid instead has a "Free Strike Damage
 //     Type" cell in this position (verified against the source: 75 occurrences,
 //     0 "With Captain" ones). fm's `free_strike_damage_type` is only set when
-//     the source cell has a real value (ParseStatblockFields drops "-"/"—"
-//     placeholders like it does for immunities/weaknesses), so this defaults
+//     the source cell has a real value (ParseStatblockFields drops a lone-dash
+//     placeholder like it does for immunities/weaknesses), so this defaults
 //     to "—" the same way those fields do — the cell is still shown (every
 //     summon has *a* Free Strike, even if untyped), unlike case 2 below.
 //  2. Monsters-book statblocks with an actual captain bonus (fm's

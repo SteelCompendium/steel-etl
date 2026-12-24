@@ -367,8 +367,10 @@ and `docs/superpowers/plans/2026-06-13-companion-advancement-featureblocks.md`.
 (`ParseStatblockFields`), which keeps a non-integer Free Strike as text (`free_strike: "1 +
 M"` — the schema is integer|string) and lifts a `Skills` cell to a link-free `skills[]`;
 the companion branch adds `organization: Companion` (never put it in `knownOrganizations`:
-the word-match would read the "Companion" *keyword* as an organization), drops the grid's
-em-dash placeholders (`movement`, `immunities`), and leaves `role`/`ev` empty. The coded
+the word-match would read the "Companion" *keyword* as an organization) and leaves
+`role`/`ev` empty (the grid's dash placeholders are already dropped by the shared parser:
+a lone "-", "–" or "—" in any optional stat cell leaves its key out, on every statblock).
+The coded
 Level-1 member abilities/features (the companion section's direct `ability`/`feature`
 children — NOT the `…advancement-features` featureblock, which stays its own `ds-fb`
 entity) are linked after the walk by `attachCompanionMembers` (`pipeline.go`) onto

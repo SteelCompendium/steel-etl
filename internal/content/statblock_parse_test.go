@@ -127,6 +127,38 @@ func TestParseStatblockFields_FreeStrikeDamageType_Dash(t *testing.T) {
 	}
 }
 
+// TestParseStatblockFields_DashStringCells pins SC-412: the book prints a lone
+// dash for "none", so a stat cell holding any of the three dashes leaves its key
+// out. A real value survives, including one with a hyphen inside it.
+func TestParseStatblockFields_DashStringCells(t *testing.T) {
+	cells := map[string]string{
+		"Stamina":                 "stamina",
+		"Size":                    "size",
+		"Movement":                "movement",
+		"With Captain":            "with_captain",
+		"Free Strike Damage Type": "free_strike_damage_type",
+	}
+	parse := func(label, value string) map[string]any {
+		grid := "" +
+			"| Fey | - | Level 3 | Minion Support | EV 5 |\n" +
+			"|:-:|:-:|:-:|:-:|:-:|\n" +
+			"| **" + value + "**<br>" + label + " |\n"
+		return ParseStatblockFields("Pixie", grid)
+	}
+	for label, key := range cells {
+		for _, dash := range []string{"-", "–", "—"} {
+			if v, ok := parse(label, dash)[key]; ok {
+				t.Errorf("%s %q cell: %s should be absent, got %#v", label, dash, key, v)
+			}
+		}
+		for _, value := range []string{"Climb", "Half-size"} {
+			if got := parse(label, value)[key]; got != value {
+				t.Errorf("%s %q cell: %s = %#v, want it kept", label, value, key, got)
+			}
+		}
+	}
+}
+
 // TestParseStatblockFields_Flavor verifies the leading prose paragraph (the
 // flavor text under a statblock heading, before the stat grid) is lifted into the
 // `flavor` frontmatter field so it survives the v2 .sb-wrap card render — first
