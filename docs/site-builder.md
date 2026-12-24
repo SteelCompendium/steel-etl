@@ -122,7 +122,10 @@ demons/undead/rivals/war-dogs under `## <Echelon>` sub-headers; the group lore i
 folded on top by `mergeGroupLanding`, which places each echelon's prose under its
 sub-header (see "Group-landing relocation"). Cards for what sits in the group's own folder
 (featureblocks, statblocks, non-echelon subfolders, e.g. Rival Malice) come first, above
-the first echelon sub-header. `isBestiaryGroupDir` (generalized 2026-06-10 from
+the first echelon sub-header. Each echelon section holds the same three kinds of card for
+that echelon's folder, written by the same helper (`groupFolderContents`), so a subfolder
+such as the Rival Summoner's `summoner/` gets a folder card there too.
+`isBestiaryGroupDir` (generalized 2026-06-10 from
 `monster`-only to all statblock roots, incl. the summoner
 minion/fixture/champion/rival trees) also guards `feature_index.go`'s folder
 branch so group dirs reach this assembler. The summoner retainer (Devil Detective) folded
@@ -134,8 +137,8 @@ generic mixed-type-root handling (statblock leaves + group subdirs) for any futu
 statblock root. The per-echelon **sub-dir** index
 pages (`monster/<group>/<echelon>/index.md`) also route here — `isBestiaryEchelonDir`
 (echelon name + parent is a group dir) widens the guard so they render that echelon's
-featureblock + statblock cards flat (matching the inline cards on the parent landing)
-instead of the old `browse-index` list. Site-only.
+featureblock + statblock + subfolder cards flat (matching the inline cards on the parent
+landing) instead of the old `browse-index` list. Site-only.
 
 ### `internal/site/statblock_preview.go`
 

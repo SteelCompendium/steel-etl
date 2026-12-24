@@ -298,6 +298,41 @@ func TestMonsterGroupContent_EchelonWithOwnFiles(t *testing.T) {
 	}
 }
 
+// An echelon's subfolder (the Rival Summoner's minions) gets a folder card in
+// that echelon's section of the group landing, as on the echelon's own page (SC-766).
+func TestMonsterGroupContent_EchelonSubfolder(t *testing.T) {
+	grp := filepath.Join(t.TempDir(), "monster", "rival")
+	ech := filepath.Join(grp, "1st-echelon")
+	writeMD(t, filepath.Join(ech, "rival-fury.md"), goblinWarriorFM)
+	for _, f := range []string{"ensnarer.md", "rasquine.md", "shrieker.md"} {
+		writeMD(t, filepath.Join(ech, "summoner", "minion", f), goblinWarriorFM)
+	}
+	writeMD(t, filepath.Join(grp, "2nd-echelon", "rival-null.md"), goblinWarriorFM)
+
+	got, ok := buildMonsterGroupContent(grp, "rival", nil, []string{"1st-echelon", "2nd-echelon"})
+	if !ok {
+		t.Fatal("expected rival to be a monster group")
+	}
+	first, _, _ := strings.Cut(got, "## 2nd Echelon")
+	stat := strings.Index(first, `href="1st-echelon/rival-fury/"`)
+	folder := strings.Index(first, `<a class="sc-folder" href="1st-echelon/summoner/">`)
+	if stat < 0 || folder < stat || strings.Count(got, `class="sc-folder"`) != 1 {
+		t.Errorf("want one folder card, after the statblock cards of the 1st echelon:\n%s", got)
+	} else if !strings.Contains(first[folder:], `<span class="sc-folder__count">3</span>`) {
+		t.Errorf("folder card should count 3 statblocks:\n%s", first[folder:])
+	}
+
+	page, ok := buildMonsterGroupContent(ech, "1st-echelon", []string{"rival-fury.md"}, []string{"summoner"})
+	if !ok {
+		t.Fatal("expected an echelon subdir to render as a monster group landing")
+	}
+	for _, want := range []string{`<a class="sc-folder" href="summoner/">`, `<span class="sc-folder__count">3</span>`} {
+		if !strings.Contains(page, want) {
+			t.Errorf("echelon page missing %q in:\n%s", want, page)
+		}
+	}
+}
+
 func TestIsBestiaryEchelonDir(t *testing.T) {
 	for _, tc := range []struct {
 		dir  string

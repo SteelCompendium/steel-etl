@@ -154,8 +154,8 @@ func isBestiaryEchelonDir(dir string) bool {
 
 // buildMonsterGroupContent renders a monster group landing's listing: the
 // featureblock card(s), statblock preview cards and non-echelon folder cards of
-// the group's own dir, then, for echelon groups, each echelon's cards under a
-// "## <Echelon>" sub-header. It emits the standard
+// the group's own dir, then, for echelon groups, each echelon's cards (the same
+// three kinds) under a "## <Echelon>" sub-header. It emits the standard
 // "# Title\n\n---\n\n" head so mergeGroupLanding can strip it and prepend the
 // group lore. ok=false → caller falls through to the default index.
 //
@@ -176,22 +176,15 @@ func buildMonsterGroupContent(dir, dirName string, files, subdirs []string) (str
 	var sb strings.Builder
 	sb.WriteString("# " + dirToTitle(dirName) + "\n\n---\n\n")
 
-	// The group's own files come first: featureblocks + statblock leaves are
-	// sibling files in the dir, and any non-echelon subdirs (e.g.
-	// retainer/summoner) render as folder cards. Echelon sections follow, which is
-	// the book's order (SC-765).
+	// The group's own cards come first; echelon sections follow, which is the
+	// book's order (SC-765).
 	echelons, other := splitEchelonSubdirs(subdirs)
-	statblocks, features := splitByType(dir, "", files)
-	sb.WriteString(featureblockCards(dir, "", features))
-	sb.WriteString(statblockCards(dir, "", statblocks))
-	sb.WriteString(groupSubdirCards(dir, other))
+	sb.WriteString(groupFolderContents(dir, "", files, other))
 
 	for _, ech := range echelons {
 		sb.WriteString(echelonSectionHeading(ech) + "\n\n")
-		ef, _ := listDirChildren(filepath.Join(dir, ech))
-		statblocks, features := splitByType(dir, ech, ef)
-		sb.WriteString(featureblockCards(dir, ech, features))
-		sb.WriteString(statblockCards(dir, ech, statblocks))
+		ef, es := listDirChildren(filepath.Join(dir, ech))
+		sb.WriteString(groupFolderContents(dir, ech, ef, es))
 	}
 	return sb.String(), true
 }
@@ -287,17 +280,31 @@ func isBestiaryTypeRootWithStatblocks(dir string, files []string) bool {
 	return false
 }
 
-// groupSubdirCards renders folder cards for a group landing's child group dirs
-// (e.g. the summoner/ subgroup under retainer/). "" when there are none.
-func groupSubdirCards(dir string, subdirs []string) string {
+// groupFolderContents renders the cards for one folder of a group landing:
+// featureblocks, statblock previews, then a folder card per subdir. relPrefix is
+// the folder's path from the landing ("" for the group's own dir, or an echelon).
+// Own dir and echelons share it so their listings cannot drift apart (SC-766).
+func groupFolderContents(dir, relPrefix string, files, subdirs []string) string {
+	statblocks, features := splitByType(dir, relPrefix, files)
+	return featureblockCards(dir, relPrefix, features) +
+		statblockCards(dir, relPrefix, statblocks) +
+		groupSubdirCards(dir, relPrefix, subdirs)
+}
+
+// groupSubdirCards renders folder cards for the child dirs of dir/relPrefix
+// (e.g. the summoner/ subgroup under retainer/ or under a rival echelon), with
+// hrefs relative to the group landing. "" when there are none.
+func groupSubdirCards(dir, relPrefix string, subdirs []string) string {
 	if len(subdirs) == 0 {
 		return ""
 	}
 	sort.Slice(subdirs, func(i, j int) bool { return naturalLess(subdirs[i], subdirs[j]) })
 	var sb strings.Builder
 	sb.WriteString("<div class=\"sc-folders\">\n")
+	parent := filepath.Join(dir, relPrefix)
 	for _, d := range subdirs {
-		sb.WriteString(folderCard(d+"/", folderCrestIcon(dir, d), dirToTitle(d), countLeafFiles(filepath.Join(dir, d))))
+		href := filepath.ToSlash(filepath.Join(relPrefix, d)) + "/"
+		sb.WriteString(folderCard(href, folderCrestIcon(parent, d), dirToTitle(d), countLeafFiles(filepath.Join(parent, d))))
 	}
 	sb.WriteString("</div>\n")
 	return sb.String()
