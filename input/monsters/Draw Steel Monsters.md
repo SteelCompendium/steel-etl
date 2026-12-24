@@ -2934,7 +2934,7 @@ At the start of an ashen hoarder's turn, you can spend Malice to activate one of
 > - **12-16:** 15 damage; if one target has M < 3 they are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends); if the other target has A < 3 they are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 > - **17+:** 18 damage; M < 4 [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends); A < 2 [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 >
-> **Effect:** The ashen hoarder can have up to two size 1 creatures [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) at a time.                                                                              |  |
+> **Effect:** The ashen hoarder can have up to two size 1 creatures [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) at a time.
 
 > 🔳 **Corpse Bomb**
 >
