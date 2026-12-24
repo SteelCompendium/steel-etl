@@ -1177,8 +1177,9 @@ func validateDocsDir(cfg *Config) error {
 	return nil
 }
 
-// handWrittenDocs are the top-level names in docs_dir that a person writes: the
-// builder keeps them when it cleans the directory.
+// handWrittenDocs are the top-level names in docs_dir that the builder keeps when
+// it cleans the directory. Other hand-written pages are not listed here: the
+// builder copies them in from static_content.
 var handWrittenDocs = map[string]bool{
 	"javascripts":    true,
 	"stylesheets":    true,
@@ -1189,7 +1190,8 @@ var handWrittenDocs = map[string]bool{
 }
 
 // IsHandWritten reports whether the docs_dir-relative, slash-separated path rel
-// is, or lies under, one of the hand-written names Build leaves in place.
+// is, or lies under, one of the names Build keeps when it cleans docs_dir. It is
+// false for the hand-written pages that come from static_content.
 func IsHandWritten(rel string) bool {
 	top, _, _ := strings.Cut(rel, "/")
 	return handWrittenDocs[top]

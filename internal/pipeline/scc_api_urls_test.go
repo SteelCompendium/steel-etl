@@ -112,7 +112,7 @@ sections:
 
 // Checks on one build of the real books with the real v2 site config, every
 // output in a temp dir: the API url assertion above, and every relative link in
-// the raw HTML the site builder wrote. Skipped under -short, under -race and
+// the raw HTML and browser data the site builder wrote. Skipped under -short, under -race and
 // outside a full workspace.
 func TestRealCorpusSite(t *testing.T) {
 	if testing.Short() {
@@ -198,10 +198,14 @@ func TestRealCorpusSite(t *testing.T) {
 		}
 	})
 	t.Run("raw_html_links", func(t *testing.T) {
-		got := assertRawHTMLLinksResolve(t, siteCfg.DocsDir, handWritten)
-		t.Logf("checked %d links", got)
-		if got < 40000 {
-			t.Errorf("links checked = %d, want the whole corpus (> 40000)", got)
+		raw, browser := assertRawHTMLLinksResolve(t, siteCfg.DocsDir, handWritten)
+		t.Logf("checked %d raw HTML links and %d browser data links", raw, browser)
+		if raw < 40000 {
+			t.Errorf("raw HTML links checked = %d, want the whole corpus (> 40000)", raw)
+		}
+		// Above either browser's own count, so losing one of the two fails.
+		if browser < 2000 {
+			t.Errorf("browser data links checked = %d, want both browsers (> 2000)", browser)
 		}
 	})
 }
@@ -210,15 +214,20 @@ var (
 	frontmatterRe = regexp.MustCompile(`(?s)\A---\n.*?\n---\n`)
 	unrenderedRe  = regexp.MustCompile(`(?s)<template.*?</template>|<script.*?</script>|<!--.*?-->`)
 	rawHrefRe     = regexp.MustCompile(`<a\b[^>]*?\shref="([^"]*)"`)
+	browseDataRe  = regexp.MustCompile(`(?s)<script\b[^>]*\bclass="sc-browse-data"[^>]*>(.*?)</script>`)
 )
 
 // assertRawHTMLLinksResolve checks that every relative href in the raw HTML of
 // every .md page in docsDir leads to a page or file from the URL MkDocs serves
 // that page at. MkDocs checks markdown links itself but never these, so a card
-// renderer that gets the depth wrong is silent everywhere else (SC-769).
+// renderer that gets the depth wrong is silent everywhere else (SC-769). The
+// same goes for the "href" values in the sc-browse-data JSON of the feature and
+// bestiary browsers, whose scripts put them unchanged into <a href> on that page.
+// It does not check anchors, root-absolute links or single-quoted hrefs.
 // handWrittenDir supplies the pages the builder keeps rather than writes
-// (site.IsHandWritten). Returns the number of links checked.
-func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) int {
+// (site.IsHandWritten). Returns the number of raw HTML links and of browser data
+// links checked.
+func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) (raw, browser int) {
 	t.Helper()
 	exists := func(rel string) bool {
 		roots := []string{docsDir}
@@ -242,7 +251,7 @@ func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) int
 			!strings.HasSuffix(target, ".md") && exists(target)
 	}
 
-	checked, total := 0, 0
+	total := 0
 	broken := map[string][]string{} // page → its broken hrefs
 	err := filepath.WalkDir(docsDir, func(file string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || !strings.HasSuffix(file, ".md") {
@@ -261,16 +270,36 @@ func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) int
 		if path.Base(page) == "index.md" {
 			urlDir = path.Dir(page)
 		}
-		body := unrenderedRe.ReplaceAllString(frontmatterRe.ReplaceAllString(string(data), ""), "")
-		for _, m := range rawHrefRe.FindAllStringSubmatch(body, -1) {
-			u, err := url.Parse(html.UnescapeString(m[1]))
-			if err == nil && (u.Scheme != "" || u.Host != "" || u.Path == "" || strings.HasPrefix(u.Path, "/")) {
-				continue
+		// check counts href in n if it is relative, and records it if it is broken.
+		check := func(href string, n *int) {
+			u, err := url.Parse(href)
+			if err == nil && (u.Scheme != "" || u.Host != "" || strings.HasPrefix(u.Path, "/") ||
+				u.Path == "" && href != "") {
+				return
 			}
-			checked++
-			if err != nil || !opens(path.Join(urlDir, u.Path)) {
+			*n++
+			// An empty href is a browser row that opens nothing.
+			if err != nil || href == "" || !opens(path.Join(urlDir, u.Path)) {
 				total++
-				broken[page] = append(broken[page], m[1])
+				broken[page] = append(broken[page], href)
+			}
+		}
+		body := frontmatterRe.ReplaceAllString(string(data), "")
+		for _, m := range browseDataRe.FindAllStringSubmatch(body, -1) {
+			var items []struct {
+				Href string `json:"href"`
+			}
+			if err := json.Unmarshal([]byte(m[1]), &items); err != nil {
+				return fmt.Errorf("%s: sc-browse-data: %w", page, err)
+			}
+			for _, item := range items {
+				check(item.Href, &browser)
+			}
+		}
+		for _, m := range rawHrefRe.FindAllStringSubmatch(unrenderedRe.ReplaceAllString(body, ""), -1) {
+			// An empty href in raw HTML is a link to the page itself.
+			if m[1] != "" {
+				check(html.UnescapeString(m[1]), &raw)
 			}
 		}
 		return nil
@@ -293,9 +322,10 @@ func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) int
 			}
 			fmt.Fprintf(&report, "%s: %d, such as %s\n", p, len(broken[p]), strings.Join(broken[p][:min(3, len(broken[p]))], " "))
 		}
-		t.Errorf("%d of %d raw HTML links open no page, on %d pages:\n%s", total, checked, len(pages), report.String())
+		t.Errorf("%d of %d raw HTML and browser data links open no page, on %d pages:\n%s",
+			total, raw+browser, len(pages), report.String())
 	}
-	return checked
+	return raw, browser
 }
 
 // assertAPIURLsResolve checks that every url the API emitted (scc.json,

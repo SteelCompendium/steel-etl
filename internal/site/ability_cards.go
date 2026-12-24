@@ -677,8 +677,7 @@ func richInline(s string) string {
 	return s
 }
 
-// cardHref resolves a markdown link target for a standalone ability/trait card
-// page. Body links are file-relative ".md" links already remapped for the
+// cardHref resolves a markdown link target for a card on a non-index page. Body links are file-relative ".md" links already remapped for the
 // destination by rewriteSectionLinks; dirURL converts ".md" → the directory-URL
 // form MkDocs serves. Because use_directory_urls serves every (non-index) page
 // one directory deeper than its source file, a relative link needs one extra

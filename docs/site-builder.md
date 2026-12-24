@@ -186,11 +186,14 @@ anything else non-canonical as `"Special"`.
 The **shared 6-slot card header** every card renderer below composes — `renderCardHead(cardHeadSlots) → <header class="sc-head">`. The grid is 3 lanes × 2 columns: `LeftEyebrow/LeftPrimary/LeftDeck` (the stack) and `RightEyebrow/RightPrimary/RightDeck` (the rail). Each slot is a `cardHeadSlot{HTML, Style}` where `Style` ∈ `line`/`chip`/`mini` (helpers `hLine`/`hChip`/`hMini`); empty-HTML slots are omitted, `NameTag` defaults to `h3`, and `RoleKey` (when set) emits `data-role` on `right-primary` for accent colouring. **Fill convention** (so the same field always lands in the same place): `left-eyebrow` = kind-noun (specialized per family), `left-primary` = name, `left-deck` = `class · subclass` provenance, `right-eyebrow` = Level, `right-primary` = the headline attr (stat cards → colored category mini-title; resource cards → cost), `right-deck` = secondary (usage/EV). Consumed by `ability_cards.go`, `statblock_card.go` (head + sub-features), `trait_cards.go` (`wrapTraitSection`), `featureblock_page.go` (card head + `renderFbFeat`), `statblock_preview.go`, and `feature_index.go` (previews). Styled by `v2/docs/stylesheets/steel-cardhead.css`; the flat-list Feature Style (`data-sb-featstyle`/`data-fb-featstyle=flat`) reflows the sub-feature `.sc-head` inline. **Do not hand-roll a new eyebrow/chip on a card — add to `cardHeadSlots`.** Design: workspace `DESIGN.md` "Card header system" + `docs/superpowers/specs/2026-06-23-unified-card-header-design.md`. Nested feature cards (statblock and featureblock features) carry `id="sc-feat-<slug>"` (`featID`, deduped per block) so Material's indexer sections them; top-level heads stay id-less. A monster family's malice-band features (`monster_malice.go`) are minted with a `"malice "` name prefix (`sc-feat-malice-<slug>`) so a band feature sharing a name with a plain statblock feature on the same page (e.g. "Bull Rush") doesn't collide with it. Embedded copies on container pages are wrapped in `<address class="sc-embed" data-search-exclude="">` and have those ids stripped (`spliceCards`). SC-306.
 
 **Links in a new card renderer.** A card is raw HTML, so MkDocs neither rewrites nor checks
-its links: resolve each target with `cardHref` (`ability_cards.go`), which gives the served
-folder URL with the extra `../` that a page `x.md`, served at `x/`, needs. The real-corpus
-check `TestRealCorpusSite/raw_html_links` (`internal/pipeline/scc_api_urls_test.go`) fails
-on any relative link in the built docs' raw HTML that opens no page. It cannot see a link
-that opens the wrong page, so a new renderer also needs a unit test with exact hrefs.
+its links. For a card on a page `x.md`, served at `x/`, resolve each target with `cardHref`
+(`ability_cards.go`), which gives the served folder URL with the extra `../` that page needs.
+An `index.md` page is served at its own folder, so cards there use `dirURL`, with no extra
+`../`. The real-corpus check `TestRealCorpusSite/raw_html_links`
+(`internal/pipeline/scc_api_urls_test.go`) fails on any relative link that opens no page, in
+the built docs' raw HTML or in the feature and bestiary browsers' JSON (`sc-browse-data`). It
+cannot see a link that opens the wrong page, so a new renderer also needs a unit test with
+exact hrefs.
 
 ### `internal/site/ability_cards.go`
 
