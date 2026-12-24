@@ -82,8 +82,13 @@ func (g *AggregateGenerator) Finalize() error {
 
 	for _, typeName := range types {
 		entries := byType[typeName]
+		// SCC code breaks name ties: sort.Slice is unstable, so tied entries
+		// would otherwise move when the number of entries changes.
 		sort.Slice(entries, func(i, j int) bool {
-			return entries[i].name < entries[j].name
+			if entries[i].name != entries[j].name {
+				return entries[i].name < entries[j].name
+			}
+			return entries[i].sccCode < entries[j].sccCode
 		})
 
 		indexPath := filepath.Join(g.BaseDir, "_index", typeName+".md")
