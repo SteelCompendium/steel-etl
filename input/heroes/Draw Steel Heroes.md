@@ -260,7 +260,7 @@ Whenever you see a rule or game term in the glossary index underlined in cross-r
 
 **[Enemy](scc.v1:mcdm.heroes.v1/rule.combat/enemy):** A creature who is hostile to another creature.
 
-**[Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement):** A property given to an armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon treasure that a hero creates as part of a [crafting project](scc.v1:mcdm.heroes.v1/rule.downtime/crafting-project).
+**[Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure):** A property given to an armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon treasure that a hero creates as part of a [crafting project](scc.v1:mcdm.heroes.v1/rule.downtime/crafting-project).
 
 **[Escape Grab](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/escape-grab) Maneuver:** A maneuver that allows a [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature to make an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll) to escape.
 
@@ -23024,11 +23024,11 @@ When you complete this project, you craft one dose of an alchemical cure for the
 
 You can create [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) by imbuing items with magic or psionic power. You must have a mundane version of the item you plan to imbue, such as a sword or shield, when you start this project.
 
-You can imbue any item three times. The first time you imbue it, you pick a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement). The second time you imbue it, you pick a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement). The third time you imbue it, you pick a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement). A hero using armor or a weapon can't benefit from an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) unless they are using a kit that includes the armor or weapon type, and their level matches the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)'s level.
+You can imbue any item three times. The first time you imbue it, you pick a 1st-level enhancement. The second time you imbue it, you pick a 5th-level enhancement. The third time you imbue it, you pick a 9th-level enhancement. A hero using armor or a weapon can't benefit from an enhancement unless they are using a kit that includes the armor or weapon type, and their level matches the enhancement's level.
 
-If an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) has a Roman numeral greater than I after it, such as the Phasing III [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), that [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) can't be applied unless the item has all previous versions of the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement). This means you can't imbue armor with the Phasing III [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) unless it has the Phasing I and Phasing II [enhancements](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) first. The effects of numbered [enhancements](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) are cumulative unless otherwise noted.
+If an enhancement has a Roman numeral greater than I after it, such as the Phasing III enhancement, that enhancement can't be applied unless the item has all previous versions of the enhancement. This means you can't imbue armor with the Phasing III enhancement unless it has the Phasing I and Phasing II enhancements first. The effects of numbered enhancements are cumulative unless otherwise noted.
 
-[Enhancements](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) are broken out by item type (armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon) and level. Each item type and level features a table showing the name, [item prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite), and [project source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) language of each [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement). Imbued items take the Magic or Psionic keyword (your choice) and are part of any kit categories appropriate to the type of item (light armor, medium weapon, and so forth).
+Enhancements are broken out by item type (armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon) and level. Each item type and level features a table showing the name, [item prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite), and [project source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) language of each enhancement. Imbued items take the Magic or Psionic keyword (your choice) and are part of any kit categories appropriate to the type of item (light armor, medium weapon, and so forth).
 
 Imbuing treasure with [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) power as a downtime project typically means you undertake that project to make use of the treasure yourself. As such, all the features of imbuing refer to "you" as the user of the item. However, imbued items can be created for other creatures, or created by other creatures and found as treasure.
 
@@ -23045,7 +23045,7 @@ Armor imbued with an enhancement grants you special benefits while it is worn. A
 
 **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23057,7 +23057,7 @@ Armor imbued with an enhancement grants you special benefits while it is worn. A
 
 **Disguise:** You can use a maneuver to cause this armor to take the form of any type of clothing that you have been in the presence of—a noble's dress, a guard's uniform, a cultist's robes, and so forth. The armor loses none of its protective qualities while transformed into other clothing.
 
-**Iridescent:** When you are the sole target of an ability, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to reveal that the ability was targeting an afterimage of you in the same space as you. The [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) for the ability is treated as an 11. You can't use this [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) again until you earn 1 or more [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories).
+**Iridescent:** When you are the sole target of an ability, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to reveal that the ability was targeting an afterimage of you in the same space as you. The [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) for the ability is treated as an 11. You can't use this [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) again until you earn 1 or more [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories).
 
 **Magic Resistance I:** Your [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores are treated as 1 higher (to a maximum of 2) for the purpose of resisting the [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) of magic abilities.
 
@@ -23073,7 +23073,7 @@ Armor imbued with an enhancement grants you special benefits while it is worn. A
 
 ###### 1st-Level Armor Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)          | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)          | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |----------------------|--------------------------------------------------------------------------------------------------|-------------------------|
 | Awe                  | A lock of hair from a fey, taken in amicable bargain for Charming or in violence for Threatening | Khelt                   |
 | [Damage Immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) I    | Elemental sand left behind when an elemental enters [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) from Quintessence                      | Zaliac                  |
@@ -23088,9 +23088,9 @@ Armor imbued with an enhancement grants you special benefits while it is worn. A
 
 ###### 5th-Level Armor Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Armor with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Armor with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23114,7 +23114,7 @@ You can use an absorbed ability as if you knew it, making [power rolls](scc.v1:m
 
 **Magic Resistance II:** Your [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores are treated as 2 higher (to a maximum of 3) for the purpose of resisting the [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) of magic abilities. This benefit replaces Magic Resistance I.
 
-**Phasing II:** When you use the armor's Phasing I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), you can move through 3 squares of solid matter per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+**Phasing II:** When you use the armor's Phasing I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), you can move through 3 squares of solid matter per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Psionic Resistance II:** Your [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores are treated as 2 higher (to a maximum of 3) for the purpose of resisting the [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) of psionic abilities. This benefit replaces Psionic Resistance I.
 
@@ -23124,11 +23124,11 @@ You can use an absorbed ability as if you knew it, making [power rolls](scc.v1:m
 
 **Shattering:** Whenever an enemy scores a [critical hit](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) against you, they take 10 sonic damage.
 
-**Tempest II:** When you use the armor's Tempest I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), the affected creature takes 8 lightning damage and you [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) them up to 3 squares.
+**Tempest II:** When you use the armor's Tempest I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), the affected creature takes 8 lightning damage and you [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) them up to 3 squares.
 
 ###### 5th-Level Armor Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)           | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                 | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)           | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                 | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |-----------------------|-----------------------------------------------------------------------------------|-------------------------|
 | Absorption            | A mirror blessed by a priest of a god of magic                                    | The First Language      |
 | [Damage Immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) II    | The essence of an elemental who is still alive                                    | Zaliac                  |
@@ -23144,9 +23144,9 @@ You can use an absorbed ability as if you knew it, making [power rolls](scc.v1:m
 
 ###### 9th-Level Armor Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Armor with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Armor with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23160,17 +23160,17 @@ You can use an absorbed ability as if you knew it, making [power rolls](scc.v1:m
 
 **Life:** Whenever you would die, you can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries) to regain [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) instead. If you have no [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries) to spend, you die.
 
-**Magic Resistance III:** The benefit of the armor's Magic Resistance II [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) extends to each ally within 3 squares of you.
+**Magic Resistance III:** The benefit of the armor's Magic Resistance II [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) extends to each ally within 3 squares of you.
 
 **Phasing III:** Your movement doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack), and you can move through the space of any enemy as if they were an ally. You can't end your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) in an enemy's space.
 
-**Psionic Resistance III:** The benefit of the armor's Psionic Resistance II [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) extends to each ally within 3 squares of you.
+**Psionic Resistance III:** The benefit of the armor's Psionic Resistance II [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) extends to each ally within 3 squares of you.
 
 **Temporal Flux:** Whenever you move out of a square, you can choose to leave an imprint behind that lasts until the end of the encounter, until your imprint takes 20 or more damage, or until you create a new imprint. The square is occupied by your imprint, and you can share that space with it.
 
 On your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to the imprint's space as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). When you are targeted by an ability, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to your imprint, and the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) for the ability is an automatic tier 1 result.
 
-**Unbending:** You can't be subjected to [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) unless you choose to be. Effects that ignore [Stability](scc.v1:mcdm.heroes.v1/rule.character/stability) also ignore this [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement).
+**Unbending:** You can't be subjected to [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) unless you choose to be. Effects that ignore [Stability](scc.v1:mcdm.heroes.v1/rule.character/stability) also ignore this [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure).
 
 **Dragon Soul II:** While you are [winded](scc.v1:mcdm.heroes.v1/rule.health/winded), your head transforms into a dragon's head and you have the following ability.
 
@@ -23191,7 +23191,7 @@ On your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can [teleport](scc.v
 
 ###### 9th-Level Armor Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)            | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                    | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)            | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                    | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |------------------------|------------------------------------------------------------------------------------------------------|-------------------------|
 | Devil's Bargain        | The wing of an archdevil                                                                             | Anjali                  |
 | Dragon Soul II         | An offering of gems, coins, and art stolen from a dragon's hoard, sacrificed in ritual fire          | Vastariax               |
@@ -23209,13 +23209,13 @@ On your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can [teleport](scc.v
 
 Implements are jewelry, spectacles, orbs, staffs, tomes, wands, weapons, and other objects used by those who channel magic and psionic power to focus that power. You decide what object to imbue when you create an implement treasure, but it must be an object you can carry or wear. You must have a mundane version of the item you plan to imbue when you start this project.
 
-An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) grants you special benefits while it is wielded. Additionally, when an implement receives its 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), it grants your magic or psionic abilities that deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) a +1 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). A 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) increases the [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +2, and a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) increases it to +3. [Censors](scc.v1:mcdm.heroes.v1/class/censor), [conduits](scc.v1:mcdm.heroes.v1/class/conduit), [elementalists](scc.v1:mcdm.heroes.v1/class/elementalist), [nulls](scc.v1:mcdm.heroes.v1/class/null), [talents](scc.v1:mcdm.heroes.v1/class/talent), and [troubadours](scc.v1:mcdm.heroes.v1/class/troubadour) benefit from using implements more than the other classes in this book.
+An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) grants you special benefits while it is wielded. Additionally, when an implement receives its 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), it grants your magic or psionic abilities that deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) a +1 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). A 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases the [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +2, and a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases it to +3. [Censors](scc.v1:mcdm.heroes.v1/class/censor), [conduits](scc.v1:mcdm.heroes.v1/class/conduit), [elementalists](scc.v1:mcdm.heroes.v1/class/elementalist), [nulls](scc.v1:mcdm.heroes.v1/class/null), [talents](scc.v1:mcdm.heroes.v1/class/talent), and [troubadours](scc.v1:mcdm.heroes.v1/class/troubadour) benefit from using implements more than the other classes in this book.
 
 ###### 1st-Level Implement Enhancement
 
 **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23241,7 +23241,7 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 ###### 1st-Level Implement Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)     | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                               | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)     | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                               | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |-----------------|-------------------------------------------------|-------------------------|
 | Berserking      | The tusk of a feral boar                        | Kalliak                 |
 | Displacing I    | Slime from an ooze                              | Khelt                   |
@@ -23255,9 +23255,9 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 ###### 5th-Level Implement Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement) with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement) with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23267,7 +23267,7 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 **Celestine:** As a main action, you conjure up to three stars, which [hover](scc.v1:mcdm.heroes.v1/movement/hover) in unoccupied squares of your choice within 5 squares of you. The stars remain in place, and disappear if you create more stars. When an enemy enters any star's space, the star detonates and is destroyed, and the enemy takes 10 fire damage. If you have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the enemy, you can also [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) them 1 square. Otherwise, the enemy [slides](scc.v1:mcdm.heroes.v1/movement/forced-movement) 1 square in a random direction.
 
-**Displacing II:** When you use the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Displacing I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the creature up to 4 squares. Additionally, the creature takes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on their next [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made before the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+**Displacing II:** When you use the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Displacing I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the creature up to 4 squares. Additionally, the creature takes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on their next [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made before the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Erupting I:** Whenever you damage a creature using a magic or psionic ability that targets only a single creature and obtain a tier 3 outcome, each enemy within 2 squares of the creature takes 3 fire damage after the ability's effects resolve.
 
@@ -23279,11 +23279,11 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 **Rejuvenating II:** Whenever you use an ability that costs 1 or more of your [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource), roll a d10. On an 8 or higher, you gain 1 [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource) and you can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). This replaces the benefit of Rejuvenating I.
 
-**Warding II:** The [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) for the Warding I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) becomes +12. Additionally, your [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores are treated as 1 higher for the purpose of resisting [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency).
+**Warding II:** The [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) for the Warding I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) becomes +12. Additionally, your [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores are treated as 1 higher for the purpose of resisting [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency).
 
 ###### 5th-Level Implement Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)     | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                 | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)     | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                 | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |-----------------|---------------------------------------------------|-------------------------|
 | Celerity        | A dire falcon's beak                              | Khelt                   |
 | Celestine       | A still-warm piece of a meteorite                 | Ullorvic                |
@@ -23297,9 +23297,9 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 ###### 9th-Level Implement Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement) with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement) with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23307,9 +23307,9 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 **Anathema:** Whenever you damage a creature using a magic or psionic ability and obtain a tier 3 outcome, that creature is also [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends). If the creature is within 10 squares when this [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) effect ends, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to make a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) against them.
 
-**Displacing III:** When you use the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Displacing I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the creature up to 5 squares. Additionally, the creature takes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on their next [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made before the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+**Displacing III:** When you use the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Displacing I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the creature up to 5 squares. Additionally, the creature takes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on their next [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made before the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
-**Erupting II:** The fire damage dealt by the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Erupting I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) increases to 6.
+**Erupting II:** The fire damage dealt by the [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)'s Erupting I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases to 6.
 
 **Forceful III:** Whenever you use a magic or psionic ability to [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) or [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) a creature, you can move that creature an additional 3 squares and that movement can be vertical. This replaces the benefit of Forceful II.
 
@@ -23321,11 +23321,11 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 **Rejuvenating III:** Whenever you use an ability that costs 1 or more of your [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource), roll a d10. On a 7 or higher, you gain 1 [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource), and you or a creature of your choice within 3 squares can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). This replaces the benefit of Rejuvenating II.
 
-**Warding III:** The [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) for the Warding I [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) becomes +18. Additionally, you and each ally within 3 squares of you has their [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores treated as 1 higher for the purpose of resisting [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency). This replaces the benefit of Warding II.
+**Warding III:** The [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) for the Warding I [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) becomes +18. Additionally, you and each ally within 3 squares of you has their [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores treated as 1 higher for the purpose of resisting [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency). This replaces the benefit of Warding II.
 
 ###### 9th-Level Implement Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)      | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                         | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)      | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                         | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |------------------|-----------------------------------------------------------|-------------------------|
 | Anathema         | An olothec tentacle                                       | Variac                  |
 | Displacing III   | The keystone from a gate used for crossing between worlds | Voll                    |
@@ -23337,9 +23337,10 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 | Rejuvenating III | A live flower that blooms only once a decade              | The First Language      |
 | Warding III      | Heartwood from a two-century-old tree                     | Zaliac                  |
 
+<!-- @type: rule | @group: treasure | @id: imbue-weapon -->
 ##### Imbue Weapon
 
-A weapon imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) grants you special benefits while it is wielded. Additionally, when a weapon receives its 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement), it grants your weapon abilities that deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) a +1 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). A 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) increases the damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +2, and a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) increases it to +3.
+A weapon imbued with an [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) grants you special benefits while it is wielded. Additionally, when a weapon receives its 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), it grants your weapon abilities that deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) a +1 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). A 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases the damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +2, and a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases it to +3.
 
 ###### Unarmed Strike Treasures
 
@@ -23349,7 +23350,7 @@ A hero who has a kit that uses unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.comb
 
 **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23375,7 +23376,7 @@ A hero who has a kit that uses unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.comb
 
 ###### 1st-Level Weapon Enhancements Table
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)   | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                    | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)   | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                    | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |---------------|----------------------------------------------------------------------|-------------------------|
 | Blood Bargain | The blood of a [devil](scc.v1:mcdm.heroes.v1/ancestry/devil)                                                 | Anjali                  |
 | Chilling I    | A piece of ice from Quintessence that never melts                    | Yllyric                 |
@@ -23389,9 +23390,9 @@ A hero who has a kit that uses unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.comb
 
 ###### 5th-Level Weapon Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A weapon with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A weapon with a 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23447,9 +23448,9 @@ A hero who has a kit that uses unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.comb
 
 ###### 9th-Level Weapon Enhancement
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A weapon with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement); varies
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A weapon with a 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure); varies
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in a language determined by the [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
@@ -23489,7 +23490,7 @@ A hero who has a kit that uses unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.comb
 
 ###### 9th-Level Weapon Enhancements
 
-| [Enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement)    | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                                                     | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
+| [Enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)    | [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite)                                                                                                                     | [Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) Language |
 |----------------|---------------------------------------------------------------------------------------------------------------------------------------|-------------------------|
 | Chilling III   | The weapon must be dipped in the Glacial Forge in the coldest depths of Hell                                                          | Yllyric                 |
 | Disrupting III | Wrappings from a mummy buried at least a century ago                                                                                  | Anjali                  |
@@ -26768,12 +26769,12 @@ Titles suitable for 3rd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 
 *The sword Vanartha has been remade, mightier now than on the day it was forged.*
 
-**Prerequisite:** You complete a downtime project to imbue armor, an [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or a weapon with a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement).
+**Prerequisite:** You complete a downtime project to imbue armor, an [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or a weapon with a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure).
 
 **Effect:** Choose one of the following benefits:
 
-- *Masterpiece:* The armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon can be imbued a fourth time, with any [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) the item qualifies for.
-- *Research Dividends:* You gain the [item prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite) for an armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) of your choice. Additionally, you learn the [project source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) language for that [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement).
+- *Masterpiece:* The armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon can be imbued a fourth time, with any [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) the item qualifies for.
+- *Research Dividends:* You gain the [item prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite) for an armor, [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement), or weapon [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) of your choice. Additionally, you learn the [project source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) language for that [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure).
 - *Skilled Hands:* You have a skill from the [crafting skill group](scc.v1:mcdm.heroes.v1/skill.group/crafting) that would have been used during the creation of the prerequisite item. If you already have that skill, you instead gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made using the skill. Additionally, you gain a second skill of your choice from the [crafting skill group](scc.v1:mcdm.heroes.v1/skill.group/crafting).
 - *Strong Hands Make Light Work:* Whenever you make a [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll), you can use [Might](scc.v1:mcdm.heroes.v1/rule.character/might) as the [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic).
 
@@ -29349,7 +29350,7 @@ The players can choose their hero's treasures, and can replace any [leveled trea
 
 #### Making New Treasures
 
-You can easily create new types of [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for heroes to find using the [enhancements](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) from the Imbue Treasure project in Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects).
+You can easily create new types of [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for heroes to find using the [enhancements](scc.v1:mcdm.heroes.v1/project/imbue-treasure) from the [Imbue Treasure](scc.v1:mcdm.heroes.v1/project/imbue-treasure) project in Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects).
 
 You can also take any of the treasures in this book and easily reskin them. Do you wish Gecko Gloves were actually boots? Just change the description and the Hands keywords and you're good to go. Do you want the Icemaker Maul to be a dagger that creates pools of acid instead of an ice field? Change the Heavy Weapon keyword and swap the [damage types](scc.v1:mcdm.heroes.v1/rule.damage/damage-type), and you're ready to rock! Simply changing keywords, damage, and descriptions for treasures isn't going to break the game.
 
