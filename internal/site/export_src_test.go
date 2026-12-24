@@ -53,3 +53,16 @@ func TestDropSourceTemplate(t *testing.T) {
 		t.Errorf("card lost: %q", out)
 	}
 }
+
+func TestSourceMarkdownRoundTrip(t *testing.T) {
+	body := "**Label:** [link](../x.md#a) with \"quotes\", 'apostrophes' and `code`.\n\n" +
+		"A back\\slash, \\* escape, <b>tags</b>, & and a literal &#10; entity.\n| a | b |"
+	carded := appendSourceTemplate([]byte("---\nname: X\n---\n\n<article>card</article>"), "\n"+body+"\n")
+	_, page := splitFrontmatter(string(carded))
+	if got, ok := sourceMarkdown(page); !ok || got != body {
+		t.Errorf("sourceMarkdown = %q, %v; want %q", got, ok, body)
+	}
+	if _, ok := sourceMarkdown("Plain markdown."); ok {
+		t.Error("found a template in a body without one")
+	}
+}

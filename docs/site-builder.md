@@ -368,7 +368,8 @@ pre-card markdown body appended as `<template class="sc-src" data-fmt="md"
 data-src="…">` — a **single line**, newlines encoded `&#10;`, because python-markdown's
 raw-HTML block detection is line-based and mangles both element content and multi-line
 attributes (two failed attempts before this shape). Consumed by v2 `sc-export.js`
-("Copy as Markdown" via `getAttribute("data-src")`). `dropSourceTemplate` strips the
+("Copy as Markdown" via `getAttribute("data-src")`), and at build time by
+`sourceMarkdown`, the inverse, for the rule and project index cards. `dropSourceTemplate` strips the
 island from transcluded cards in `embed_cards.go` `leafCard` — otherwise a class page
 would accumulate ~70 hidden source copies.
 
@@ -672,10 +673,20 @@ with `cardHref`, like the names and ledger fields on the same cards: `fishing.md
 `../fishing/` and `../rule/x.md` is written `../../rule/x/`. External and `#anchor`-only
 links stay as they are. A card copied into another page is then re-pointed by `rebaseLinks`.
 
-`embed_cards.go` includes projects in Read/chapter transclusion. The Imbue Armor,
-Imbue Implement and Imbue Weapon rule leaves use the same renderer because they
-contain enhancement projects. Links, lists, tables, and non-project headings remain available. The site
-stylesheet is `v2/docs/stylesheets/steel-project.css`.
+`embed_cards.go` includes projects in transclusion: Read/chapter pages, and rule pages
+such as Crafting Projects and Research Projects. The Imbue Armor, Imbue Implement and
+Imbue Weapon rule leaves use the same renderer because they contain enhancement
+projects. Only a page's own enhancement projects count: `hasEnhancementProjects` does
+not look inside a section with its own SCC code. So Crafting Projects, which holds
+them inside Imbue Treasure, stays markdown and embeds one card per project. Links,
+lists, tables, and non-project headings remain available. The site stylesheet is
+`v2/docs/stylesheets/steel-project.css`.
+
+The index cards (`cards.go`) read markdown, and these pages' bodies are HTML. For
+`rule` and `project` cards, `buildCardsContent` reads the page's `sc-src` template
+back with `sourceMarkdown` (`export_src.go`) when there is one, else the body.
+`projectCard` takes Goal, Roll, Prerequisite and Source only from above the first
+sub-heading, so Imbue Treasure does not show a nested enhancement's values.
 
 The parser only promotes a quoted H6+ heading to a section when it has an explicit
 `@type`. Unannotated quoted headings remain in the owning body, preventing an H6

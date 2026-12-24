@@ -146,6 +146,13 @@ func buildCardsContent(dir, dirName string, files, subdirs []string) (content st
 		if name == "" {
 			name = fileToTitle(f)
 		}
+		// A carded rule or project page's body is HTML, which their card
+		// builders cannot read: give them the markdown the page was built from.
+		if cardType == "rule" || cardType == "project" {
+			if src, ok := sourceMarkdown(body); ok {
+				body = src
+			}
+		}
 		sb.WriteString(cardFor(cardType, dirName, fm, body, f, name, docsRelDir(dir)))
 	}
 	sb.WriteString("</div>\n")
@@ -641,25 +648,28 @@ func saintCard(fm, body, file, name string) string {
 
 // projectCard renders a downtime project: flavor + the Project Goal stat and the
 // Roll-characteristic / Item-prerequisite / Project-source lines. Like treasure
-// project-crafting, these live as bold "**Label:**" body lines (the labels embed
-// links, so bodyLabeledLineLoose is used), not frontmatter; the flavor paragraph
-// follows the stat lines, so firstUnlabeledProse skips them.
+// project-crafting, these are read from the bold "**Label:**" body lines, which
+// keep their links (the labels embed links too, so bodyLabeledLineLoose is used);
+// the flavor paragraph follows the stat lines, so firstUnlabeledProse skips them.
+// Only the lines above the first sub-heading are the project's own: Imbue
+// Treasure has none, and its sub-sections hold enhancement projects of their own.
 func projectCard(fm, body, file, name string) string {
 	inner := ""
 	if f := firstUnlabeledProse(body); f != "" {
 		inner += flavorDiv(f, 200)
 	}
-	if v := bodyLabeledLineLoose(body, "Project Goal"); v != "" {
+	own, _ := parseTraitTree(body)
+	if v := bodyLabeledLineLoose(own, "Project Goal"); v != "" {
 		disp, tip := goalStat(stripMD(v))
 		inner += statsCells([]statCell{{val: disp, label: "Project Goal", title: tip}})
 	}
-	if v := bodyLabeledLineLoose(body, "Project Roll Characteristic"); v != "" {
+	if v := bodyLabeledLineLoose(own, "Project Roll Characteristic"); v != "" {
 		inner += lineBlock("Roll", inlineMD(v))
 	}
-	if v := bodyLabeledLineLoose(body, "Item Prerequisite"); v != "" {
+	if v := bodyLabeledLineLoose(own, "Item Prerequisite"); v != "" {
 		inner += lineBlock("Prerequisite", inlineMD(v))
 	}
-	if v := bodyLabeledLineLoose(body, "Project Source"); v != "" {
+	if v := bodyLabeledLineLoose(own, "Project Source"); v != "" {
 		inner += lineBlock("Source", inlineMD(v))
 	}
 	if inner == "" {
@@ -1131,8 +1141,9 @@ func careerLanguageCount(s string) string {
 	return s
 }
 
-// leadingNum matches the leading run of digits in a string.
-var leadingNum = regexp.MustCompile(`^\d+`)
+// leadingNum matches the number a string starts with, thousands separators
+// included ("3,000" is three thousand, not 3).
+var leadingNum = regexp.MustCompile(`^\d+(?:,\d{3})*`)
 
 // goalStat reduces a Project Goal value to its leading number for the stat box.
 // A goal with extra detail (e.g. "45 (yields 1d3 darts)") renders as "45*" with

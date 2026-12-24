@@ -397,7 +397,8 @@ func buildSection(cfg *Config, section SectionConfig, entries []sourceEntry, sta
 		}
 
 		// Original body, captured before the card transforms below replace it —
-		// carded pages stash it in a sc-src template for the export control.
+		// carded pages stash it in a sc-src template for the export control and
+		// the rule/project index cards.
 		_, origBody := splitFrontmatter(string(data))
 		wasCarded := false
 
@@ -468,7 +469,8 @@ func buildSection(cfg *Config, section SectionConfig, entries []sourceEntry, sta
 		data = embedSiblingAdvancement(data)
 
 		// Stash the pre-card markdown for the client-side export control
-		// (sc-export.js reads the sc-src template).
+		// (sc-export.js reads the sc-src template) and for the rule/project
+		// index cards (sourceMarkdown).
 		if wasCarded {
 			data = appendSourceTemplate(data, origBody)
 		}

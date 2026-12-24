@@ -1,9 +1,10 @@
 package site
 
 // Export-source island: carded leaf pages (ability/statblock/featureblock/
-// kit/companion) get their ORIGINAL markdown body stashed in a hidden
+// kit/companion/project) get their ORIGINAL markdown body stashed in a hidden
 // <template class="sc-src"> so the v2 "Copy as Markdown" control
-// (sc-export.js) can read it client-side. <template> content is inert —
+// (sc-export.js) can read it client-side, and so the rule and project index
+// cards (cards.go) can read it at build time. <template> content is inert —
 // browsers don't render it and the search indexer doesn't see it. SITE-ONLY.
 // See workspace docs/superpowers/plans/2026-07-01-p10-card-exports.md.
 
@@ -39,6 +40,21 @@ func appendSourceTemplate(carded []byte, origBody string) []byte {
 	out := string(carded)
 	out += "\n\n<template class=\"sc-src\" data-fmt=\"md\" data-src=\"" + src + "\"></template>\n"
 	return []byte(out)
+}
+
+// srcTemplateAttrRe captures the data-src value of a stashed source template.
+// The value is escaped by appendSourceTemplate, so it never holds a quote.
+var srcTemplateAttrRe = regexp.MustCompile(`<template class="sc-src" data-fmt="md" data-src="([^"]*)"></template>`)
+
+// sourceMarkdown is the inverse of appendSourceTemplate: it returns the
+// pre-card markdown (trimmed) stashed on a carded page body. ok=false when the
+// body carries no template.
+func sourceMarkdown(body string) (string, bool) {
+	m := srcTemplateAttrRe.FindStringSubmatch(body)
+	if m == nil {
+		return "", false
+	}
+	return html.UnescapeString(m[1]), true
 }
 
 // srcTemplateRe matches a stashed source template (appendSourceTemplate) for

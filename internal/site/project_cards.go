@@ -33,7 +33,8 @@ func buildProjectCardPage(data []byte) ([]byte, bool) {
 	intro, nodes := parseTraitTree(body)
 	if typ != "project" {
 		// The Imbue Armor/Implement/Weapon rule leaves also contain enhancement projects.
-		// Other rule pages keep their normal transclusion path.
+		// Other rule pages keep their normal transclusion path, among them Crafting
+		// Projects, whose enhancement projects belong to Imbue Treasure's own page.
 		if typ != "rule" || !hasEnhancementProjects(nodes) {
 			return data, false
 		}
@@ -63,8 +64,14 @@ func buildProjectCardPage(data []byte) ([]byte, bool) {
 	return []byte("---\n" + fm + "\n---\n\n" + card), true
 }
 
+// hasEnhancementProjects reports whether the page's own sections include an
+// enhancement project. A section with its own SCC code has its own page, so its
+// projects are that page's, not this one's.
 func hasEnhancementProjects(nodes []*traitNode) bool {
 	for _, n := range nodes {
+		if n.scc != "" {
+			continue
+		}
 		if projectEnhancementRe.MatchString(n.name) && len(content.ProjectFields(n.content)) == 4 {
 			return true
 		}

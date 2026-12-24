@@ -630,6 +630,8 @@ func TestGoalStat(t *testing.T) {
 	}{
 		{"45", "45", ""},   // plain number → no tooltip
 		{"450", "450", ""}, // multi-digit plain
+		{"3,000", "3,000", ""}, // thousands separator is part of the number
+		{"1,500 (see below)", "1,500*", "1,500 (see below)"},
 		{"45 (yields 1d3 darts)", "45*", "45 (yields 1d3 darts)"}, // parenthetical → abbreviated + tooltip
 		{"30 or 45 (see below)", "30*", "30 or 45 (see below)"},   // extra text after the leading number
 		{"450 1st Level: ...", "450*", "450 1st Level: ..."},      // trailing prose (data quirk)
@@ -730,7 +732,7 @@ func TestProjectCard(t *testing.T) {
 		`<div class="sc-card__type">Downtime Project</div>`,
 		`<div class="sc-card__name">Build Airship</div>`,
 		`>Project Goal</div>`,             // stat label
-		`title="3,000"`,                   // full goal in tooltip (goalStat)
+		`>3,000</div>`,                    // the goal, not "3*" (goalStat)
 		`Wind Crystal of Quintessence`,    // Item Prerequisite line
 		`Texts or lore in Low Rhyvian`,    // Project Source line
 		`When you start this project`,     // flavor (not a stat line)

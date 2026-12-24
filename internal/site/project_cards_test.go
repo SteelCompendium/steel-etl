@@ -204,3 +204,100 @@ func TestProjectCardCopiedLinks(t *testing.T) {
 		wantLinks(t, string(got), want)
 	}
 }
+
+// buildIndexPages runs the real page-then-index path over source files and
+// returns the built docs dir.
+func buildIndexPages(t *testing.T, files map[string]string) string {
+	t.Helper()
+	src, docs := t.TempDir(), t.TempDir()
+	for rel, data := range files {
+		p := filepath.Join(src, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(data), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result, err := Build(&Config{SourceDir: src, DocsDir: docs, Sections: []SectionConfig{
+		{Name: "Browse", Include: []string{"project/", "rule/"}},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range result.Errors {
+		t.Error(e)
+	}
+	return docs
+}
+
+const enhancementBody = "**Item Prerequisite:** A tool\n\n**Project Source:** A text\n\n" +
+	"**Project Roll Characteristic:** Reason\n\n**Project Goal:** 150\n\n**Swift:** More speed."
+
+// SC-773: the rule page is HTML by the time its index card is built.
+func TestRuleIndexCardFromCardedPage(t *testing.T) {
+	docs := buildIndexPages(t, map[string]string{
+		"rule/treasure/imbue-armor.md": "---\nname: Imbue Armor\ntype: rule\n---\n\n" +
+			"Imbued armor grants an [enhancement](enhancement.md).\n\n## 1st-Level Armor Enhancement\n\n" + enhancementBody,
+	})
+	if page := readFile(filepath.Join(docs, "Browse/rule/treasure/imbue-armor.md")); !strings.Contains(page, `class="pj"`) {
+		t.Fatalf("page not carded:\n%s", page)
+	}
+	index := readFile(filepath.Join(docs, "Browse/rule/treasure/index.md"))
+	if want := `<div class="sc-card__blurb">Imbued armor grants an enhancement.</div>`; !strings.Contains(index, want) {
+		t.Errorf("missing %s in:\n%s", want, index)
+	}
+}
+
+func TestProjectIndexCardFromCardedPage(t *testing.T) {
+	docs := buildIndexPages(t, map[string]string{
+		"project/build-airship.md": "---\nname: Build Airship\ntype: project\n---\n\n" +
+			"**[Item Prerequisite](../rule/downtime/item-prerequisite.md):** Wind Crystal\n\n" +
+			"**[Project Source](../rule/downtime/project-source.md):** Texts in Low Rhyvian\n\n" +
+			"**[Project Roll](../rule/downtime/project-roll.md) [Characteristic](../rule/character/characteristic.md):** " +
+			"[Might](../rule/character/might.md)\n\n**Project Goal:** 3,000\n\nYou hire a crew.",
+	})
+	index := readFile(filepath.Join(docs, "Browse/project/index.md"))
+	for _, want := range []string{
+		`<div class="sc-card__flavor">You hire a crew.</div>`,
+		`<div class="v" style="font-size:.72rem">3,000</div><div class="l">Project Goal</div>`,
+		`<b>Roll</b> <a href="../rule/character/might/">Might</a></div>`,
+		`<b>Prerequisite</b> Wind Crystal</div>`,
+		`<b>Source</b> Texts in Low Rhyvian</div>`,
+	} {
+		if !strings.Contains(index, want) {
+			t.Errorf("missing %s in:\n%s", want, index)
+		}
+	}
+}
+
+// Imbue Treasure has no goal of its own; the ones below its sub-headings are
+// its enhancement projects' and must not show on its card.
+func TestProjectIndexCardOwnFieldsOnly(t *testing.T) {
+	docs := buildIndexPages(t, map[string]string{
+		"project/imbue-treasure.md": "---\nname: Imbue Treasure\ntype: project\n---\n\n" +
+			"You can create treasures.\n\n## 1st-Level Armor Enhancement\n\n" + enhancementBody,
+	})
+	index := readFile(filepath.Join(docs, "Browse/project/index.md"))
+	if !strings.Contains(index, `<div class="sc-card__flavor">You can create treasures.</div>`) {
+		t.Errorf("missing flavor in:\n%s", index)
+	}
+	for _, borrowed := range []string{"sc-card__stats", "sc-card__line"} {
+		if strings.Contains(index, borrowed) {
+			t.Errorf("card borrowed a sub-section's %s:\n%s", borrowed, index)
+		}
+	}
+}
+
+func TestProjectCardRuleNestedEnhancements(t *testing.T) {
+	section := "## 1st-Level Armor Enhancement\n\n" + enhancementBody
+	nested := "---\nname: Crafting Projects\ntype: rule\n---\n\nIntro.\n\n" +
+		"## Imbue Treasure {data-scc=\"x/project/imbue-treasure\"}\n\n#" + section
+	if _, ok := buildProjectCardPage([]byte(nested)); ok {
+		t.Error("carded a rule page for another section's projects")
+	}
+	owns := "---\nname: Imbue Armor\ntype: rule\n---\n\nIntro.\n\n" + section
+	if _, ok := buildProjectCardPage([]byte(owns)); !ok {
+		t.Error("did not card a rule page that owns enhancement projects")
+	}
+}
