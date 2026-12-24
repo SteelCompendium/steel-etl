@@ -426,7 +426,7 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 	var (
 		tableSeen bool
 		usage     string
-		pending   string // "+ N" formula from a "**Power Roll + N:**" header, pending until the next tier list consumes it
+		pending   string // "+ N" or dice formula from a header line, pending until the next tier list consumes it
 		diceTiers [3]string
 		bareIdx   int
 		prose     []string // passive-only (no table): plain paragraphs, joined into Body
@@ -487,6 +487,10 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		// Power-roll header → formula for the NEXT tier list; not itself a block.
 		if m := prHeadRe.FindStringSubmatch(tp); m != nil {
 			pending = "+ " + strings.TrimSpace(m[1])
+			continue
+		}
+		if roll, ok := content.DiceHeaderRoll(tp); ok {
+			pending = roll
 			continue
 		}
 

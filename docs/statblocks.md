@@ -111,6 +111,10 @@ Power rolls come in **two forms**: the Monsters labeled form (`**Power Roll + N:
 <char>**` followed by three bare digit-led tier lines) — `sbDiceRe` lifts the dice from
 the title into `roll` and cleans `name`, and the bare lines map to `tier1/2/3` by
 position.
+A few Monsters retainer abilities head the labeled bullets with dice instead
+(`**2d10 + highest characteristic:**`): when that bold text is the whole line,
+`content.DiceHeaderRoll` (used by both the data and site statblock parsers) takes it as
+the `roll`.
 
 ### Broken pipe-table rows (source lint, SC-748)
 

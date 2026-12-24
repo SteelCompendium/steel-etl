@@ -124,7 +124,22 @@ var (
 	// "≤11:" labels).
 	sbDiceRe     = regexp.MustCompile(`^(.*?)\s+(\d+d\d+\s*\+\s*(?:\[[^\]]+\]\([^)]*\)|\S).*?)$`)
 	sbBareTierRe = regexp.MustCompile(`^\d`)
+	// diceHeaderRe matches a whole-line dice header, "**2d10 + highest
+	// characteristic:**", which some retainer abilities print in place of the
+	// Power Roll header (SC-751).
+	diceHeaderRe = regexp.MustCompile(`^\*\*(\d+d\d+\s*\+[^*\n]+):\*\*$`)
 )
+
+// DiceHeaderRoll returns the link-free roll ("2d10 + highest characteristic") of
+// a line that is nothing but a bold dice header. The site's statblock parser
+// shares it, so data and cards agree on what counts as a header.
+func DiceHeaderRoll(line string) (string, bool) {
+	m := diceHeaderRe.FindStringSubmatch(strings.TrimSpace(line))
+	if m == nil {
+		return "", false
+	}
+	return strings.TrimSpace(linkDisplay(m[1])), true
+}
 
 // splitBlockquoteBlocks breaks a body into individual blockquote blocks, one per
 // feature. Lines that begin with ">" form a block; a non-quote line (typically a
@@ -454,6 +469,11 @@ func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string
 		}
 		if pr := sbPowerRollRe.FindStringSubmatch(t); pr != nil {
 			pendingRoll = strings.TrimSuffix(strings.TrimSpace(linkDisplay(pr[1])), ":")
+			lastWasPlainProse = false
+			continue
+		}
+		if roll, ok := DiceHeaderRoll(t); ok {
+			pendingRoll = roll
 			lastWasPlainProse = false
 			continue
 		}
