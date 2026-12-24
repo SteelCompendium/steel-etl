@@ -3,8 +3,9 @@
 
 Skips headings, and never links inside existing [..](scc:..) / (scc.vN:..)
 links, inside <!-- comments -->, or inside markdown table separator rows. A match
-whose display text starts or ends mid-word is skipped and listed. Prints a
-unified-ish diff of changed lines. Writes only when --apply is passed.
+whose display text starts or ends mid-word, is empty, starts with a space or one
+of ,;:. or ends with a space is skipped and listed. Prints a unified-ish diff of
+changed lines. Writes only when --apply is passed.
 """
 import os, re, sys
 
@@ -45,12 +46,16 @@ for i, raw in enumerate(lines, 1):
         if "\x00" in masked[m.start():m.end()]:
             continue
         s, e = m.span(1)
-        if (s > 0 and raw[s-1].isalnum()) or raw[e:e+1].isalnum():
+        disp = m.group(1)
+        # the same shapes the source lint reports (link_boundary_lint.go)
+        if ((s > 0 and raw[s-1].isalnum()) or raw[e:e+1].isalnum()
+                or not disp or disp[0].isspace() or disp[0] in ",;:."
+                or disp[-1].isspace()):
             skipped += 1
-            print(f"L{i}: skipped, {m.group(1)!r} starts or ends mid-word: "
+            print(f"L{i}: skipped, {disp!r} does not cover whole words: "
                   f"...{raw[max(0, s-30):e+30]}...")
             continue
-        spans.append((s, e, m.group(1)))
+        spans.append((s, e, disp))
     if not spans:
         out.append(raw); continue
     new = raw
@@ -62,7 +67,7 @@ for i, raw in enumerate(lines, 1):
     out.append(new)
 
 print(f"\n== {changed} replacement(s) on rule {PATTERN!r} -> {CODE}, "
-      f"{skipped} mid-word match(es) skipped ==")
+      f"{skipped} match(es) not on whole words skipped ==")
 if APPLY and changed:
     open(DOC, "w", encoding="utf-8").write("\n".join(out))
     print("APPLIED.")
