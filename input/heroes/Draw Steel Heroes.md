@@ -472,7 +472,7 @@ Whenever you see a rule or game term in the glossary index underlined in cross-r
 
 **[Sage](scc.v1:mcdm.heroes.v1/career/sage):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [research projects](scc.v1:mcdm.heroes.v1/rule.downtime/research-project) for a hero.
 
-**[Saint](scc.v1:mcdm.heroes.v1/rule.world/saint):** A legendary disciple of a god who can grant [divine power](scc.v1:mcdm.heroes.v1/feature.conduit.level-10/divine-power) to creatures who venerate them.
+**[Saint](scc.v1:mcdm.heroes.v1/rule.world/saint):** A legendary disciple of a god who can grant divine power to creatures who venerate them.
 
 **[Save Ends](scc.v1:mcdm.heroes.v1/rule.general/saving-throw):** An effect noted as "(save ends)" lasts until the creature affected by it succeeds on a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw), or until a combat encounter ends.
 
@@ -966,7 +966,7 @@ Western [Vasloria](scc.v1:mcdm.heroes.v1/rule.world/vasloria), including most of
 
 Under Omund's rule, order thrived. Roads were safe. People could even walk into the woods unafraid of meeting anything more threatening than a nymph or conversational manticore.
 
-Omund died 15 years ago and so died the rule of law. Now the forest claims the towns and roads once held safe. The woods are dangerous. Their only law... [tooth and claw](scc.v1:mcdm.heroes.v1/feature.fury.level-2/tooth-and-claw).
+Omund died 15 years ago and so died the rule of law. Now the forest claims the towns and roads once held safe. The woods are dangerous. Their only law... tooth and claw.
 
 Omund was betrayed and his castle fell to Ajax the Invincible, now called the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint). His wizard Mortum unlocked the secret of the ancient sky elf flying cities, and raised the Chrysopolis, Ajax's city-fortress in the sky.
 
@@ -4812,7 +4812,7 @@ When you use an ability outside of combat that lets you spend unlimited wrath on
 <!-- @type: feature -->
 #### Judgment
 
-You pick out the enemies most worthy of your wrath and place a divine [judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) upon them, censoring them with the power of your god. You have the following ability.
+You pick out the enemies most worthy of your wrath and place a divine judgment upon them, censoring them with the power of your god. You have the following ability.
 
 <!-- @type: ability -->
 > ###### Judgment
@@ -5187,7 +5187,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 <!-- @type: ability | @cost: 5 Wrath -->
 > ###### Censored (5 Wrath)
 > 
-> *Judged and [sentenced](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-2/sentenced).*
+> *Judged and sentenced.*
 > 
 > | **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon**  |               **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |----------------------------|------------------------------:|
@@ -5376,7 +5376,7 @@ As a 3rd-level [censor](scc.v1:mcdm.heroes.v1/class/censor), you gain the follow
 <!-- @type: feature -->
 #### Look On My Work and Despair
 
-Your [judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) has grown in [divine power](scc.v1:mcdm.heroes.v1/feature.conduit.level-10/divine-power), instilling fear in those you condemn. Whenever you use your [Judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) ability, you can spend 1 wrath, and if the target has P < AVERAGE, they are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you (save ends). Additionally, whenever a creature judged by you is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and you use [Judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), if the new target has P < STRONG, they are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you (save ends). If the target is already [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you, they instead take holy damage equal to twice your [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) score.
+Your [judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) has grown in divine power, instilling fear in those you condemn. Whenever you use your [Judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) ability, you can spend 1 wrath, and if the target has P < AVERAGE, they are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you (save ends). Additionally, whenever a creature judged by you is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and you use [Judgment](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/judgment) as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), if the new target has P < STRONG, they are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you (save ends). If the target is already [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) of you, they instead take holy damage equal to twice your [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) score.
 
 <!-- @type: feature -->
 #### 7-Wrath Ability
@@ -6178,7 +6178,7 @@ When you gain wrath at the start of each of your [turns](scc.v1:mcdm.heroes.v1/r
 <!-- @type: class | @id: conduit -->
 ## Conduit
 
-The power of the gods flows through you! As a vessel for [divine power](scc.v1:mcdm.heroes.v1/feature.conduit.level-10/divine-power), you don't just keep your allies in the fight. You make those allies more effective, even as you rain divine energy down upon your foes. Though the deity or [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) you serve might have other faithful and clergy, you are special among worshippers, receiving your abilities from the highest source.
+The power of the gods flows through you! As a vessel for divine power, you don't just keep your allies in the fight. You make those allies more effective, even as you rain divine energy down upon your foes. Though the deity or [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) you serve might have other faithful and clergy, you are special among worshippers, receiving your abilities from the highest source.
 
 **As a [conduit](scc.v1:mcdm.heroes.v1/class/conduit), you heal and buff your allies, and debuff your foes while smiting them with divine magic. The spark of divinity within you shines, filling your enemies with awe and making you more worldly and aware.**
 
@@ -7949,7 +7949,7 @@ As a 10th-level [conduit](scc.v1:mcdm.heroes.v1/class/conduit), you gain the fol
 <!-- @type: feature -->
 #### Avatar
 
-You are now an [avatar](scc.v1:mcdm.heroes.v1/feature.conduit.level-10/avatar) of your god! When you use your Prayer feature, you can be affected by up to three prayers at once, and you can change all those prayers and your ward as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. You can also use a maneuver to activate one of your domain effects (see [Domain Piety and Effects](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/domain-piety-and-effects)) without needing to pray.
+You are now an avatar of your god! When you use your Prayer feature, you can be affected by up to three prayers at once, and you can change all those prayers and your ward as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. You can also use a maneuver to activate one of your domain effects (see [Domain Piety and Effects](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/domain-piety-and-effects)) without needing to pray.
 
 Additionally, whenever you take a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can open a portal to rest in the presence of your deity and bring along any allies. When you do, you can ask your deity three questions, which the Director must answer honestly if your deity knows the answers (though they might answer cryptically or incompletely). When you finish your [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you and your allies can appear at any location in the timescape where someone worships your deity.
 
@@ -9541,7 +9541,7 @@ You gain one skill of your choice.
 <!-- @type: class | @id: fury -->
 ## Fury
 
-You do not temper the heat of battle within you. You unleash it! Your experience in the wild taught you the secrets of predators, and now, like the raptor, the [panther](scc.v1:mcdm.heroes.v1/kit/panther), the wolf, you channel [unfettered](scc.v1:mcdm.heroes.v1/feature.fury.level-5/unfettered) anger into martial prowess. Primordial Chaos is your ally. Let others use finesse to clean up the wreckage left in your wake.
+You do not temper the heat of battle within you. You unleash it! Your experience in the wild taught you the secrets of predators, and now, like the raptor, the [panther](scc.v1:mcdm.heroes.v1/kit/panther), the wolf, you channel unfettered anger into martial prowess. Primordial Chaos is your ally. Let others use finesse to clean up the wreckage left in your wake.
 
 **As a [fury](scc.v1:mcdm.heroes.v1/class/fury), you devastate foes with overwhelming might, hurl yourself and enemies around the battlefield, and grow stronger as your ferocity increases. Nature has no concept of fairness—and neither do you.**
 
@@ -9575,7 +9575,7 @@ You do not temper the heat of battle within you. You unleash it! Your experience
 
 | Level | Features                                                                                                                        | Abilities                 | Aspect Abilities |
 |-------|---------------------------------------------------------------------------------------------------------------------------------|---------------------------|------------------|
-| 1st   | [Primordial Aspect](scc.v1:mcdm.heroes.v1/feature.fury.level-1/primordial-aspect), [Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/ferocity), [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity), [Aspect Features](scc.v1:mcdm.heroes.v1/feature.fury.level-1/1st-level-aspect-features), [Aspect Triggered Action](scc.v1:mcdm.heroes.v1/feature.fury.level-1/aspect-triggered-action), [Mighty Leaps](scc.v1:mcdm.heroes.v1/feature.fury.level-1/mighty-leaps), [Fury Abilities](scc.v1:mcdm.heroes.v1/feature.fury.level-1/fury-abilities)           | Signature, 3, 5           | -                |
+| 1st   | [Primordial Aspect](scc.v1:mcdm.heroes.v1/feature.fury.level-1/primordial-aspect), [Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/ferocity), [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity), [Aspect Features](scc.v1:mcdm.heroes.v1/feature.fury.level-1/1st-level-aspect-features), [Aspect Triggered Action](scc.v1:mcdm.heroes.v1/feature.fury.level-1/aspect-triggered-action), [Mighty Leaps](scc.v1:mcdm.heroes.v1/feature.fury.level-1/mighty-leaps), [Fury Abilities](scc.v1:mcdm.heroes.v1/feature.fury.level-1/fury-abilities)           | Signature, 3, 5           | -                |
 | 2nd   | [Perk](scc.v1:mcdm.heroes.v1/feature.fury.level-2/perk), [Aspect Feature](scc.v1:mcdm.heroes.v1/feature.fury.level-2/2nd-level-aspect-feature), [Aspect Ability](scc.v1:mcdm.heroes.v1/feature.fury.level-2/2nd-level-aspect-ability)                                                                                            | Signature, 3, 5           | 5                |
 | 3rd   | [Aspect Feature](scc.v1:mcdm.heroes.v1/feature.fury.level-3/3rd-level-aspect-feature), [7-Ferocity Ability](scc.v1:mcdm.heroes.v1/feature.fury.level-3/7-ferocity-ability)                                                                                              | Signature, 3, 5, 7        | 5                |
 | 4th   | [Characteristic Increase](scc.v1:mcdm.heroes.v1/feature.fury.level-4/characteristic-increase), [Damaging Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-4/damaging-ferocity), [Growing Ferocity Improvement](scc.v1:mcdm.heroes.v1/feature.fury.level-4/growing-ferocity-improvement), [Perk](scc.v1:mcdm.heroes.v1/feature.fury.level-4/perk), [Primordial Attunement](scc.v1:mcdm.heroes.v1/feature.fury.level-4/primordial-attunement), [Primordial Strike](scc.v1:mcdm.heroes.v1/feature.fury.level-4/primordial-strike), [Skill](scc.v1:mcdm.heroes.v1/feature.fury.level-4/skill) | Signature, 3, 5, 7        | 5                |
@@ -9630,7 +9630,7 @@ When you use an ability outside of combat that lets you spend unlimited ferocity
 
 You gain certain benefits in combat based on the amount of ferocity you have (see 1st-Level Aspect Features for details). These benefits last until the end of your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), even if a benefit would become unavailable to you because of the amount of ferocity you spend during your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
-Some [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) benefits can be applied only if you are a specific level or higher, with the level of those benefits noted in the various [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) tables in this section.
+Some [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) benefits can be applied only if you are a specific level or higher, with the level of those benefits noted in the various [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) tables in this section.
 
 ###### Berserker Growing Ferocity Table
 
@@ -9670,7 +9670,7 @@ Your [primordial aspect](scc.v1:mcdm.heroes.v1/feature.fury.level-1/primordial-a
 <!-- @type: feature | @subclass: stormwight -->
 ##### Beast Shape
 
-You can use and gain the benefits of a stormwight kit (see [Stormwight Kits](scc.v1:mcdm.heroes.v1/feature.fury.stormwight-kits/kit-features)). Your stormwight kit grants you a number of benefits, including benefits tied to your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) feature.
+You can use and gain the benefits of a stormwight kit (see [Stormwight Kits](scc.v1:mcdm.heroes.v1/feature.fury.stormwight-kits/kit-features)). Your stormwight kit grants you a number of benefits, including benefits tied to your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) feature.
 
 <!-- @type: feature -->
 ##### Kit
@@ -9682,14 +9682,14 @@ You can use and gain the benefits of a kit. See Chapter 6: [Kits](scc.v1:mcdm.he
 
 You are never [surprised](scc.v1:mcdm.heroes.v1/rule.combat/surprised). Additionally, whenever you would [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) a target with [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), you can [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) them instead.
 
-As your ferocity grows, you gain benefits as noted on the Reaver [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
+As your ferocity grows, you gain benefits as noted on the Reaver [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
 
 <!-- @type: feature | @subclass: berserker -->
 ##### Primordial Strength
 
 Whenever you damage an object with a weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) deals extra damage equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. Additionally, whenever you [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) another creature into an object, the creature takes extra damage equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-As your ferocity grows, you gain benefits as noted on the Berserker [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
+As your ferocity grows, you gain benefits as noted on the Berserker [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
 
 <!-- @type: feature | @subclass: stormwight -->
 ##### Relentless Hunter
@@ -10229,7 +10229,7 @@ The first time you take damage each [combat round](scc.v1:mcdm.heroes.v1/rule.co
 <!-- @type: feature -->
 #### Growing Ferocity Improvement
 
-Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) feature provides additional benefits when you have 8 or more ferocity.
+Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) feature provides additional benefits when you have 8 or more ferocity.
 
 <!-- @type: feature -->
 #### Perk
@@ -10521,7 +10521,7 @@ When you gain ferocity at the start of each of your [turns](scc.v1:mcdm.heroes.v
 <!-- @type: feature -->
 #### Growing Ferocity Improvement
 
-Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) feature provides additional benefits when you have 10 or more ferocity.
+Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) feature provides additional benefits when you have 10 or more ferocity.
 
 <!-- @type: feature -->
 #### Skill
@@ -10602,7 +10602,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 <!-- @type: ability | @cost: 11 Ferocity -->
 > ###### Primordial Rage (11 Ferocity)
 >
-> *Your ferocity manifests into [primordial power](scc.v1:mcdm.heroes.v1/feature.fury.level-10/primordial-power).*
+> *Your ferocity manifests into primordial power.*
 >
 > | **Magic**   | **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-------------|-------------:|
@@ -10776,7 +10776,7 @@ Your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) and [Agility](scc.v1:mc
 <!-- @type: feature -->
 #### Growing Ferocity Improvement
 
-Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) feature provides additional benefits when you have 12 or more ferocity.
+Your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) feature provides additional benefits when you have 12 or more ferocity.
 
 <!-- @type: feature -->
 #### Perk
@@ -10850,7 +10850,7 @@ You wear no armor and wield only your unarmed [strikes](scc.v1:mcdm.heroes.v1/ru
 <!-- @type: feature -->
 ##### Kit Bonuses
 
-These [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) apply in your true form, your [animal form](scc.v1:mcdm.heroes.v1/complication/animal-form), and your hybrid form. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for information on [kit bonuses](scc.v1:mcdm.heroes.v1/feature.fury.boren/kit-bonuses).
+These [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) apply in your true form, your [animal form](scc.v1:mcdm.heroes.v1/complication/animal-form), and your hybrid form. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for information on kit bonuses.
 
 ##### Signature Ability
 
@@ -10859,12 +10859,12 @@ You gain a new [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-a
 <!-- @type: feature -->
 ##### Growing Ferocity
 
-Each stormwight kit grants a set of benefits for your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) feature.
+Each stormwight kit grants a set of benefits for your [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-1/growing-ferocity) feature.
 
 <!-- @type: kit | @id: boren -->
 #### Boren
 
-With this stormwight kit, you channel your [primordial ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-10/primordial-ferocity) into the form of a bear, becoming large, durable, and imposing. [Boren](scc.v1:mcdm.heroes.v1/kit/boren) are tied to the craggy, rocky north, and this aspect is associated with the blizzard's bitter cold.
+With this stormwight kit, you channel your primordial ferocity into the form of a bear, becoming large, durable, and imposing. [Boren](scc.v1:mcdm.heroes.v1/kit/boren) are tied to the craggy, rocky north, and this aspect is associated with the blizzard's bitter cold.
 
 <!-- @type: feature -->
 ##### Aspect Benefits
@@ -10929,7 +10929,7 @@ As your ferocity grows, you gain benefits as noted on the [Boren](scc.v1:mcdm.he
 <!-- @type: kit | @id: corven -->
 #### Corven
 
-With this stormwight kit, you channel your [primordial ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-10/primordial-ferocity) into the form of a crow, becoming stealthy and quick. [Corven](scc.v1:mcdm.heroes.v1/kit/corven) are tied to the mountain passes and the hot winds that flow through them. This aspect is associated with the warm and fast-rising anabatic wind.
+With this stormwight kit, you channel your primordial ferocity into the form of a crow, becoming stealthy and quick. [Corven](scc.v1:mcdm.heroes.v1/kit/corven) are tied to the mountain passes and the hot winds that flow through them. This aspect is associated with the warm and fast-rising anabatic wind.
 
 <!-- @type: feature -->
 ##### Aspect Benefits
@@ -10981,7 +10981,7 @@ Your primordial [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) is 
 <!-- @type: feature -->
 ##### Growing Ferocity
 
-As your ferocity grows, you gain benefits as noted on the [Corven](scc.v1:mcdm.heroes.v1/kit/corven) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
+As your ferocity grows, you gain benefits as noted on the [Corven](scc.v1:mcdm.heroes.v1/kit/corven) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.corven/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
 
 ###### Corven Growing Ferocity Table
 
@@ -10997,7 +10997,7 @@ As your ferocity grows, you gain benefits as noted on the [Corven](scc.v1:mcdm.h
 <!-- @type: kit | @id: raden -->
 #### Raden
 
-With this stormwight kit, you channel your [primordial ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-10/primordial-ferocity) into the form of a rat, becoming mobile and elusive. [Raden](scc.v1:mcdm.heroes.v1/kit/raden) are associated with the wild nature of the rat, before cities became their habitat. This aspect is associated with the rat flood—a surge of corrupted water that draws forth hordes of rats.
+With this stormwight kit, you channel your primordial ferocity into the form of a rat, becoming mobile and elusive. [Raden](scc.v1:mcdm.heroes.v1/kit/raden) are associated with the wild nature of the rat, before cities became their habitat. This aspect is associated with the rat flood—a surge of corrupted water that draws forth hordes of rats.
 
 <!-- @type: feature -->
 ##### Aspect Benefits
@@ -11049,7 +11049,7 @@ Your primordial [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) is 
 <!-- @type: feature -->
 ##### Growing Ferocity
 
-As your ferocity grows, you gain benefits as noted on the [Raden](scc.v1:mcdm.heroes.v1/kit/raden) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
+As your ferocity grows, you gain benefits as noted on the [Raden](scc.v1:mcdm.heroes.v1/kit/raden) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.raden/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
 
 ###### Raden Growing Ferocity Table
 
@@ -11065,7 +11065,7 @@ As your ferocity grows, you gain benefits as noted on the [Raden](scc.v1:mcdm.he
 <!-- @type: kit | @id: vuken -->
 #### Vuken
 
-With this stormwight kit, you channel your [primordial ferocity](scc.v1:mcdm.heroes.v1/feature.fury.level-10/primordial-ferocity) into the form of a wolf, becoming a fleet-footed hunter. [Vuken](scc.v1:mcdm.heroes.v1/kit/vuken) are tied to forests and open steppes, and this aspect is associated with the thunderstorm.
+With this stormwight kit, you channel your primordial ferocity into the form of a wolf, becoming a fleet-footed hunter. [Vuken](scc.v1:mcdm.heroes.v1/kit/vuken) are tied to forests and open steppes, and this aspect is associated with the thunderstorm.
 
 <!-- @type: feature -->
 ##### Aspect Benefits
@@ -11115,7 +11115,7 @@ Your primordial [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) is 
 <!-- @type: feature -->
 ##### Growing Ferocity
 
-As your ferocity grows, you gain benefits as noted on the [Vuken](scc.v1:mcdm.heroes.v1/kit/vuken) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.boren/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
+As your ferocity grows, you gain benefits as noted on the [Vuken](scc.v1:mcdm.heroes.v1/kit/vuken) [Growing Ferocity](scc.v1:mcdm.heroes.v1/feature.fury.vuken/growing-ferocity) table. Benefits are cumulative except where an improved benefit replaces a lesser benefit.
 
 ###### Vuken Growing Ferocity Table
 
@@ -12040,7 +12040,7 @@ Choose one of the following abilities.
 <!-- @type: ability | @cost: 9 Discipline | @subclass: cryokinetic -->
 > ###### Wall of Ice (9 Discipline)
 >
-> *You create a [wall of ice](scc.v1:mcdm.heroes.v1/feature.ability.null.level-6/wall-of-ice).*
+> *You create a wall of ice.*
 >
 > | **Area, Psionic, [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged)** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |---------------------------|----------------:|
@@ -12240,7 +12240,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 <!-- @type: ability | @cost: 11 Discipline | @subtype: triggered -->
 > ###### Synaptic Anchor (11 Discipline)
 >
-> *You disrupt an enemy's strike and create a [feedback loop](scc.v1:mcdm.heroes.v1/feature.ability.talent.level-1/feedback-loop) in their mind, preventing them from focusing on future attacks.*
+> *You disrupt an enemy's strike and create a feedback loop in their mind, preventing them from focusing on future attacks.*
 >
 > | **Psionic**            |           **Free [triggered](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action)** |
 > |------------------------|-----------------------------:|
@@ -12564,7 +12564,7 @@ You have the following ability.
 <!-- @type: ability | @subclass: harlequin-mask -->
 > ###### I'm No Threat
 > 
-> *Taking on an illusory countenance gives you an advantage on [subterfuge](scc.v1:mcdm.heroes.v1/feature.shadow.level-10/subterfuge).*
+> *Taking on an illusory countenance gives you an advantage on subterfuge.*
 > 
 > | **Magic**   | **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-------------|-------------:|
@@ -14524,7 +14524,7 @@ Choose one of the following abilities.
 <!-- @type: ability | @cost: 9 Focus | @subtype: triggered | @subclass: vanguard -->
 > ###### Instant Retaliation (9 Focus)
 >
-> *You [parry](scc.v1:mcdm.heroes.v1/feature.ability.tactician.level-1/parry) with almost [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).*
+> *You parry with almost [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).*
 >
 > | **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), Weapon** | **Free [triggered](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action)** |
 > | ------------------------------------|-------------------:|
@@ -16534,7 +16534,7 @@ You start off with the [Choreography](scc.v1:mcdm.heroes.v1/feature.ability.trou
 <!-- @type: ability -->
 > ###### Choreography
 >
-> *Taps, kicks, steps. It's all "[choreography](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/choreography)."*
+> *Taps, kicks, steps. It's all "choreography."*
 >
 > | **Area, Magic, Performance** |                         **[No action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |------------------------------|--------------------------------------:|
@@ -17782,7 +17782,7 @@ Choose one of the following abilities.
 <!-- @type: ability | @cost: 11 Drama | @subclass: virtuoso -->
 > ###### Jam Session (11 Drama)
 >
-> *Your [jam session](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-9/jam-session) creates new genres that compel everyone to get up and move.*
+> *Your jam session creates new genres that compel everyone to get up and move.*
 >
 > | **Area, Magic** |               **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-----------------|------------------------------:|
@@ -18361,7 +18361,7 @@ You wear light armor and wield a shield and a light weapon.
 <!-- @type: ability | @subtype: signature -->
 ###### Raider's Awe
 
-*You execute a brutal strike that leaves your foe reeling. (Previously known as "[Shock and Awe](scc.v1:mcdm.heroes.v1/feature.tactician.level-7/shock-and-awe)")*
+*You execute a brutal strike that leaves your foe reeling. (Previously known as "Shock and Awe")*
 
 | **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** |     **Main action** |
 |-----------------------------------|--------------------:|
@@ -21942,7 +21942,7 @@ When you take a main action, you most often do so to use a unique ability grante
 
 You can also use your main action to help another creature regain [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), [charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) into battle, [defend](scc.v1:mcdm.heroes.v1/feature.common.main-actions/defend) yourself, or make a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
 
-You can convert your main action into a maneuver or a move action, allowing you to [take two](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-5/take-two) maneuvers or move actions on your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+You can convert your main action into a maneuver or a move action, allowing you to take two maneuvers or move actions on your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: charge -->
 #### Charge
@@ -25587,7 +25587,7 @@ For combat-focused heroes, weapons channeling magic and psionic power can easily
 
 **1st Level:** Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon gains a +1 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). Additionally, whenever you deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) with this weapon, you can immediately [shift](scc.v1:mcdm.heroes.v1/movement/shifting) 1 square. As well, while you wield or carry the weapon and are present in a negotiation, if an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) in the negotiation has the greed, legacy, power, or revelry motivation, their starting interest increases by 1 (to a maximum of 5).
 
-**5th Level:** The weapon's damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) increases to +2. Additionally, when you make an [opportunity attack](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) against an enemy of your [size](scc.v1:mcdm.heroes.v1/rule.character/size) or smaller, you can use [fancy footwork](scc.v1:mcdm.heroes.v1/feature.ability.swashbuckler/fancy-footwork) to knock them [prone](scc.v1:mcdm.heroes.v1/condition/prone). You also earn 1 [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown).
+**5th Level:** The weapon's damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) increases to +2. Additionally, when you make an [opportunity attack](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) against an enemy of your [size](scc.v1:mcdm.heroes.v1/rule.character/size) or smaller, you can use fancy footwork to knock them [prone](scc.v1:mcdm.heroes.v1/condition/prone). You also earn 1 [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown).
 
 **9th Level:** The weapon's damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) increases to +3. Additionally, you have a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on any [test](scc.v1:mcdm.heroes.v1/rule.test/test) you make using a skill you have from the [interpersonal skill group](scc.v1:mcdm.heroes.v1/skill.group/interpersonal).
 
@@ -26130,7 +26130,7 @@ Titles suitable for 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 <!-- @type: title -->
 #### Dwarven Legionnaire
 
-*I have learned much. It might be your courage that inspires others. Watch your opponent's shield as well as their sword. And above all, [stand fast](scc.v1:mcdm.heroes.v1/feature.censor.level-5/stand-fast), and do not yield.*
+*I have learned much. It might be your courage that inspires others. Watch your opponent's shield as well as their sword. And above all, stand fast, and do not yield.*
 
 **Prerequisite:** You fight alongside three or more [dwarves](scc.v1:mcdm.heroes.v1/ancestry/dwarf).
 
@@ -26434,7 +26434,7 @@ Titles suitable for 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 **Effect:** Choose one of the following benefits:
 
 - *Blood Mage:* When you use an area ability with the Magic or Psionic keyword, you can take damage equal to your level to increase the ability's area by 1 until the end of the encounter. If the area is a line, you increase the size of one dimension, not both. This damage can't be reduced in any way. You can use this benefit only once per use of an ability.
-- *Bloody Murder:* When you deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) to a creature with a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), you can take damage equal to your level to deal twice that much corruption damage to the creature. The damage you take from this title can't be reduced in any way. You can use this benefit only once per ability. If the creature is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) by this corruption damage, the creature explodes in a [shower of blood](scc.v1:mcdm.heroes.v1/feature.ability.fury.level-9/shower-of-blood) and you regain the [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) you lost. You can't use this benefit on creatures without blood, such as constructs, elementals, or undead.
+- *Bloody Murder:* When you deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) to a creature with a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), you can take damage equal to your level to deal twice that much corruption damage to the creature. The damage you take from this title can't be reduced in any way. You can use this benefit only once per ability. If the creature is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) by this corruption damage, the creature explodes in a shower of blood and you regain the [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) you lost. You can't use this benefit on creatures without blood, such as constructs, elementals, or undead.
 - *I Reject This Evil Power!:* You gain corruption immunity equal to your level.
 
 <!-- @type: title -->
@@ -27147,7 +27147,7 @@ For instance, the High City of Dalrath, a small barony in northern Aendrim, has 
 
 Because of all these gods and [saints](scc.v1:mcdm.heroes.v1/rule.world/saint), religion in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) is a very à la carte affair. There are [human](scc.v1:mcdm.heroes.v1/ancestry/human) heroes in the elf pantheon. There are [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) [saints](scc.v1:mcdm.heroes.v1/rule.world/saint) in many [human](scc.v1:mcdm.heroes.v1/ancestry/human) pantheons. Elder or younger, the gods do not care much about their [followers](scc.v1:mcdm.heroes.v1/rule.general/follower)' biology. If you devote your life to the teachings of a god and do good works in their name, you can expect to be rewarded regardless of your ancestry. And, though the Age of [Saints](scc.v1:mcdm.heroes.v1/rule.world/saint) is long past, most folk believe it is still possible for a mortal to ascend to sainthood or herodom, even in this late age.
 
-Lastly, though rulers across the land instinctively believe the gods are paying more attention to them because they are queens or dukes or the heads of a powerful wizard order or guild... there is no evidence of this. As far as theologists can tell, the gods seem to view every soul as equally worthy. Many of the tales of [saints](scc.v1:mcdm.heroes.v1/rule.world/saint) and heroes feature characters of enormous [divine power](scc.v1:mcdm.heroes.v1/feature.conduit.level-10/divine-power) battling over the soul of a normal person with no station or power or inheritance.
+Lastly, though rulers across the land instinctively believe the gods are paying more attention to them because they are queens or dukes or the heads of a powerful wizard order or guild... there is no evidence of this. As far as theologists can tell, the gods seem to view every soul as equally worthy. Many of the tales of [saints](scc.v1:mcdm.heroes.v1/rule.world/saint) and heroes feature characters of enormous divine power battling over the soul of a normal person with no station or power or inheritance.
 
 As much as it annoys the great and the good, the gods view all mortals as equals.
 
@@ -27349,7 +27349,7 @@ Zarok's *The Conversations* are still quoted today. There is a long legal tradit
 
 **Domains:** Knowledge, Sun
 
-Valak-koth the Seeker, the Delver, the [Unquenchable Fire](scc.v1:mcdm.heroes.v1/feature.ability.elementalist.level-9/unquenchable-fire), Koth Who Brought Light to Darkness, said she heard voices in the rock as a child. These days this would result in a visit to the apothecary or a change in diet, but in those days the world was young and a child who heard voices might turn out to be a prophet of Ord. Her parents listened and soon none doubted.
+Valak-koth the Seeker, the Delver, the Unquenchable Fire, Koth Who Brought Light to Darkness, said she heard voices in the rock as a child. These days this would result in a visit to the apothecary or a change in diet, but in those days the world was young and a child who heard voices might turn out to be a prophet of Ord. Her parents listened and soon none doubted.
 
 She would run, heedless of danger, into the dark caves below and wherever she pointed, marvels were found: metals, gems, fantastic ores. Caves as big as nations. It was Valak-koth it was who first discovered aerithyst, the Sungem, a crystal mineral which glows upon contact with living things.
 
@@ -27990,7 +27990,7 @@ She is the goddess of creation and for some of her [followers](scc.v1:mcdm.heroe
 
 Captain Kalisdrossa was the leader of Sword Squadron an elite cadre of legendary UNISOL fighter pilots. Her crew believed unwaveringly that with Kalisdrossa as their leader, though one or two may perish in battle, the squadron would always come home.
 
-In the legendary Battle of Cassiar IV against Grotenhulk the Evolver, flagship of the protean fleet, the protean mutate-commander Oruth-phor intended to break Sword Squadron's winning streak, and from the body of PCS Grotenhulk, a giant swam of living drone-sprites, each specially evolved to [seek and destroy](scc.v1:mcdm.heroes.v1/feature.ability.fury.level-6/seek-and-destroy) UNISOL Arrestor-class ships, spawned.
+In the legendary Battle of Cassiar IV against Grotenhulk the Evolver, flagship of the protean fleet, the protean mutate-commander Oruth-phor intended to break Sword Squadron's winning streak, and from the body of PCS Grotenhulk, a giant swam of living drone-sprites, each specially evolved to seek and destroy UNISOL Arrestor-class ships, spawned.
 
 Sword Squadron's meson repeaters were too imprecise to target the tiny drone-sprites. Not only were the pilots unable to carry out their orders, they were being picked off one by one. Many privately believed this was the final flight of Sword Squadron.
 
