@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/scc"
 	"gopkg.in/yaml.v3"
 )
 
@@ -39,7 +40,10 @@ func (g *MarkdownGenerator) WriteSection(sccCode string, parsed *content.ParsedC
 	return os.WriteFile(fullPath, []byte(out), 0644)
 }
 
-// SCCToFilePath converts an SCC code to a relative file path with the given extension.
+// SCCToFilePath converts an SCC code to a relative file path with the given
+// extension: the code-derived path (scc.Layout.Path with nothing moved). The
+// per-book trees and the SCC API use it. The unified tree places files with its
+// own scc.Layout, which each of its generators carries.
 //
 // Examples:
 //
@@ -48,24 +52,7 @@ func (g *MarkdownGenerator) WriteSection(sccCode string, parsed *content.ParsedC
 //	SCCToFilePath("mcdm.heroes.v1/class/fury", ".json")
 //	  → "class/fury.json"
 func SCCToFilePath(sccCode string, ext string) string {
-	parts := strings.Split(sccCode, "/")
-	if len(parts) < 2 {
-		return "unknown" + ext
-	}
-
-	// Skip the source component (first slash-separated part)
-	// Expand dots to path separators in remaining parts
-	var pathParts []string
-	for _, part := range parts[1:] {
-		pathParts = append(pathParts, strings.Split(part, ".")...)
-	}
-
-	if len(pathParts) == 0 {
-		return "unknown" + ext
-	}
-
-	pathParts[len(pathParts)-1] += ext
-	return filepath.Join(pathParts...)
+	return filepath.FromSlash(scc.Layout(nil).Path(sccCode, ext))
 }
 
 // BuildMarkdownFile creates file content with YAML frontmatter + body.
@@ -100,8 +87,7 @@ func copyFrontmatter(src map[string]any) map[string]any {
 }
 
 // writeFile is a shared helper for writing content to the correct output path.
-func writeFile(baseDir, sccCode, ext string, data []byte) error {
-	relPath := SCCToFilePath(sccCode, ext)
+func writeFile(baseDir, relPath string, data []byte) error {
 	fullPath := filepath.Join(baseDir, relPath)
 
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {

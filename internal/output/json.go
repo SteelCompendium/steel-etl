@@ -5,11 +5,13 @@ import (
 	"fmt"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/scc"
 )
 
 // JSONGenerator writes per-section .json files.
 type JSONGenerator struct {
-	BaseDir string // e.g., "data-rules/en/json"
+	BaseDir string     // e.g., "data-rules/en/json"
+	Layout  scc.Layout // zero for a per-book tree
 }
 
 func (g *JSONGenerator) Format() string  { return "json" }
@@ -28,5 +30,5 @@ func (g *JSONGenerator) WriteSection(sccCode string, parsed *content.ParsedConte
 	}
 	data = append(data, '\n')
 
-	return writeFile(g.BaseDir, sccCode, ".json", data)
+	return writeFile(g.BaseDir, g.Layout.Path(sccCode, ".json"), data)
 }

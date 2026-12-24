@@ -8,13 +8,15 @@ import (
 	"strings"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/scc"
 )
 
 // AggregateGenerator collects all sections and writes:
 // 1. Per-section files (same as markdown) to the unified output directory
 // 2. An index file listing all content by type
 type AggregateGenerator struct {
-	BaseDir  string // e.g., "data-unified/en/md"
+	BaseDir  string     // e.g., "data-unified/en/md"
+	Layout   scc.Layout // where each file of the unified tree sits
 	sections []aggregateEntry
 }
 
@@ -33,7 +35,7 @@ func (g *AggregateGenerator) WriteSection(sccCode string, parsed *content.Parsed
 	}
 
 	// Write the section file to the aggregate directory
-	relPath := SCCToFilePath(sccCode, ".md")
+	relPath := g.Layout.Path(sccCode, ".md")
 	fullPath := filepath.Join(g.BaseDir, relPath)
 
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
@@ -100,7 +102,7 @@ func (g *AggregateGenerator) Finalize() error {
 		sb.WriteString(fmt.Sprintf("# %s Index\n\n", titleCase(typeName)))
 		sb.WriteString(fmt.Sprintf("Total: %d\n\n", len(entries)))
 		for _, e := range entries {
-			relPath := SCCToFilePath(e.sccCode, ".md")
+			relPath := g.Layout.Path(e.sccCode, ".md")
 			sb.WriteString(fmt.Sprintf("- [%s](../%s)\n", e.name, relPath))
 		}
 

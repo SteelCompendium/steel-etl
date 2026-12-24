@@ -145,7 +145,7 @@ func TestBuildGenerators_WithAggregate(t *testing.T) {
 	}
 
 	// The aggregate comes from buildAggregateGenerators instead.
-	agg := buildAggregateGenerators(cfg, registry, "en")
+	agg := buildAggregateGenerators(cfg, registry, "en", nil)
 	hasAggregate := false
 	for _, gen := range agg {
 		if gen.Format() == "aggregate" {

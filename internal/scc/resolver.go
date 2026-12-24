@@ -40,6 +40,10 @@ var mdLinkRe = regexp.MustCompile(`\[([^\]]+)\]\(scc(\.v\d+)?:([a-zA-Z0-9._\-]+/
 
 // Resolver resolves SCC codes to relative file paths.
 type Resolver struct {
+	// Layout is where the files of the tree being written sit, so relative
+	// links reach a moved file and start from one. Zero for a per-book tree.
+	Layout Layout
+
 	registry      *Registry
 	ext           string // file extension for resolved paths (e.g., ".md")
 	schemeVersion int    // scheme version this resolver resolves (from the registry)
@@ -113,7 +117,7 @@ func (r *Resolver) ResolveLinks(content string, relativeTo string, mode LinkMode
 			seen[resolvedCode] = true
 		}
 
-		return fmt.Sprintf("[%s](%s)", displayText, sccToRelPathFrom(resolvedCode, relativeTo, r.ext))
+		return fmt.Sprintf("[%s](%s)", displayText, r.Layout.relPath(resolvedCode, relativeTo, r.ext))
 	})
 }
 
@@ -176,40 +180,18 @@ func (r *Resolver) resolveValue(v any, relativeTo string, mode LinkMode) any {
 	}
 }
 
-// sccToRootPath converts an SCC code to a path relative to the output root.
-func sccToRootPath(sccCode string, ext string) string {
-	parts := strings.Split(sccCode, "/")
-	if len(parts) < 2 {
-		return sccCode
-	}
-
-	var pathParts []string
-	for _, part := range parts[1:] {
-		pathParts = append(pathParts, strings.Split(part, ".")...)
-	}
-
-	if len(pathParts) == 0 {
-		return sccCode
-	}
-
-	pathParts[len(pathParts)-1] += ext
-	return strings.Join(pathParts, "/")
-}
-
-// sccToRelPathFrom computes a relative path from the file at fromSCC to the file at toSCC.
-// MkDocs resolves markdown links relative to the file that contains them, so paths must be
-// relative to the current file's directory, not the output root.
-func sccToRelPathFrom(toSCC string, fromSCC string, ext string) string {
-	targetPath := sccToRootPath(toSCC, ext)
+// relPath computes the relative path from the file of fromSCC to the file of
+// toSCC, both placed by Layout.Path. MkDocs resolves markdown links relative to
+// the file that contains them, so paths must be relative to the current file's
+// directory, not the output root.
+func (l Layout) relPath(toSCC, fromSCC, ext string) string {
+	targetPath := l.Path(toSCC, ext)
 
 	if fromSCC == "" {
 		return targetPath
 	}
 
-	fromPath := sccToRootPath(fromSCC, ext)
-	fromDir := filepath.Dir(fromPath)
-
-	rel, err := filepath.Rel(fromDir, targetPath)
+	rel, err := filepath.Rel(filepath.Dir(l.Path(fromSCC, ext)), targetPath)
 	if err != nil {
 		return targetPath
 	}

@@ -14,6 +14,7 @@ type DSELinkedGenerator struct {
 	BaseDir  string // e.g., "data-rules/en/md-dse-linked"
 	Resolver *scc.Resolver
 	LinkMode scc.LinkMode
+	Layout   scc.Layout // zero for a per-book tree
 }
 
 func (g *DSELinkedGenerator) Format() string   { return "md-dse-linked" }
@@ -34,7 +35,7 @@ func (g *DSELinkedGenerator) WriteSection(sccCode string, parsed *content.Parsed
 		Members:     g.resolveMembers(parsed.Members, sccCode),
 	}
 
-	relPath := SCCToFilePath(sccCode, ".md")
+	relPath := g.Layout.Path(sccCode, ".md")
 	fullPath := filepath.Join(g.BaseDir, relPath)
 
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {

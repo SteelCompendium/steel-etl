@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/scc"
 	"gopkg.in/yaml.v3"
 )
 
@@ -15,7 +16,8 @@ import (
 // Abilities and traits use ```ds-feature YAML codeblocks.
 // Other types use plain markdown with DSE-specific frontmatter.
 type DSEGenerator struct {
-	BaseDir string // e.g., "data-rules/en/md-dse"
+	BaseDir string     // e.g., "data-rules/en/md-dse"
+	Layout  scc.Layout // zero for a per-book tree
 }
 
 func (g *DSEGenerator) Format() string   { return "md-dse" }
@@ -26,7 +28,7 @@ func (g *DSEGenerator) WriteSection(sccCode string, parsed *content.ParsedConten
 		return nil
 	}
 
-	relPath := SCCToFilePath(sccCode, ".md")
+	relPath := g.Layout.Path(sccCode, ".md")
 	fullPath := filepath.Join(g.BaseDir, relPath)
 
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {
@@ -121,7 +123,9 @@ func buildDSEFrontmatter(sccCode string, parsed *content.ParsedContent) map[stri
 	fm["item_name"] = name
 	fm["item_id"] = parsed.ItemID
 
-	// Derive file_basename and file_dpath from SCC path
+	// Derive file_basename and file_dpath from SCC path. These describe the code,
+	// so a file the unified layout moves into a book folder reads the same there
+	// as in its book's own tree.
 	relPath := SCCToFilePath(sccCode, "")
 	fm["file_basename"] = filepath.Base(relPath)
 	fm["file_dpath"] = filepath.Dir(relPath)

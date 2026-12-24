@@ -14,6 +14,7 @@ type LinkedGenerator struct {
 	BaseDir  string // e.g., "data-rules/en/md-linked"
 	Resolver *scc.Resolver
 	LinkMode scc.LinkMode
+	Layout   scc.Layout // zero for a per-book tree
 }
 
 func (g *LinkedGenerator) Format() string   { return "md-linked" }
@@ -40,7 +41,7 @@ func (g *LinkedGenerator) WriteSection(sccCode string, parsed *content.ParsedCon
 		ItemID:      parsed.ItemID,
 	}
 
-	relPath := SCCToFilePath(sccCode, ".md")
+	relPath := g.Layout.Path(sccCode, ".md")
 	fullPath := filepath.Join(g.BaseDir, relPath)
 
 	if err := os.MkdirAll(filepath.Dir(fullPath), 0755); err != nil {

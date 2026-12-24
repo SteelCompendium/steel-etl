@@ -94,14 +94,14 @@ func contains(s, substr string) bool {
 	return false
 }
 
-func TestSccToRootPath_EdgeCases(t *testing.T) {
+func TestLayoutPath_EdgeCases(t *testing.T) {
 	tests := []struct {
 		name string
 		scc  string
 		ext  string
 		want string
 	}{
-		{"single component", "nosource", ".md", "nosource"},
+		{"single component", "nosource", ".md", "unknown.md"},
 		{"two components", "source/type", ".md", "type.md"},
 		{"normal three", "source/type/item", ".md", "type/item.md"},
 		{"dotted type path", "source/a.b.c/item", ".md", "a/b/c/item.md"},
@@ -109,15 +109,15 @@ func TestSccToRootPath_EdgeCases(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := sccToRootPath(tt.scc, tt.ext)
+			got := Layout(nil).Path(tt.scc, tt.ext)
 			if got != tt.want {
-				t.Errorf("sccToRootPath(%q, %q) = %q, want %q", tt.scc, tt.ext, got, tt.want)
+				t.Errorf("Path(%q, %q) = %q, want %q", tt.scc, tt.ext, got, tt.want)
 			}
 		})
 	}
 }
 
-func TestSccToRelPathFrom(t *testing.T) {
+func TestLayoutRelPath(t *testing.T) {
 	tests := []struct {
 		name string
 		to   string
@@ -133,9 +133,9 @@ func TestSccToRelPathFrom(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := sccToRelPathFrom(tt.to, tt.from, tt.ext)
+			got := Layout(nil).relPath(tt.to, tt.from, tt.ext)
 			if got != tt.want {
-				t.Errorf("sccToRelPathFrom(%q, %q, %q) = %q, want %q", tt.to, tt.from, tt.ext, got, tt.want)
+				t.Errorf("relPath(%q, %q, %q) = %q, want %q", tt.to, tt.from, tt.ext, got, tt.want)
 			}
 		})
 	}

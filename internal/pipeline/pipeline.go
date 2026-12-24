@@ -320,6 +320,9 @@ func attachCompanionMembers(section *parser.Section, parsed *content.ParsedConte
 //
 // Per-book generation still writes these shared outputs for the primary book; this
 // pass cleans and rewrites them from the complete set, so it is a strict superset.
+//
+// It fails before touching any of them if two codes would share a unified path
+// (see scc.NewLayout).
 func RunSharedOutputs(cfg *Config, items []ClassifiedItem) error {
 	// Specialize the config to emit ONLY the shared cross-book outputs: no per-book
 	// formats/variants/stripped (those were already written per book).
@@ -349,9 +352,25 @@ func RunSharedOutputs(cfg *Config, items []ClassifiedItem) error {
 		}
 	}
 
+	// Every item is in hand, so settle where each unified file sits before any
+	// output directory is cleaned.
+	codes := make([]string, len(items))
+	for i, item := range items {
+		codes[i] = item.SCCCode
+	}
+	layout, err := scc.NewLayout(codes, bookDirs(cfg))
+	if err != nil {
+		return fmt.Errorf("unified layout: %w", err)
+	}
+
 	generators := buildGenerators(&shared, "", registryPath, sccRegistry, nil)
+	for _, gen := range generators {
+		if m, ok := gen.(*output.SCCMapGenerator); ok {
+			m.Layout = layout // the shared map lists unified paths
+		}
+	}
 	// All-format unified aggregate uses the original (non-zeroed) cfg formats.
-	generators = append(generators, buildAggregateGenerators(cfg, sccRegistry, localeOf(cfg))...)
+	generators = append(generators, buildAggregateGenerators(cfg, sccRegistry, localeOf(cfg), layout)...)
 	if len(generators) == 0 {
 		return nil
 	}
@@ -387,39 +406,50 @@ func localeOf(cfg *Config) string {
 	return cfg.Locale
 }
 
+// bookDirs maps each configured book to its folder under <locale>/books/.
+func bookDirs(cfg *Config) map[string]string {
+	dirs := map[string]string{cfg.Book: cfg.Output.Dir}
+	for _, b := range cfg.Books {
+		dirs[b.Book] = cfg.EffectiveBookConfig(b).Output.Dir
+	}
+	return dirs
+}
+
 // buildAggregateGenerators returns the cross-book "unified" aggregate generators,
 // one per configured format/variant, all pointed at
 // <Aggregate.OutputDir>/<locale>/unified/<format>. The md generator is the
 // AggregateGenerator (it also builds the _index navigation pages); the other
 // formats reuse the standard per-format generators (they merge across books
 // because RunSharedOutputs feeds every book's items to the same instances).
-func buildAggregateGenerators(cfg *Config, sccRegistry *scc.Registry, locale string) []output.Generator {
+// layout places the files, and the links between them, in all of these trees.
+func buildAggregateGenerators(cfg *Config, sccRegistry *scc.Registry, locale string, layout scc.Layout) []output.Generator {
 	if !cfg.Output.Aggregate.Enabled || cfg.Output.Aggregate.OutputDir == "" {
 		return nil
 	}
 	root := filepath.Join(cfg.ResolvePath(cfg.Output.Aggregate.OutputDir), locale, "unified")
 	resolver := scc.NewResolver(sccRegistry, ".md")
+	resolver.Layout = layout
 	linkMode := cfg.Output.ParseLinkMode()
 
 	var gens []output.Generator
 	for _, format := range cfg.Output.Formats {
 		switch format {
 		case "md":
-			gens = append(gens, &output.AggregateGenerator{BaseDir: filepath.Join(root, "md")})
+			gens = append(gens, &output.AggregateGenerator{BaseDir: filepath.Join(root, "md"), Layout: layout})
 		case "json":
-			gens = append(gens, &output.JSONGenerator{BaseDir: filepath.Join(root, "json")})
+			gens = append(gens, &output.JSONGenerator{BaseDir: filepath.Join(root, "json"), Layout: layout})
 		case "yaml":
-			gens = append(gens, &output.YAMLGenerator{BaseDir: filepath.Join(root, "yaml")})
+			gens = append(gens, &output.YAMLGenerator{BaseDir: filepath.Join(root, "yaml"), Layout: layout})
 		}
 	}
 	if cfg.Output.Variants.Linked {
-		gens = append(gens, &output.LinkedGenerator{BaseDir: filepath.Join(root, "md-linked"), Resolver: resolver, LinkMode: linkMode})
+		gens = append(gens, &output.LinkedGenerator{BaseDir: filepath.Join(root, "md-linked"), Resolver: resolver, LinkMode: linkMode, Layout: layout})
 	}
 	if cfg.Output.Variants.DSE {
-		gens = append(gens, &output.DSEGenerator{BaseDir: filepath.Join(root, "md-dse")})
+		gens = append(gens, &output.DSEGenerator{BaseDir: filepath.Join(root, "md-dse"), Layout: layout})
 	}
 	if cfg.Output.Variants.DSELinked {
-		gens = append(gens, &output.DSELinkedGenerator{BaseDir: filepath.Join(root, "md-dse-linked"), Resolver: resolver, LinkMode: linkMode})
+		gens = append(gens, &output.DSELinkedGenerator{BaseDir: filepath.Join(root, "md-dse-linked"), Resolver: resolver, LinkMode: linkMode, Layout: layout})
 	}
 	return gens
 }

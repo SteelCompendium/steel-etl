@@ -27,7 +27,7 @@ func TestBuildAggregateGeneratorsAllFormats(t *testing.T) {
 			Aggregate: AggregateConfig{Enabled: true, OutputDir: "../data/data-unified"},
 		},
 	}
-	gens := buildAggregateGenerators(cfg, scc.NewRegistry(), "en")
+	gens := buildAggregateGenerators(cfg, scc.NewRegistry(), "en", nil)
 
 	want := []string{"md", "json", "yaml", "md-linked", "md-dse", "md-dse-linked"}
 	for _, format := range want {

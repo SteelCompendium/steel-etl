@@ -8,12 +8,14 @@ import (
 	"sort"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/scc"
 )
 
 // SCCMapGenerator builds a mapping from SCC codes to file paths.
 // The output is a JSON file used by the website for URL resolution.
 type SCCMapGenerator struct {
-	OutputPath string // e.g., "output/scc-to-path.json"
+	OutputPath string     // e.g., "output/scc-to-path.json"
+	Layout     scc.Layout // set when the map covers the unified tree
 	entries    map[string]sccMapEntry
 }
 
@@ -38,7 +40,7 @@ func (g *SCCMapGenerator) WriteSection(sccCode string, parsed *content.ParsedCon
 	typeName, _ := parsed.Frontmatter["type"].(string)
 
 	g.entries[sccCode] = sccMapEntry{
-		Path: SCCToFilePath(sccCode, ".md"),
+		Path: g.Layout.Path(sccCode, ".md"),
 		Name: name,
 		Type: typeName,
 	}

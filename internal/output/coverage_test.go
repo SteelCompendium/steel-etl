@@ -273,7 +273,7 @@ func TestBuildDSFeatureBlock_WithOptionalFields(t *testing.T) {
 // writeFile helper test
 func TestWriteFile(t *testing.T) {
 	dir := t.TempDir()
-	err := writeFile(dir, "mcdm.heroes.v1/class/fury", ".json", []byte(`{"name":"Fury"}`))
+	err := writeFile(dir, "class/fury.json", []byte(`{"name":"Fury"}`))
 	if err != nil {
 		t.Fatalf("writeFile failed: %v", err)
 	}
