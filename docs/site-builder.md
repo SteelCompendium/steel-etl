@@ -13,8 +13,9 @@ block or inline list) and `terrainStat` (`bestiary_cards.go`, `stats[]`).
 
 - A value in double or single quotes is decoded as YAML, so quote marks that belong
   to the text stay (`'… meaning "ice."'`), `''` is one apostrophe and `\U0001D160`
-  is the character. An unquoted value is returned as written. Do not trim quote
-  marks off a value after reading it; it is already the value.
+  is the character. An unquoted value is returned as written, and so is one that
+  only starts with a quoted word (`"Halt!" She Cried`). Do not trim quote marks
+  off a value after reading it; it is already the value.
 - Read a page's `name` for display with `displayName`, not `parseFrontmatterField`:
   the book prints a few ability names in quote marks ("Strike Now!"), the data keeps
   them and the site shows the name without.

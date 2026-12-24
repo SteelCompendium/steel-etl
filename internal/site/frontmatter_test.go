@@ -1,6 +1,7 @@
 package site
 
 import (
+	"html"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -47,6 +48,21 @@ func TestParseFrontmatterField_UnquotedAndMissing(t *testing.T) {
 	}
 	if got := parseFrontmatterList("key: [a, b]", "key"); !reflect.DeepEqual(got, []string{"a", "b"}) {
 		t.Errorf("inline list = %q", got)
+	}
+}
+
+// A value that only starts with a quoted word is not a quoted value: nothing
+// after the closing mark may be dropped. synthAbilityFM builds such frontmatter
+// from a raw book heading.
+func TestScalarValue_TextAfterClosingQuoteIsKept(t *testing.T) {
+	for _, raw := range []string{`"Fire" and "Ice"`, `'Tis the Ranger's Way`, `"Halt!" She Cried`} {
+		if got := scalarValue(raw); got != raw {
+			t.Errorf("scalarValue(%q) = %q, want it unchanged", raw, got)
+		}
+		card := renderAbilityCard(synthAbilityFM(&traitNode{name: raw}, false), "Text.", "")
+		if want := ">" + html.EscapeString(raw) + "</h3>"; !strings.Contains(card, want) {
+			t.Errorf("card for heading %q lost part of the name, want %q in:\n%s", raw, want, card)
+		}
 	}
 }
 

@@ -1375,18 +1375,20 @@ func parseFrontmatterField(fm, key string) string {
 
 // scalarValue turns a raw frontmatter scalar (the text after "key:" or "- ")
 // into its value. A quoted value is decoded as YAML; anything else is returned
-// as written, so `10`, `null` and `[a, b]` stay text. A quoted value that does
-// not decode is returned as written too.
+// as written, so `10`, `null` and `[a, b]` stay text. So is text that only
+// starts like a quoted value (`"Fire" and "Ice"`) or does not decode.
 func scalarValue(raw string) string {
 	v := strings.TrimSpace(raw)
 	if len(v) < 2 || (v[0] != '"' && v[0] != '\'') {
 		return v
 	}
-	var s string
-	if err := yaml.Unmarshal([]byte(v), &s); err != nil {
+	// Decoded as a mapping value: on its own, YAML reads the first quoted
+	// string and silently ignores what follows it.
+	var m map[string]string
+	if err := yaml.Unmarshal([]byte("k: "+v), &m); err != nil {
 		return v
 	}
-	return s
+	return m["k"]
 }
 
 // displayName returns the page's `name` as the site shows it. The book prints a
