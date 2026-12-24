@@ -266,6 +266,7 @@ Downtime projects (`project/*`) and deities (`god/*`) became linkable 2026-05-29
 - Match case-insensitively: "fury", "Fury", and "FURY" all match
 - Handle plurals: "criminals" should link with display text "criminals" to the Criminal career SCC code
 - Handle possessives: "Fury's" should link "Fury's" to the Fury class SCC code (include the possessive in the display text)
+- A link covers whole words: the other endings go inside too (`[teleported](…)`, never `[teleport](…)ed`), and a link never starts inside a word or on the punctuation before it (`land [prone](…)`, `WEAK, [prone](…)`, never `l[and prone](…)` or `WEAK[, prone](…)`). `gen` and `validate` warn about such links with their line (`ScanLinkBoundaries`, SC-705), and a corpus test fails on one in any book source.
 - Use the reference table for known plural forms; use judgment for unlisted variants
 
 ### Pre-existing links

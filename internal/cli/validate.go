@@ -183,6 +183,14 @@ func runValidate(cmd *cobra.Command, args []string) error {
 		})
 	}
 
+	// SC-705: a link that starts or ends mid-word publishes as a broken word.
+	for _, lb := range content.ScanLinkBoundaries(string(source)) {
+		issues = append(issues, validationIssue{
+			level: "warn",
+			msg:   fmt.Sprintf("line %d: %s", lb.Line, lb.Problem),
+		})
+	}
+
 	// --- 3. Run the pipeline to check SCC stability ---
 	if sccStable {
 		registryPath := ""

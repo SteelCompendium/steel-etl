@@ -68,6 +68,10 @@ func RunWithConfig(cfg *Config, inputPath, mdOutputDir, registryPath string) (*R
 	for _, pt := range content.ScanBrokenPipeTables(string(source)) {
 		fmt.Fprintf(os.Stderr, "WARN: %s:%d: %s\n", filepath.Base(inputPath), pt.Line, pt.Problem)
 	}
+	// SC-705: likewise for a link that covers only part of a word.
+	for _, lb := range content.ScanLinkBoundaries(string(source)) {
+		fmt.Fprintf(os.Stderr, "WARN: %s:%d: %s\n", filepath.Base(inputPath), lb.Line, lb.Problem)
+	}
 
 	bookSource := ""
 	if book, ok := doc.Frontmatter["book"]; ok {

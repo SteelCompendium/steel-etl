@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Apply a single (pattern -> scc code) link rule to the heroes doc.
 
-Skips headings, and never links inside existing [..](scc:..) links, inside
-<!-- comments -->, or inside markdown table separator rows. Prints a unified-ish
-diff of changed lines. Writes only when --apply is passed.
+Skips headings, and never links inside existing [..](scc:..) / (scc.vN:..)
+links, inside <!-- comments -->, or inside markdown table separator rows. A match
+whose display text starts or ends mid-word is skipped and listed. Prints a
+unified-ish diff of changed lines. Writes only when --apply is passed.
 """
-import re, sys
+import os, re, sys
 
-DOC = "/home/scott/code/steelCompendium/workspace/steel-etl/input/heroes/Draw Steel Heroes.md"
+DOC = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                   "..", "input", "heroes", "Draw Steel Heroes.md")
 
 # rule: PATTERN (regex, must capture group 1 = display text), CODE
 PATTERN = sys.argv[1]
@@ -23,12 +25,13 @@ def excluded(ln):
     return any(s <= ln <= e for s, e in EXCL)
 
 rx = re.compile(PATTERN)
-LINKSPAN = re.compile(r"\[[^\]]*\]\(scc:[^)]*\)")
+LINKSPAN = re.compile(r"\[[^\]]*\]\(scc(?:\.v\d+)?:[^)]*\)")
 COMMENT = re.compile(r"<!--.*?-->")
 HEADING = re.compile(r"^\s*(>\s*)*#{1,6}\s")
 
 lines = open(DOC, encoding="utf-8").read().split("\n")
 changed = 0
+skipped = 0
 out = []
 for i, raw in enumerate(lines, 1):
     if HEADING.match(raw) or not raw.strip() or excluded(i):
@@ -41,18 +44,25 @@ for i, raw in enumerate(lines, 1):
     for m in rx.finditer(masked):
         if "\x00" in masked[m.start():m.end()]:
             continue
-        spans.append((m.start(1), m.end(1), m.group(1)))
+        s, e = m.span(1)
+        if (s > 0 and raw[s-1].isalnum()) or raw[e:e+1].isalnum():
+            skipped += 1
+            print(f"L{i}: skipped, {m.group(1)!r} starts or ends mid-word: "
+                  f"...{raw[max(0, s-30):e+30]}...")
+            continue
+        spans.append((s, e, m.group(1)))
     if not spans:
         out.append(raw); continue
     new = raw
     for (s, e, disp) in reversed(spans):
-        new = new[:s] + f"[{disp}](scc:{CODE})" + new[e:]
+        new = new[:s] + f"[{disp}](scc.v1:{CODE})" + new[e:]
     if new != raw:
         changed += len(spans)
         print(f"L{i}:\n  - {raw.strip()[:170]}\n  + {new.strip()[:200]}")
     out.append(new)
 
-print(f"\n== {changed} replacement(s) on rule {PATTERN!r} -> {CODE} ==")
+print(f"\n== {changed} replacement(s) on rule {PATTERN!r} -> {CODE}, "
+      f"{skipped} mid-word match(es) skipped ==")
 if APPLY and changed:
     open(DOC, "w", encoding="utf-8").write("\n".join(out))
     print("APPLIED.")
