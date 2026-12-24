@@ -254,7 +254,7 @@ func TestRelinkFromPreamble(t *testing.T) {
 	for name, tc := range map[string]struct{ value, want string }{
 		"each link's text":       {"Sneak, Hide", "[Sneak](sneak.md), [Hide](hide.md)"},
 		"first occurrence only":  {"Sneak or Sneak", "[Sneak](sneak.md) or Sneak"},
-		"not in a longer word":   {"Hidebound, Rawhide, Hideé", "Hidebound, Rawhide, Hideé"},
+		"not in a longer word":   {"Hidebound, RawHide, Hideé, Hide2", "Hidebound, RawHide, Hideé, Hide2"},
 		"skips the longer word":  {"Hidebound (Hide)", "Hidebound ([Hide](hide.md))"},
 		"already linked":         {"[Hide in plain sight](other.md)", "[Hide in plain sight](other.md)"},
 		"next unlinked one":      {"[Hide](other.md) Hide", "[Hide](other.md) [Hide](hide.md)"},
