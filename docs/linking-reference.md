@@ -641,7 +641,7 @@ Each class's Heroic Resource feature (`feature.<class>.level-1/<resource>`). Add
 
 ## Rules (`rule.<group>/<term>`)
 
-Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anchored to the rules section that defines the term; the Introduction glossary headwords link here. 109 terms across 12 groups. See `docs/rule-term-mapping.md` for the full term→anchor mapping and `docs/superpowers/plans/2026-06-07-rule-glossary-scc-linking.md`.
+Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anchored to the rules section that defines the term, except Enhancement, which uses a `project/` code (see the treasure table); the Introduction glossary headwords link here. 109 terms across 12 groups. See `docs/rule-term-mapping.md` for the full term→anchor mapping and `docs/superpowers/plans/2026-06-07-rule-glossary-scc-linking.md`.
 
 **Disambiguation required.** Many of these are common English words. Link ONLY the game-mechanic use, not ordinary prose:
 
@@ -786,8 +786,8 @@ Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anch
 |-------------|----------|----------|
 | Consumable | consumable, consumables | `mcdm.heroes.v1/rule.treasure/consumable` |
 | Enhancement | enhancement, enhancements | `mcdm.heroes.v1/project/imbue-treasure` |
-| Implement | implement, implements | `mcdm.heroes.v1/rule.treasure/implement` |
 | Imbue Weapon | imbue weapon | `mcdm.heroes.v1/rule.treasure/imbue-weapon` |
+| Implement | implement, implements | `mcdm.heroes.v1/rule.treasure/implement` |
 | Leveled Treasure | leveled treasure, leveled treasures | `mcdm.heroes.v1/rule.treasure/leveled-treasure` |
 | Trinket | trinket, trinkets | `mcdm.heroes.v1/rule.treasure/trinket` |
 

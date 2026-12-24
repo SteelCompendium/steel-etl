@@ -23035,7 +23035,7 @@ Imbuing treasure with [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernat
 <!-- @type: rule | @group: treasure | @id: enhancement -->
 ##### Imbue Armor
 
-Armor imbued with an enhancement grants you special benefits while it is worn. Additionally, when your armor receives its 1st-level enhancement, it also grants a +6 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina). A 5th-level enhancement increases the [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +12, and a 9th-level enhancement increases it to +21.
+Armor imbued with an [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) grants you special benefits while it is worn. Additionally, when your armor receives its 1st-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), it also grants a +6 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina). A 5th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases the [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to +12, and a 9th-level [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) increases it to +21.
 
 > **Clothing as Armor Treasures**
 >
