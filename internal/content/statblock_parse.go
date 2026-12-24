@@ -132,7 +132,8 @@ var (
 
 // DiceHeaderRoll returns the link-free roll ("2d10 + highest characteristic") of
 // a line that is nothing but a bold dice header. The site's statblock parser
-// shares it, so data and cards agree on what counts as a header.
+// shares it but applies it to a whole paragraph, not to each line, so data and
+// cards agree only on a header that is a paragraph of its own.
 func DiceHeaderRoll(line string) (string, bool) {
 	m := diceHeaderRe.FindStringSubmatch(strings.TrimSpace(line))
 	if m == nil {

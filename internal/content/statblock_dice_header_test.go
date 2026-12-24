@@ -55,6 +55,7 @@ func TestParseStatblockFeatures_DiceHeader(t *testing.T) {
 func TestDiceHeaderRoll_Rejects(t *testing.T) {
 	for name, line := range map[string]string{
 		"prose with dice":        "The target takes 2d10 + 5 damage.",
+		"text before the bold":   "Roll **2d10 + 5:**",
 		"labeled paragraph":      "**Effect:** The target takes 2d10 + 5 damage.",
 		"text after the bold":    "**2d10 + 5:** fire damage",
 		"two bold spans":         "**2d10 + 5** or **Special:**",
@@ -70,7 +71,8 @@ func TestDiceHeaderRoll_Rejects(t *testing.T) {
 }
 
 // Corpus guard: no statblock in the real books publishes a dice header as effect
-// text, and the two retainer abilities that did carry it as their roll.
+// text, every dice header line in the sources ends up as a roll (one with no tier
+// list after it would be dropped), and the two retainer abilities carry theirs.
 func TestBookSources_StatblockDiceHeaders(t *testing.T) {
 	books := []string{
 		"../../input/heroes/Draw Steel Heroes.md",
@@ -80,8 +82,9 @@ func TestBookSources_StatblockDiceHeaders(t *testing.T) {
 	}
 	bareHeaderRe := regexp.MustCompile(`^\*\*[^*]*\d+d\d+[^*]*\*\*:?$`)
 	want := map[string]bool{"Laser Lancet": true, "Flashing Fangs": true}
+	diceRe := regexp.MustCompile(`\d+d\d+\s*\+`)
 
-	checked := 0
+	checked, headerLines, headedRolls := 0, 0, 0
 	var walk func(path string, sections []*parser.Section)
 	walk = func(path string, sections []*parser.Section) {
 		for _, s := range sections {
@@ -89,11 +92,21 @@ func TestBookSources_StatblockDiceHeaders(t *testing.T) {
 			if s.Type() != "statblock" {
 				continue
 			}
-			for _, f := range ParseStatblockFeatures(s.FullBodySource()) {
+			for _, block := range splitBlockquoteBlocks(s.FullBodySource()) {
+				block = strings.TrimSpace(block)
+				f := parseOneFeature(block)
+				if f == nil {
+					continue
+				}
 				checked++
 				name, _ := f["name"].(string)
 				effects, _ := f["effects"].([]map[string]any)
+				// Dice in the title also make a dice roll; those are not from a header.
+				title, _, _ := strings.Cut(block, "\n")
 				for _, e := range effects {
+					if roll, _ := e["roll"].(string); diceRe.MatchString(roll) && !diceRe.MatchString(title) {
+						headedRolls++
+					}
 					if text, _ := e["effect"].(string); bareHeaderRe.MatchString(strings.TrimSpace(text)) {
 						t.Errorf("%s: %s / %s: dice header published as effect text: %q", path, s.Heading, name, text)
 					}
@@ -124,6 +137,11 @@ func TestBookSources_StatblockDiceHeaders(t *testing.T) {
 		if err != nil {
 			t.Skipf("skipping corpus guard: %v", err)
 		}
+		for _, line := range strings.Split(string(data), "\n") {
+			if _, ok := DiceHeaderRoll(strings.TrimLeft(line, "> ")); ok {
+				headerLines++
+			}
+		}
 		doc, err := parser.ParseDocument(data)
 		if err != nil {
 			t.Fatalf("%s: ParseDocument failed: %v", path, err)
@@ -132,6 +150,9 @@ func TestBookSources_StatblockDiceHeaders(t *testing.T) {
 	}
 	for name := range want {
 		t.Errorf("ability %q not found in any statblock", name)
+	}
+	if headedRolls != headerLines {
+		t.Errorf("%d dice header lines in the sources but %d dice-headed rolls in statblocks: a header was dropped or is outside a statblock ability", headerLines, headedRolls)
 	}
 	if checked < 500 {
 		t.Errorf("only %d statblock features checked; the guard is not seeing the corpus", checked)

@@ -106,15 +106,15 @@ with `STEEL_UPDATE_GOLDEN=1` after an intentional DOM change; inputs under
 Design: workspace `docs/superpowers/specs/2026-06-14-statblock-build-time-render-design.md`
 (cross-repo spec, so it lives at the workspace root, not under `steel-etl/`).
 
-Power rolls come in **two forms**: the Monsters labeled form (`**Power Roll + N:**` +
+Power rolls come in **three forms**: the Monsters labeled form (`**Power Roll + N:**` +
 `- **≤11:** …` bullets) and the **summoner dice-in-title form** (`🏹 **Name Nd10 +
 <char>**` followed by three bare digit-led tier lines) — `sbDiceRe` lifts the dice from
 the title into `roll` and cleans `name`, and the bare lines map to `tier1/2/3` by
 position.
-A few Monsters retainer abilities head the labeled bullets with dice instead
-(`**2d10 + highest characteristic:**`): when that bold text is the whole line,
-`content.DiceHeaderRoll` (used by both the data and site statblock parsers) takes it as
-the `roll`.
+Two Monsters retainer abilities (Laser Lancet, Flashing Fangs) use the third, heading the
+labeled bullets with dice (`**2d10 + highest characteristic:**`): when that bold text is
+the whole line, `content.DiceHeaderRoll` (used by both the data and site statblock
+parsers) takes it as the `roll`.
 
 ### Broken pipe-table rows (source lint, SC-748)
 
