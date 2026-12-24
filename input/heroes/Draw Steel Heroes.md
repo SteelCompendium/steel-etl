@@ -6303,7 +6303,7 @@ Additionally, whenever you activate a domain effect by praying for piety, you ca
 
 ###### Protection Domain Piety and Effect
 
-- **Piety:** You gain 2 piety the first time in an encounter that you or any ally within 10 squares gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina), or uses a [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to reduce incoming damage or to impose a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) or double [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on an enemy's [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
+- **Piety:** You gain 2 piety the first time in an encounter that you or any ally within 10 squares gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina), or uses a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to reduce incoming damage or to impose a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) or double [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on an enemy's [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
 - **Prayer Effect:** One ally within 10 squares gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina) equal to four times your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 ###### Storm Domain Piety and Effect
