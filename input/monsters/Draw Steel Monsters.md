@@ -60,12 +60,12 @@ For certain groups of players, imagining monsters beyond their game definition i
 > 
 > Discussions of monsters, guidelines for encounter design, and the monster stat blocks that fill this book refer to the core rules of the game laid down in *Draw Steel: Heroes*. You can find information in that book on specific topics as follows:
 > 
-> - [Power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), [edges](scc.v1:mcdm.heroes.v1/rule.dice/edge) and [banes](scc.v1:mcdm.heroes.v1/rule.dice/bane), [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), [respites](scc.v1:mcdm.heroes.v1/rule.resource/respite), [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories), [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), [Vasloria](scc.v1:mcdm.heroes.v1/rule.world/vasloria), the timescape: Chapter 1: The Basics
-> - Languages: Chapter 4: Background
-> - Abilities, [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency), [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge): Chapter 5: Classes
-> - Actions and maneuvers, creature [size](scc.v1:mcdm.heroes.v1/rule.character/size), damage and [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), dying and death, movement and [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), [high ground](scc.v1:mcdm.heroes.v1/movement/high-ground), [winded](scc.v1:mcdm.heroes.v1/rule.health/winded), [suffocating](scc.v1:mcdm.heroes.v1/rule.health/suffocating): Chapter 10: Combat
-> - Discovering Lore, Finding a Cure, Crafting Treasures: Chapter 12: Downtime Projects
-> - Supernatural treasures: Chapter 13: Rewards
+> - [Power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), [edges](scc.v1:mcdm.heroes.v1/rule.dice/edge) and [banes](scc.v1:mcdm.heroes.v1/rule.dice/bane), [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), [respites](scc.v1:mcdm.heroes.v1/rule.resource/respite), [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories), [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), [Vasloria](scc.v1:mcdm.heroes.v1/rule.world/vasloria), the timescape: Chapter 1: [The Basics](scc.v1:mcdm.heroes.v1/chapter/the-basics)
+> - Languages: Chapter 4: [Background](scc.v1:mcdm.heroes.v1/chapter/background)
+> - Abilities, [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency), [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge): Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes)
+> - Actions and maneuvers, creature [size](scc.v1:mcdm.heroes.v1/rule.character/size), damage and [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), dying and death, movement and [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), [high ground](scc.v1:mcdm.heroes.v1/movement/high-ground), [winded](scc.v1:mcdm.heroes.v1/rule.health/winded), [suffocating](scc.v1:mcdm.heroes.v1/rule.health/suffocating): Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat)
+> - Discovering Lore, Finding a Cure, Crafting Treasures: Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects)
+> - Supernatural treasures: Chapter 13: [Rewards](scc.v1:mcdm.heroes.v1/chapter/rewards)
 
 ### Monster Basics
 
@@ -181,7 +181,7 @@ Each Director-controlled creature has an [encounter value](scc.v1:mcdm.monsters.
 <!-- @type: rule | @group: monster | @id: creature-free-strike -->
 #### Creature Free Strikes
 
-When a Director-controlled creature makes a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) (see Chapter 10: Combat in *Draw Steel: Heroes*), they don't roll. Instead, their stat block notes a Free Strike value representing the amount of damage they deal with either of the following:
+When a Director-controlled creature makes a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) (see Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) in *Draw Steel: Heroes*), they don't roll. Instead, their stat block notes a Free Strike value representing the amount of damage they deal with either of the following:
 
 - A melee free strike with a distance of melee 1 or the melee distance of the creature's [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) (see below), whichever is higher.
 - A ranged free strike with a distance of 5 or the ranged distance of the creature's [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability), whichever is higher.
@@ -196,7 +196,7 @@ Even though a Director-controlled creature doesn't have to roll when they make a
 
 > **Stat Block Self-Reference**
 > 
-> Whenever a creature's stat block talks about enemies or allies, it refers to enemies or allies of that creature by default. (Chapter 5: Classes of *Draw Steel: Heroes* talks about enemies and allies.) Likewise, if a stat block refers to a [target](scc.v1:mcdm.heroes.v1/rule.combat/target) "within x squares," that always means "within x squares of this creature" unless additional text says otherwise.
+> Whenever a creature's stat block talks about enemies or allies, it refers to enemies or allies of that creature by default. (Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes) of *Draw Steel: Heroes* talks about enemies and allies.) Likewise, if a stat block refers to a [target](scc.v1:mcdm.heroes.v1/rule.combat/target) "within x squares," that always means "within x squares of this creature" unless additional text says otherwise.
 
 #### Signature Ability
 
@@ -205,7 +205,7 @@ Every creature has a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signa
 <!-- @type: rule | @group: monster | @id: monster-trait -->
 #### Traits
 
-Many creatures have [traits](scc.v1:mcdm.monsters.v1/rule.monster/monster-trait), which are features that don't require a main action, a maneuver, or a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to activate, such as the Crafty trait possessed by many goblins. (Chapter 10: Combat in *Draw Steel: Heroes* talks about action types.)
+Many creatures have [traits](scc.v1:mcdm.monsters.v1/rule.monster/monster-trait), which are features that don't require a main action, a maneuver, or a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to activate, such as the Crafty trait possessed by many goblins. (Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) in *Draw Steel: Heroes* talks about action types.)
 
 #### Malice
 
@@ -324,7 +324,7 @@ Support creatures specialize in aiding their allies by providing buffs, healing,
 
 #### Creatures Who Defend
 
-A creature who takes the Defend main action (see Chapter 10: Combat of *Draw Steel: Heroes*) can't take additional main actions on their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn). This means that if a creature has already taken a main action on their turn, they can't also take the Defend main action. This applies even if the creature is granted an additional main action on their turn, unless they are specifically granted the ability to take the Defend main action.
+A creature who takes the Defend main action (see Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) of *Draw Steel: Heroes*) can't take additional main actions on their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn). This means that if a creature has already taken a main action on their turn, they can't also take the Defend main action. This applies even if the creature is granted an additional main action on their turn, unless they are specifically granted the ability to take the Defend main action.
 
 #### Creatures Who Grab
 
@@ -422,11 +422,11 @@ Whenever a minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) p
 
 If a minion takes damage from any source except an [area effect](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) (including abilities with the Area keyword) and that damage reduces a minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool by an amount of damage equal to the Stamina of two or more minions, multiple minions are taken out by the damage. After dropping any minions who took the damage first, the minions nearest to those taken out suffer the same fate.
 
-Allow the player to narrate how their hero takes out additional minions killed by a single attack. For instance, if a goblin spinecleaver takes 12 damage from a fury's Brutal Slam ability, maybe the minions surround the hero, who makes a brutal weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) that cuts through multiple [targets](scc.v1:mcdm.heroes.v1/rule.combat/target) with a single action. Maybe the body of the original target is hurled into an unfortunate ally. Maybe additional minions affected by a single-target strike pass out from fright! Taking out multiple minions is a chance to play up the cinematic aspect of the game.
+Allow the player to narrate how their hero takes out additional minions killed by a single attack. For instance, if a goblin spinecleaver takes 12 damage from a [fury's](scc.v1:mcdm.heroes.v1/class/fury) Brutal Slam ability, maybe the minions surround the hero, who makes a brutal weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) that cuts through multiple [targets](scc.v1:mcdm.heroes.v1/rule.combat/target) with a single action. Maybe the body of the original target is hurled into an unfortunate ally. Maybe additional minions affected by a single-target strike pass out from fright! Taking out multiple minions is a chance to play up the cinematic aspect of the game.
 
 ##### Minions and Area Effects
 
-Minion squads are particularly susceptible to damage-dealing [area](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) abilities that target multiple creatures, because the minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool takes damage each time an individual minion takes damage. However, such area effects can kill only those minions who are in the area. For example, a [tier](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) 3 outcome for the talent's Incinerate ability deals 6 fire damage to each [target](scc.v1:mcdm.heroes.v1/rule.combat/target) in its area. If three goblin spinecleavers with Stamina 5 are caught in the area, the minion pool loses 15 Stamina instead of 18, leaving the other minions in the squad unscathed.
+Minion squads are particularly susceptible to damage-dealing [area](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) abilities that target multiple creatures, because the minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool takes damage each time an individual minion takes damage. However, such area effects can kill only those minions who are in the area. For example, a [tier](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) 3 outcome for the [talent's](scc.v1:mcdm.heroes.v1/class/talent) Incinerate ability deals 6 fire damage to each [target](scc.v1:mcdm.heroes.v1/rule.combat/target) in its area. If three goblin spinecleavers with Stamina 5 are caught in the area, the minion pool loses 15 Stamina instead of 18, leaving the other minions in the squad unscathed.
 
 ##### Minion Weakness and Immunity
 
@@ -814,7 +814,7 @@ You don't have to be a master artist to create a great tactical map. You can use
 
 ### Encounter Objectives
 
-Specific objectives for combat encounters let you create and run fights that are about more than characters hacking down their foes to the last point of Stamina. Chapter 10: Combat in *Draw Steel: Heroes* gives an overview of different combat objectives you can set for the heroes to achieve during an encounter, setting out what's achievable in each objective so the players know what's expected of them. This section breaks out those objectives in detail, providing examples you can use and modify for your games.
+Specific objectives for combat encounters let you create and run fights that are about more than characters hacking down their foes to the last point of Stamina. Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) in *Draw Steel: Heroes* gives an overview of different combat objectives you can set for the heroes to achieve during an encounter, setting out what's achievable in each objective so the players know what's expected of them. This section breaks out those objectives in detail, providing examples you can use and modify for your games.
 
 If your encounter has an objective, start with the objective first and then pick enemies who can best make that objective a fun challenge for the heroes. Each objective gives advice regarding the types of monsters who fit well into the objective, but it's just advice. The encounter map you choose and the specific heroes you're preparing for might suggest better choices.
 
@@ -823,7 +823,7 @@ The writeup for each of these objectives includes the following sections:
 - **Monster Roles and Organization** tells you which types of creatures are best used in the encounter.
 - **Map Advice** covers what to think about when selecting a map for an encounter.
 - **Difficulty Modifier** tells you how the objective can change an encounter's difficulty, typically increasing or decreasing the difficulty by one level (for instance, from standard to hard or standard to easy).
-- **Success Condition** details what the heroes must do to win the day. When a success condition is met, the heroes' enemies flee or surrender, or you can utilize the dramatic finish or event ending encounter-end options described in Chapter 10: Combat of *Draw Steel: Heroes*.
+- **Success Condition** details what the heroes must do to win the day. When a success condition is met, the heroes' enemies flee or surrender, or you can utilize the dramatic finish or event ending encounter-end options described in Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) of *Draw Steel: Heroes*.
 - **Victories** tells you how many Victories each hero earns for completing the encounter, based on the encounter's difficulty.
 - **Failure Condition** sets out what happens when the heroes have failed and the enemies win.
 
@@ -1259,7 +1259,7 @@ Monster stat blocks in *Draw Steel* are designed to be effective. Most of the ti
 
 #### Remember Default Maneuvers
 
-Non-[minion](scc.v1:mcdm.monsters.v1/rule.organization/minion) creatures can use a main action AND a maneuver on their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), while minions can choose between one or the other. If a creature doesn't have a maneuver in their stat block, remember that they can always use the [Grab](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/grab), [Hide](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/hide), or [Knockback](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/knockback) maneuvers (see Chapter 10: Combat in *Draw Steel: Heroes*), just like the heroes can!
+Non-[minion](scc.v1:mcdm.monsters.v1/rule.organization/minion) creatures can use a main action AND a maneuver on their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), while minions can choose between one or the other. If a creature doesn't have a maneuver in their stat block, remember that they can always use the [Grab](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/grab), [Hide](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/hide), or [Knockback](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/knockback) maneuvers (see Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) in *Draw Steel: Heroes*), just like the heroes can!
 
 #### Keep Creatures Moving
 
@@ -1283,7 +1283,7 @@ It might be tempting to keep a flying monster far out of reach of the heroes, or
 
 #### Choose Your Ending
 
-You can end combat with a dramatic finish, which lets the heroes get in on the narrative fun, or an event ending. See Chapter 10: Combat in *Draw Steel: Heroes* for more information.
+You can end combat with a dramatic finish, which lets the heroes get in on the narrative fun, or an event ending. See Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat) in *Draw Steel: Heroes* for more information.
 
 #### Allow Heroes to Flee
 
@@ -5584,13 +5584,13 @@ Most devils speak Anjal and Caelian, among other languages. The more powerful a 
 >
 > **Components:** An archdevil's wing, archdevil's blood, soul chalk, a wide selection of true names
 >
-> **Project Sources:** Notes in Anjali for the Devil's Bargain armor enhancement or a Hellcharger Helm, notes in Hyrallic for a Mediator's Charm
+> **[Project Sources](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Notes in Anjali for the [Devil's Bargain](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) armor [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) or a [Hellcharger Helm](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.trinket/hellcharger-helm), notes in Hyrallic for a [Mediator's Charm](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/mediators-charm)
 >
-> **Titles:** Diabolist, Maestro
+> **Titles:** [Diabolist](scc.v1:mcdm.heroes.v1/title/diabolist), [Maestro](scc.v1:mcdm.heroes.v1/title/maestro)
 >
-> **Treasures:** G'Allios Visiting Card, Thief of Joy
+> **Treasures:** [G'Allios Visiting Card](scc.v1:mcdm.heroes.v1/treasure.3rd-echelon.consumable/gallios-visiting-card), [Thief of Joy](scc.v1:mcdm.heroes.v1/treasure.leveled.other/thief-of-joy)
 >
-> **Wealth:** Each hero can earn 1 wealth in exchange for a small favor
+> **[Wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth):** Each hero can earn 1 [wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth) in exchange for a small favor
 
 <!-- @type: featureblock -->
 ######### Devil Malice (Malice Features)
@@ -6661,20 +6661,20 @@ Younger dragons still settling their domains have been known to scour ruins and 
 > **1st Echelon**
 >
 > - **Components:** Dragon scales, horns, or venom glands
-> - **Titles:** Dragon Blooded
-> - **Wealth:** Each hero earns 1 wealth
+> - **Titles:** [Dragon Blooded](scc.v1:mcdm.heroes.v1/title/dragon-blooded)
+> - **[Wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth):** Each hero earns 1 [wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth)
 >
 > **2nd Echelon**
 >
-> - **Treasures:** Kuran'zoi Prismscale, Purified Jelly
+> - **Treasures:** [Kuran'zoi Prismscale](scc.v1:mcdm.heroes.v1/treasure.leveled.armor/kuranzoi-prismscale), [Purified Jelly](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.consumable/purified-jelly)
 >
 > **3rd Echelon**
 >
-> - **Project Sources:** Notes in Vastariax for the Dragon Soul armor enhancement, notes in Zaliac for a Thunderhead Bident
+> - **[Project Sources](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Notes in Vastariax for the [Dragon Soul](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) armor [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), notes in Zaliac for a [Thunderhead Bident](scc.v1:mcdm.heroes.v1/treasure.leveled.weapon/thunderhead-bident)
 >
 > **4th Echelon**
 >
-> - **Treasures:** Blade of Quintessence, Page from the Infinite Library: Solaris
+> - **Treasures:** [Blade of Quintessence](scc.v1:mcdm.heroes.v1/treasure.leveled.weapon/blade-of-quintessence), [Page from the Infinite Library: Solaris](scc.v1:mcdm.heroes.v1/treasure.4th-echelon.consumable/page-from-the-infinite-library-solaris)
 
 #### Draco Nobilis
 
@@ -12526,9 +12526,9 @@ The hag utters terrible words that [push](scc.v1:mcdm.heroes.v1/movement/forced-
 >
 > The following are sample treasures from a hag's hut. A hag might have two or three of these goodies on hand and know how to obtain the others. These items can be found in Draw Steel: Heroes.
 >
-> - **Treasures:** Evilest Eye, Imp's Tongue, Float Powder, Buzz Balm
+> - **Treasures:** [Evilest Eye](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/evilest-eye), [Imp's Tongue](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/imps-tongue), [Float Powder](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.consumable/float-powder), [Buzz Balm](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/buzz-balm)
 > - **Components:** Rare or extinct cooking ingredients, hairpins, gecko tails, roses, werewolf blood
-> - **Project Sources:** Notes in Khelt for the Awe armor enhancement or the Displacing I implement enhancement, notes in Anjali for Stygian Liquor or a Color Cloak (any color)
+> - **[Project Sources](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Notes in Khelt for the [Awe](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement) armor [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure) or the [Displacing I](scc.v1:mcdm.heroes.v1/rule.treasure/implement) implement [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), notes in Anjali for [Stygian Liquor](scc.v1:mcdm.heroes.v1/treasure.3rd-echelon.consumable/stygian-liquor) or a Color Cloak (any color)
 
 <!-- @type: monster | @category: hobgoblin -->
 ## Hobgoblins
@@ -15240,10 +15240,10 @@ At the start of any manticore's turn, you can spend Malice to activate one of th
 >
 > The following are sample treasures from a manticore's cave, of which a manticore might have one or two. These items can be found in Draw Steel: Heroes.
 >
-> - **Treasures:** Blade of the Luxurious Fop, Bull Shot, Stop-'n-Go Coin
+> - **Treasures:** [Blade of the Luxurious Fop](scc.v1:mcdm.heroes.v1/treasure.leveled.weapon/blade-of-the-luxurious-fop), [Bull Shot](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.consumable/bull-shot), [Stop-'n-Go Coin](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/stop-n-go-coin)
 > - **Components:** Adamatine spearheads, a mirror blessed by a priest, pixie wings
-> - **Project Sources:** Notes in Zaliac for the Warding II armor enhancement, notes in Khelt for the Celerity implement enhancement, notes in Variac for an Onerous Bow
-> - **Wealth:** If the heroes follow blood trails back to a nearby abandoned caravan, each hero earns 1 wealth
+> - **[Project Sources](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Notes in Zaliac for the [Warding II](scc.v1:mcdm.heroes.v1/rule.treasure/implement) armor [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), notes in Khelt for the [Celerity](scc.v1:mcdm.heroes.v1/rule.treasure/implement) implement [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), notes in Variac for an [Onerous Bow](scc.v1:mcdm.heroes.v1/treasure.leveled.weapon/onerous-bow)
+> - **[Wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth):** If the heroes follow blood trails back to a nearby abandoned caravan, each hero earns 1 [wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth)
 
 <!-- @type: monster | @category: medusa -->
 ## Medusa
@@ -15258,7 +15258,7 @@ Followers of the gods who impose this punishment spread terrifying myths about m
 
 #### Petrification
 
-Petrification can take a character out of the game permanently. If you want to give the heroes a chance to recover an ally petrified after an encounter with a medusa, you can let them use the Find a Cure downtime project in *Draw Steel: Heroes* to discover an ancient ritual that can return a petrified creature to life. Alternatively, a medusa might have the power to reverse the state of a petrified victim if left alive, or there might be a temple nearby with a priest who knows how to cure petrification... for a price.
+Petrification can take a character out of the game permanently. If you want to give the heroes a chance to recover an ally petrified after an encounter with a medusa, you can let them use the [Find a Cure](scc.v1:mcdm.heroes.v1/project/find-a-cure) downtime project in *Draw Steel: Heroes* to discover an ancient ritual that can return a petrified creature to life. Alternatively, a medusa might have the power to reverse the state of a petrified victim if left alive, or there might be a temple nearby with a priest who knows how to cure petrification... for a price.
 
 #### Serpentine Reflexes
 
@@ -15879,9 +15879,9 @@ At the start of any ogre's turn, you can spend Malice to activate one of the fol
 >
 > The following are sample treasures from an ogre's lair, of which an ogre might have one or two. These items can be found in Draw Steel: Heroes.
 >
-> - **Treasures:** Giant's-Blood Flame, Growth Potion, Icemaker Maul
+> - **Treasures:** [Giant's-Blood Flame](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/giants-blood-flame), [Growth Potion](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/growth-potion), [Icemaker Maul](scc.v1:mcdm.heroes.v1/treasure.leveled.weapon/icemaker-maul)
 > - **Components:** A lead slingstone that killed a giant, a slaughter demon's horn (used as a drinking horn)
-> - **Project Sources:** Notes in Low Kuric for the Thundering I weapon enhancement, notes in High Kuric for a Bastion Belt or the Devastating weapon enhancement
+> - **[Project Sources](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Notes in Low Kuric for the [Thundering I](scc.v1:mcdm.heroes.v1/rule.treasure/imbue-weapon) weapon [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure), notes in High Kuric for a [Bastion Belt](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/bastion-belt) or the [Devastating](scc.v1:mcdm.heroes.v1/rule.treasure/imbue-weapon) weapon [enhancement](scc.v1:mcdm.heroes.v1/project/imbue-treasure)
 
 <!-- @type: statblock -->
 ####### Cyclops
@@ -17279,7 +17279,7 @@ At the start of any radenwight's turn, you can spend [Malice](scc.v1:mcdm.monste
 
 They take the jobs you were eyeing on the local town's job board. They sit at your favorite table in the tavern with the best drinks, food, and entertainment. You know their names, and they know yours. They're rivals—heroes just like you. Maybe even better.
 
-Rivals are NPCs built around the mechanics of seven of the classes in *[Draw Steel: Heroes](https://mcdm.gg/DS-Heroes)*-the conduit, elementalist, fury, null, shadow, tactician, and talent (see Chapter 5: Classes in that book). Their stat blocks are streamlined and modular, meant to be easy to adjust on the fly with ancestral traits or signature abilities. Examples of each type of rival are presented at every tier, capturing their foray into renown as they inevitably cross, clash with, and impede the player characters' own heroic journey.
+Rivals are NPCs built around the mechanics of seven of the classes in *[Draw Steel: Heroes](https://mcdm.gg/DS-Heroes)*-the [conduit](scc.v1:mcdm.heroes.v1/class/conduit), [elementalist](scc.v1:mcdm.heroes.v1/class/elementalist), [fury](scc.v1:mcdm.heroes.v1/class/fury), [null](scc.v1:mcdm.heroes.v1/class/null), [shadow](scc.v1:mcdm.heroes.v1/class/shadow), [tactician](scc.v1:mcdm.heroes.v1/class/tactician), and [talent](scc.v1:mcdm.heroes.v1/class/talent) (see Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes) in that book). Their stat blocks are streamlined and modular, meant to be easy to adjust on the fly with ancestral traits or signature abilities. Examples of each type of rival are presented at every tier, capturing their foray into renown as they inevitably cross, clash with, and impede the player characters' own heroic journey.
 
 | Echelon | Name               | Level | Organization | Role       | EV |
 |---------|--------------------|-------|--------------|------------|----|
@@ -17324,7 +17324,7 @@ You can adjust any rival stat block to more closely model a player character of 
 
 #### Rival Abilities
 
-Any rival can replace their signature ability with a signature ability a hero has access to. The fury, shadow, and tactician can select a signature ability from any kit (see Chapter 6: Kits in *[Draw Steel: Heroes](https://mcdm.gg/DS-Heroes)*), and other rivals can select a signature ability from their respective class. If you replace a rival's signature ability, the replacement ability deals extra damage equal to the rival's level and targets two creatures or objects if the original ability targets only one.
+Any rival can replace their signature ability with a signature ability a hero has access to. The [fury](scc.v1:mcdm.heroes.v1/class/fury), [shadow](scc.v1:mcdm.heroes.v1/class/shadow), and [tactician](scc.v1:mcdm.heroes.v1/class/tactician) can select a signature ability from any kit (see Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) in *[Draw Steel: Heroes](https://mcdm.gg/DS-Heroes)*), and other rivals can select a signature ability from their respective class. If you replace a rival's signature ability, the replacement ability deals extra damage equal to the rival's level and targets two creatures or objects if the original ability targets only one.
 
 #### Rival Languages
 
@@ -18708,12 +18708,12 @@ It is believed these magical origins are what give shambling mounds their abilit
 > - **12-16:** The creature extracts enough toxins to craft one vial of poison.
 > - **17+:** The creature extracts enough toxins to craft three vials of poison.
 >
-> Creating poison from the extracted toxins requires the completion of a special crafting project (see Chapter 12: Downtime Projects of *Draw Steel: Heroes*).
+> Creating poison from the extracted toxins requires the completion of a special crafting project (see Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects) of *Draw Steel: Heroes*).
 >
-> - **Item Prerequisite:** Shambling mound toxins
-> - **Project Source:** Texts or lore in Caelian
-> - **Project Roll Characteristic:** Reason or Intuition
-> - **Project Goal:** 45
+> - **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Shambling mound toxins
+> - **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
+> - **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** Reason or Intuition
+> - **[Project Goal](scc.v1:mcdm.heroes.v1/rule.downtime/project-points):** 45
 >
 > As a maneuver, one vial of poison can be applied to a weapon. For 1 minute after the poison is applied, damage dealing abilities using that weapon deal an extra 4 + 1d6 poison damage.
 
@@ -20037,7 +20037,7 @@ At the start of any undead's turn, you can spend [Malice](scc.v1:mcdm.monsters.v
 > - **12-16:** 6 damage
 > - **17+:** 7 damage; [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 >
-> **Effect:** A target who starts their turn [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the zombie takes 2 corruption damage. A creature who takes 5 or more corruption damage this way becomes insatiably hungry for flesh, and must complete the Find a Cure downtime project in Draw Steel: Heroes to end this effect.
+> **Effect:** A target who starts their turn [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the zombie takes 2 corruption damage. A creature who takes 5 or more corruption damage this way becomes insatiably hungry for flesh, and must complete the [Find a Cure](scc.v1:mcdm.heroes.v1/project/find-a-cure) downtime project in Draw Steel: Heroes to end this effect.
 
 > ❇️ **Zombie Dust (3 [Malice](scc.v1:mcdm.monsters.v1/rule.monster/malice))**
 >
@@ -24950,7 +24950,7 @@ At the start of a werewolf's turn, you can spend [Malice](scc.v1:mcdm.monsters.v
 > - **12-16:** 13 damage; the target gains 4 rage
 > - **17+:** 16 damage; the target gains 5 rage
 >
-> **2 Malice:** If the target has P < 0, they are afflicted with lycanthropy. Each time the target is unaffected by the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) effect, the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the Find a Cure downtime project in "Draw Steel: Heroes" to end this effect.
+> **2 Malice:** If the target has P < 0, they are afflicted with lycanthropy. Each time the target is unaffected by the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) effect, the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) increases by 1 the next time the werewolf uses the ability against the same target. A creature afflicted with lycanthropy gains 2 rage at the end of each of their turns whenever they're in combat. Their rage doesn't disappear after finishing a respite and they must complete the [Find a Cure](scc.v1:mcdm.heroes.v1/project/find-a-cure) downtime project in "Draw Steel: Heroes" to end this effect.
 
 > 🗡 **Ripping Claws**
 >

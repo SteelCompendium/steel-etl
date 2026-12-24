@@ -1256,11 +1256,11 @@ You and your companion both gain the benefits of the kit, with the following exc
 
 ###### Consumables
 
-Your companion can't use every consumable, but with your help, they can benefit from an edible or drinkable consumable, such as a Healing Potion. While using a kit, your companion can also benefit from a consumable that enhances a weapon, such as a Lachomp Tooth. When you use one of these kinds of consumables while you are adjacent to your companion, you can grant the benefit to your companion instead of yourself. You must take the action type required to use the consumable; no action is required of your companion.
+Your companion can't use every [consumable](scc.v1:mcdm.heroes.v1/rule.treasure/consumable), but with your help, they can benefit from an edible or drinkable [consumable](scc.v1:mcdm.heroes.v1/rule.treasure/consumable), such as a [Healing Potion](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/healing-potion). While using a kit, your companion can also benefit from a [consumable](scc.v1:mcdm.heroes.v1/rule.treasure/consumable) that enhances a weapon, such as a [Lachomp Tooth](scc.v1:mcdm.heroes.v1/treasure.1st-echelon.consumable/lachomp-tooth). When you use one of these kinds of [consumables](scc.v1:mcdm.heroes.v1/rule.treasure/consumable) while you are adjacent to your companion, you can grant the benefit to your companion instead of yourself. You must take the action type required to use the [consumable](scc.v1:mcdm.heroes.v1/rule.treasure/consumable); no action is required of your companion.
 
 ###### Trinkets
 
-Your companion can't use trinkets that are designed to be worn by bipeds (such as cloaks, masks, and hats) or require words or gestures to activate. However, your companion can benefit from one necklace, pendant, collar, or other trinket with the Neck keyword that doesn't require any action to activate, such as a Necklace of the Bayou or one of the new magic trinkets presented in this document.
+Your companion can't use [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) that are designed to be worn by bipeds (such as cloaks, masks, and hats) or require words or gestures to activate. However, your companion can benefit from one necklace, pendant, collar, or other [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) with the Neck keyword that doesn't require any action to activate, such as a [Necklace of the Bayou](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/necklace-of-the-bayou) or one of the new magic [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) presented in this document.
 
 You companion doesn't need to wear their trinket around their neck: a [condor](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/condor) might wear a necklace wrapped around a talon, and a gelatinous sphere might carry it suspended inside their body!
 
@@ -2455,7 +2455,7 @@ You gain one skill of your choice.
 <!-- @type: chapter | @id: rewards -->
 # Rewards
 
-The following sections provide new trinkets and leveled treasures for a beastheart and their companion.
+The following sections provide new [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) and [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a beastheart and their companion.
 
 ## Trinkets
 
@@ -2577,7 +2577,7 @@ This section presents a 4th-echelon trinket treasure.
 
 ## Leveled Treasures
 
-This section presents new leveled treasures for a beastheart and their companion.
+This section presents new [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a beastheart and their companion.
 
 <!-- @type: treasure-group | @treasure-type: armor -->
 ### Leveled Armor Treasures

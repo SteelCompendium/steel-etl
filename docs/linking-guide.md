@@ -300,6 +300,19 @@ Downtime projects (`project/*`) and deities (`religion.god/*`) became linkable 2
 - **Link:** "complete the Build Airship project", "a temple to Cavall", "blessed by Val"
 - **Don't link:** the project's/god's own section heading; short god names (Val, Ord, Kul) used as ordinary words
 
+#### Treasures and enhancements
+
+A treasure named in another book links to its own Heroes page
+(`treasure.<group>/<item>`; take the code from the generated page's `scc:`
+frontmatter). A single enhancement has no page of its own, so its name links to
+the page that shows it: armor `rule.treasure/enhancement` (Imbue Armor),
+implement `rule.treasure/implement`, weapon `rule.treasure/imbue-weapon`. The
+word "enhancement" after it links to `project/imbue-treasure`, and "armor",
+"implement" or "weapon" between the two stays plain.
+
+A term with several equal pages and no single target stays unlinked: "Color
+Cloak (any color)" has a blue, a red and a yellow page.
+
 #### Feature and ability names
 
 Many class features and abilities are named with plain English words. Link when the words name the feature:
