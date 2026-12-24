@@ -137,13 +137,10 @@ func renderKitPlate(fm, body string) string {
 	if equip == "" {
 		equip = "&nbsp;"
 	} else {
-		equip = inlineMD(equip)
-		if len(kitFeatureMarkers(body)) > 0 {
-			// Stormwight kits: MkDocs leaves raw-HTML hrefs alone, so they resolve
-			// against the page URL kit/<id>/, one level below the source file's
-			// directory the link was written against.
-			equip = rebaseLinks(equip, "kit", "kit/page")
-		}
+		// MkDocs leaves raw-HTML hrefs alone, so they resolve against the page URL
+		// kit/<id>/, one level below the source file's directory the link was
+		// written against.
+		equip = rebaseLinks(inlineMD(equip), "kit", "kit/page")
 	}
 	sb.WriteString(`<div class="sc-kit__band"><div class="sc-kit__band-head">Equipment</div>` + "\n")
 	sb.WriteString(`<div class="sc-kit__equip">` + equip + `</div></div>` + "\n")

@@ -801,3 +801,11 @@ func TestKitCardStormwightTile(t *testing.T) {
 		t.Errorf("tile equipment must carry no markdown, got:\n%s", out)
 	}
 }
+
+func TestKitCardEquipmentLinkIsPlainText(t *testing.T) {
+	fm := "---\n" + linkedEquipmentFM + "\n---"
+	out := kitCard(fm, "", "pugilist.md", "Pugilist", "Browse/kit")
+	if !strings.Contains(out, `<div class="sc-card__equip">You wield only your unarmed strikes.</div>`) {
+		t.Errorf("tile equipment must carry no markdown, got:\n%s", out)
+	}
+}

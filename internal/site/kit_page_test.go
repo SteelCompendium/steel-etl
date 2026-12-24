@@ -267,3 +267,16 @@ func TestBuildKitPage_StormwightEquipmentLinkResolves(t *testing.T) {
 		t.Errorf("equipment link must resolve from kit/vuken/\n%s", out)
 	}
 }
+
+// linkedEquipmentFM is an ordinary kit (no feature headings) whose equipment
+// sentence carries a link, as Martial Artist's and Pugilist's do.
+const linkedEquipmentFM = "equipment_text: You wield only your unarmed [strikes](../rule/combat/strike.md).\n" +
+	"name: Pugilist\n" +
+	"type: kit"
+
+func TestBuildKitPage_EquipmentLinkResolvesFromPageURL(t *testing.T) {
+	out, _ := buildKitPage([]byte("---\n" + linkedEquipmentFM + "\n---\n\n" + kitTestBody))
+	if !strings.Contains(string(out), `<a href="../../rule/combat/strike/">strikes</a>`) {
+		t.Errorf("equipment link must resolve from kit/pugilist/\n%s", out)
+	}
+}

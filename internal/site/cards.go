@@ -388,17 +388,12 @@ func kitCard(fm, body, file, name, containerDir string) string {
 	// emits (SC-116) — the single source of truth shared with the detail plate.
 	kind := kitKind(fm, body)
 
-	// Equipment: show the raw source sentence verbatim — parsing it into
-	// armor/weapon tokens lost nuance (e.g. "one or two light weapons"). The
-	// line is always emitted (a non-breaking space when a kit lacks equipment)
-	// so every card reserves the same vertical space and stays aligned.
-	equip := strings.TrimSpace(parseFrontmatterField(fm, "equipment_text"))
-	if len(kitFeatureMarkers(body)) > 0 {
-		// Stormwight kits' shared sentence carries a link; the tile shows plain
-		// text, as it does for flavor.
-		equip = stripMD(equip)
-	}
-	equip = html.EscapeString(equip)
+	// Equipment: show the whole source sentence — parsing it into armor/weapon
+	// tokens lost nuance (e.g. "one or two light weapons"). Some sentences carry
+	// a link; the tile shows plain text, as it does for flavor. The line is
+	// always emitted (a non-breaking space when a kit lacks equipment) so every
+	// card reserves the same vertical space and stays aligned.
+	equip := html.EscapeString(stripMD(parseFrontmatterField(fm, "equipment_text")))
 	if equip == "" {
 		equip = "&nbsp;"
 	}
