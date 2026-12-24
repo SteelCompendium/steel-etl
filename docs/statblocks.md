@@ -114,11 +114,13 @@ position.
 
 ### Broken pipe-table rows (source lint, SC-748)
 
-The parsers recognise an ability's spec table by the `|` each row starts with, so one
-missing outer pipe publishes silently as a split or flattened ability.
-`content.ScanBrokenPipeTables` (`internal/content/pipe_table_lint.go`, examples in its
-header comment) reports table rows that lack an opening or closing `|` or whose cell count
-differs from the separator row. It never fails a run: `gen` prints `WARN: <file>:<line>:`
+A typo at the edge of an ability's spec table publishes silently as a wrong ability. The
+parsers recognise a table by its leading `|`, so a row without one turns the table into
+effect text. Without its closing `|`, a row that ends in bold text looks like a feature
+title and starts a new feature. `content.ScanBrokenPipeTables`
+(`internal/content/pipe_table_lint.go`, examples in its header comment) reports table rows
+that lack an opening or closing `|` or whose cell count differs from the separator row,
+and tables with no valid separator row. It never fails a run: `gen` prints `WARN: <file>:<line>:`
 on stderr for each book it generates, `validate` lists a warning for the one file it
 checks, and a corpus test keeps the four book sources clean. Fix the source row; the
 parsers deliberately do not accept it.

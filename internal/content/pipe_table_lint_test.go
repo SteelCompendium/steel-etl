@@ -60,6 +60,31 @@ func TestScanBrokenPipeTables_BrokenRows(t *testing.T) {
 				"4: table row has 3 cells, its separator row has 2",
 			},
 		},
+		{
+			name: "nested blockquote row without its opening pipe",
+			body: "> > | a | b |\n> > |---|---|\n> >  c | d |\n",
+			want: []string{"3: table row is missing its opening `|`"},
+		},
+		{
+			name: "last line of the file without its closing pipe",
+			body: "| a | b |\n|---|---|\n| c | d",
+			want: []string{"3: table row is missing its closing `|`"},
+		},
+		{
+			name: "bare quote line between the separator and the body row",
+			body: "> | a | b |\n> |---|---|\n>\n> | c | d |\n",
+			want: []string{"4: table rows have no valid separator row"},
+		},
+		{
+			name: "separator row deleted",
+			body: "> Effect text.\n>\n> | a | b |\n> | c | d |\n",
+			want: []string{"3: table rows have no valid separator row"},
+		},
+		{
+			name: "separator row without its inner pipe",
+			body: "> | a | b |\n> |---   ---:|\n> | c | d |\n",
+			want: []string{"1: table rows have no valid separator row"},
+		},
 	}
 
 	for _, tc := range cases {
@@ -78,9 +103,10 @@ func TestScanBrokenPipeTables_LegitimateShapes(t *testing.T) {
 		"annotation comment against a table": "<!-- @type: skill | @id: alchemy -->\n" +
 			"| a | b |\n|---|---|\n| c | d |\n" +
 			"<!-- @type: skill | @id: architecture | @group: crafting -->\n",
-		"blockquoted table":       "> | a | b |\n> |:--|--:|\n> | c | d |\n>\n> Effect text.\n",
-		"nested blockquote table": "> > | a | b |\n> > |---|---|\n> > | c | d |\n",
-		"prose containing a pipe": "Choose fire | cold.\n\n| a | b |\n|---|---|\n\nOr acid | sonic.\n",
+		"blockquoted table":           "> | a | b |\n> |:--|--:|\n> | c | d |\n>\n> Effect text.\n",
+		"nested blockquote table":     "> > | a | b |\n> > |---|---|\n> > | c | d |\n",
+		"prose containing a pipe":     "Choose fire | cold.\n\n| a | b |\n|---|---|\n\nOr acid | sonic.\n",
+		"prose with a pipe, no table": "Choose fire | cold.\n\nOr acid | sonic.\n",
 	}
 	for name, body := range cases {
 		t.Run(name, func(t *testing.T) {

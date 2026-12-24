@@ -9,20 +9,21 @@ import (
 // Broken pipe tables (SC-748).
 //
 // An ability's keywords, usage, distance and target are a two-row pipe table, and
-// the parsers recognise one by the `|` each row starts with. One typo at the edge
-// of a row therefore publishes silently as a wrong ability. In the Monsters book:
+// one typo at the edge of a row publishes silently as a wrong ability. In the
+// Monsters book:
 //
 //	> | **📏 1 cube within 3**   | **🎯 Special**
 //
-// The missing closing `|` on this row split Gnoll Malice's "Iron Jaws" in two: an
-// "Iron Jaws" with no effects, and a second feature named after the table cell
-// that held the real effect and test. And
+// Without its closing `|`, a row that ends in bold text looks like a feature
+// title (sbTitleRe) and starts a new feature: Gnoll Malice's "Iron Jaws" split
+// into an "Iron Jaws" with no effects and a second feature, named after the table
+// cell, that held the real effect and test. And
 //
 //	>  **Area, Ranged, Weapon** |   **Maneuver** |
 //
-// the missing opening `|` on this header row turned Lizardfolk Malice's whole
-// "Net Trap" table into effect text, leaving no keywords, usage, distance or
-// target.
+// the parsers recognise a table by its leading `|`, so the missing one on this
+// header row turned Lizardfolk Malice's whole "Net Trap" table into effect text,
+// leaving no keywords, usage, distance or target.
 //
 // The rows are only reported, not accepted: many places test for the leading `|`,
 // and the md formats would still ship the row as written.
@@ -38,7 +39,7 @@ var pipeTableCommentRe = regexp.MustCompile(`<!--.*?-->`)
 // pipeTableDelimiterRe matches one cell of a separator row (`---`, `---:`).
 var pipeTableDelimiterRe = regexp.MustCompile(`^\s*:?-+:?\s*$`)
 
-// PipeTableIssue is one malformed row of a pipe table.
+// PipeTableIssue is one malformed row or table.
 type PipeTableIssue struct {
 	Line    int // 1-based line number within the scanned body
 	Problem string
@@ -51,8 +52,8 @@ type pipeTableRow struct {
 }
 
 // ScanBrokenPipeTables reports pipe-table rows that lack an outer `|` or whose
-// cell count differs from their separator row. A table is a run of consecutive
-// lines containing an unescaped `|`, one of which is a separator row.
+// cell count differs from their separator row, and tables with no valid separator
+// row. A table is a run of consecutive lines containing an unescaped `|`.
 func ScanBrokenPipeTables(body string) []PipeTableIssue {
 	var out []PipeTableIssue
 	var run []pipeTableRow
@@ -95,8 +96,9 @@ func splitPipeCells(line string) []string {
 	return append(parts, line[start:])
 }
 
-// checkPipeTable checks one run of pipe-bearing lines. A run without a separator
-// row is not a table and yields nothing.
+// checkPipeTable checks one run of pipe-bearing lines. A run without a valid
+// separator row is reported once, at its first line that opens with `|`; with no
+// such line it is prose and yields nothing.
 func checkPipeTable(run []pipeTableRow) []PipeTableIssue {
 	width := -1
 	for _, row := range run {
@@ -106,6 +108,11 @@ func checkPipeTable(run []pipeTableRow) []PipeTableIssue {
 		}
 	}
 	if width < 0 {
+		for _, row := range run {
+			if row.opened {
+				return []PipeTableIssue{{Line: row.line, Problem: "table rows have no valid separator row"}}
+			}
+		}
 		return nil
 	}
 
