@@ -2,6 +2,7 @@ package output
 
 import (
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -510,6 +511,53 @@ func TestSCCAPIGrantedByInResolvePayload(t *testing.T) {
 	}
 	if strings.Contains(string(grabRaw), "granted_by") {
 		t.Errorf("non-treasure-granted entry must omit granted_by entirely:\n%s", grabRaw)
+	}
+}
+
+// Codes a loaded site config builds no page for get dead urls, so Finalize says
+// so: one summary line, and no error.
+func TestSCCAPIWarnsOnCodesWithoutPage(t *testing.T) {
+	gen := &SCCAPIGenerator{
+		OutputDir: t.TempDir(),
+		BaseURL:   "https://example.com",
+		Site: &site.Config{
+			Books: []site.BookConfig{{Key: "mcdm.heroes.v1", Folder: "heroes"}},
+			Sections: []site.SectionConfig{
+				{Name: "Browse", Include: []string{"class/"}},
+				{Name: "Read", Include: []string{"chapter/"}, GroupByBook: true},
+			},
+		},
+	}
+	for _, code := range []string{
+		"mcdm.heroes.v1/class/fury",          // covered
+		"mcdm.other.v1/chapter/introduction", // book not in books:
+		"mcdm.heroes.v1/god/saint",           // no section includes it
+	} {
+		if err := gen.WriteSection(code, &content.ParsedContent{Frontmatter: map[string]any{}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	stderr := os.Stderr
+	os.Stderr = w
+	finalizeErr := gen.Finalize()
+	os.Stderr = stderr
+	w.Close()
+	logged, err := io.ReadAll(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if finalizeErr != nil {
+		t.Fatalf("Finalize: %v", finalizeErr)
+	}
+
+	want := "WARN: scc_api: 2 of 3 codes have no page on the site, their urls are dead (first: mcdm.heroes.v1/god/saint)\n"
+	if string(logged) != want {
+		t.Errorf("stderr = %q, want %q", logged, want)
 	}
 }
 

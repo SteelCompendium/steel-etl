@@ -225,12 +225,14 @@ func (g *SCCAPIGenerator) Finalize() error {
 // setURLs fills in each entry's website URL. It needs the full code set: where
 // the site puts a page can depend on whether its book has another one (a kit
 // ability needs its kit), answered from the codes being emitted so the URLs do
-// not depend on what an earlier run left in data/.
+// not depend on what an earlier run left in data/. A code the loaded site config
+// builds no page for gets a dead url; those are reported in one WARN line.
 func (g *SCCAPIGenerator) setURLs() {
 	pages := make(map[string]bool, len(g.entries)) // <source>/<md-linked path>
 	for code, e := range g.entries {
 		pages[e.Source+"/"+filepath.ToSlash(SCCToFilePath(code, ".md"))] = true
 	}
+	var uncovered []string
 	for code, e := range g.entries {
 		urlPath, ok := "", false
 		if g.Site != nil {
@@ -239,10 +241,18 @@ func (g *SCCAPIGenerator) setURLs() {
 		}
 		if !ok {
 			// No site config, or the site builds no page: no section prefix.
+			if g.Site != nil {
+				uncovered = append(uncovered, code)
+			}
 			urlPath = filepath.ToSlash(SCCToFilePath(code, "")) + "/"
 		}
 		e.URL = g.BaseURL + "/" + urlPath
 		g.entries[code] = e
+	}
+	if len(uncovered) > 0 {
+		sort.Strings(uncovered)
+		fmt.Fprintf(os.Stderr, "WARN: scc_api: %d of %d codes have no page on the site, their urls are dead (first: %s)\n",
+			len(uncovered), len(g.entries), uncovered[0])
 	}
 }
 

@@ -37,6 +37,8 @@ func TestSCCAPIURLs_ResolveToBuiltPages(t *testing.T) {
 		{"mcdm.heroes.v1/skill.crafting/alchemy", "skill"},
 		{"mcdm.heroes.v1/chapter/introduction", "chapter"},
 		{"mcdm.monsters.v1/chapter/introduction", "chapter"},
+		// heroes has kit/sniper, this book does not: not a kit ability here.
+		{"mcdm.monsters.v1/feature.ability.sniper/wild-shot", "ability"},
 		{"mcdm.monsters.v1/monster.group/goblin", "monster-group"},
 		{"mcdm.monsters.v1/monster.goblin.statblock/goblin-runner", "statblock"},
 		{"mcdm.monsters.v1/monster.retainer.statblock/angulotl-hopper", "statblock"},
@@ -104,10 +106,14 @@ sections:
 }
 
 // The same assertion over the real books and the real v2 site config, with every
-// output in a temp dir. Skipped under -short and outside a full workspace.
+// output in a temp dir. Skipped under -short, under -race and outside a full
+// workspace.
 func TestSCCAPIURLs_RealCorpus(t *testing.T) {
 	if testing.Short() {
 		t.Skip("real-corpus build is slow; skipped under -short")
+	}
+	if raceEnabled {
+		t.Skip("real-corpus build is slow under -race; a plain go test covers it")
 	}
 	const pipelineYAML = "../../pipeline.yaml"
 	const siteYAML = "../../../v2/site.yaml"
@@ -221,7 +227,9 @@ func assertAPIURLsResolve(t *testing.T, apiDir, baseURL, docsDir string) int {
 	problems := map[string]bool{} // url problems, once each across the API files
 	check := func(e entry) {
 		rel, ok := strings.CutPrefix(e.URL, baseURL+"/")
-		if !ok || !strings.HasSuffix(rel, "/") {
+		// MkDocs serves x/index.md at x/, so an x/index/ url is a 404 even
+		// though index.md is on disk.
+		if !ok || !strings.HasSuffix(rel, "/") || strings.HasSuffix(rel, "/index/") {
 			problems[e.SCC+": malformed url "+e.URL] = true
 			return
 		}

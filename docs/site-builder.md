@@ -25,8 +25,10 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   target; the caller supplies that check. `buildSection` asks the page's own source dir,
   `rewriteSectionLinks` every source root (`cfg.SourceDirList()`), and the API writer the
   SCC codes it is emitting for the same book, so its URLs do not depend on what is already
-  on disk. `TestSCCAPIURLs_*` (`internal/pipeline/scc_api_urls_test.go`) checks that every
-  API `url` opens the built page carrying that code.
+  on disk. A code no section builds a page for (or a chapter whose book is not in `books:`)
+  gets a dead `url`, and `gen` prints one `WARN: scc_api:` line counting them.
+  `TestSCCAPIURLs_*` (`internal/pipeline/scc_api_urls_test.go`) checks that every API `url`
+  opens the built page carrying that code (the real-corpus test is skipped under `-race`).
 - **Cross-section link rewriting** (`rewriteSectionLinks`): relative `.md` links are
   re-pointed across section boundaries (Browse↔Read) **and** through `pageDest` —
   otherwise a link to a page that got relocated 404s. So links to a skill-group landing

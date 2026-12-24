@@ -98,6 +98,8 @@ type maliceCandidate struct {
 // so its Browse destRel is always its bare source relPath; rewriteSectionLinks
 // is run against that identity destRel so the cached HTML's links resolve
 // correctly wherever a same-directory statblock sibling splices it in.
+// Nothing enforces this: a pageDest rule that moves a Malice page must be
+// mirrored here.
 func buildMaliceBandCache(cfg *Config, entries []sourceEntry) map[string][]maliceCandidate {
 	bands := map[string][]maliceCandidate{}
 	for _, e := range entries {
