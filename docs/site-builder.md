@@ -235,7 +235,11 @@ glossary landing's 12 topic groups), and **feature/trait/ability preview cards**
 (`.sc-prev`, mirroring `SCBrowse.card()` in `steel-feature-browser.js`) for
 parent-of-leaves nodes. Ability data is read from preserved frontmatter; trait/feature
 flavor + the "Grants …" marker are parsed back out of the already-rendered `.sc-trait`
-HTML body. The recessed `.sc-trait` niche is **shared** by plain features (`type:
+HTML body. A trait/feature card's text is the first paragraph of the feature's **own**
+text, above its nested features (callouts, tables and lists skipped); a feature with no
+such paragraph shows the first paragraph found anywhere in its card, and a page left
+uncarded (it holds statblocks or featureblocks) shows the first prose line above its
+first heading (SC-757). The recessed `.sc-trait` niche is **shared** by plain features (`type:
 feature`) and the narrowed ancestry/monster traits (`type: trait`), but the eyebrow
 *noun* reflects the real type — `featureNoun` (`trait_cards.go`) renders "<Source>
 Feature" vs "<Source> Trait" (regression once mislabelled every feature "Trait"). The

@@ -651,3 +651,48 @@ func TestTraitPrev_SixSlotHead(t *testing.T) {
 		t.Errorf("missing origin deck:\n%s", got)
 	}
 }
+
+// A trait/feature card shows the first paragraph of the feature's OWN text, not a
+// lead-in or flavor line from a nested feature or a later paragraph (SC-757).
+func TestExtractPreviewItem_TraitCardText(t *testing.T) {
+	const fm = "name: Domain Feature\ntype: feature\nclass: conduit"
+	const nested = "\n\n## Nested {data-scc=\"mcdm.heroes.v1/feature.conduit.level-1/nested\"}\n\n"
+	card := func(md string) string { return renderTraitCard(fm, md) }
+	cases := []struct{ name, body, want string }{
+		{"own paragraph, nested lead-in",
+			card("Choose a domain." + nested + "You have the following ability."),
+			"Choose a domain."},
+		{"own paragraph, nested flavor",
+			card("Choose a domain." + nested + "*The sun rises.*"),
+			"Choose a domain."},
+		{"own paragraph before own lead-in",
+			card("You keep watch.\n\nAdditionally, you have the following ability."),
+			"You keep watch."},
+		{"own lead-in first",
+			card("You have the following ability.\n\nIt is loud."),
+			"You have the following ability."},
+		{"callout, table and list before the paragraph",
+			card("<!-- @type: callout -->\n> **Note**\n>\n> Aside text.\n\n| a |\n|---|\n| b |\n\n" +
+				"- one\n\n    more of one\n\nChoose a domain."),
+			"Choose a domain."},
+		{"no own text",
+			card(strings.TrimLeft(nested, "\n") + "You have the following ability."),
+			"You have the following ability."},
+		{"list only",
+			card("- one\n\n    more of one"),
+			"one"},
+		// A page holding a standalone statblock is left uncarded (still markdown).
+		{"uncarded markdown page",
+			"\n# Domain Feature\n\n---\n\nYour [circle](../circle.md) grants a **feature**.\n\n" +
+				"#### Table\n\n| a |\n|---|\n" + nested + "Nested text.\n",
+			"Your circle grants a feature."},
+		{"uncarded page with no text above its first heading",
+			"\n# Domain Feature\n\n---\n" + nested + "Nested text.\n",
+			""},
+	}
+	for _, c := range cases {
+		if got := extractPreviewItem(fm, c.body, "trait", "Conduit").Flavor; got != c.want {
+			t.Errorf("%s: flavor = %q, want %q", c.name, got, c.want)
+		}
+	}
+}

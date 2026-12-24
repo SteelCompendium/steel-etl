@@ -28,7 +28,8 @@ package site
 // By the time these index pages are built, each leaf page body has ALREADY been
 // rewritten to its .sc-ability / .sc-trait card (buildAbilityCardPage runs in
 // buildSection first), so ability data is read from the preserved frontmatter
-// and trait flavor / "grants" markers are parsed back out of the rendered HTML.
+// and trait flavor / "grants" markers are parsed back out of the rendered HTML
+// (a page left uncarded is still markdown, and its flavor is read from that).
 // Styled by docs/stylesheets/steel-indexes.css.
 
 import (
@@ -326,8 +327,8 @@ type browseItem struct {
 	levelStr string // unexported: original frontmatter level, for the level pill
 }
 
-// extractPreviewItem reads one leaf page (preserved frontmatter + already-
-// rendered HTML body) into a browseItem.
+// extractPreviewItem reads one leaf page (preserved frontmatter + the rendered
+// card body, or markdown for a page left uncarded) into a browseItem.
 func extractPreviewItem(fm, body, kind, klassFallback string) browseItem {
 	it := browseItem{
 		Klass:         klassFromMeta(fm, klassFallback),
@@ -373,7 +374,11 @@ func extractPreviewItem(fm, body, kind, klassFallback string) browseItem {
 		// markers come from the rendered .sc-trait HTML / its data-* attributes
 		// (frontmatter is too sparse).
 		it.Action = "trait"
-		it.Flavor = traitFlavorFromHTML(body)
+		if strings.Contains(body, `<section class="sc-trait`) {
+			it.Flavor = traitFlavorFromHTML(body)
+		} else {
+			it.Flavor = openingProse(body)
+		}
 		if m := reDataGrant.FindStringSubmatch(body); m != nil {
 			it.Grants = html.UnescapeString(m[1])
 		} else if m := reDataSub.FindStringSubmatch(body); m != nil {
@@ -586,28 +591,44 @@ func boldNums(s string) string {
 // ── trait flavor / grants, parsed from the rendered .sc-trait HTML body ───────
 
 var (
-	reTraitFlavorP = regexp.MustCompile(`(?s)<p class="sc-trait__flavor">(.*?)</p>`)
-	reTraitLeadinP = regexp.MustCompile(`(?s)<p class="sc-trait__leadin">(.*?)</p>`)
-	reTraitFirstP  = regexp.MustCompile(`(?s)<p[^>]*>(.*?)</p>`)
-	reHTMLTag      = regexp.MustCompile(`<[^>]+>`)
+	reTraitFirstP = regexp.MustCompile(`(?s)<p[^>]*>(.*?)</p>`)
+	reHTMLTag     = regexp.MustCompile(`<[^>]+>`)
+	// blocks whose paragraphs are not a feature's opening paragraph
+	reTraitAsideBlocks = regexp.MustCompile(`(?s)<aside\b.*?</aside>|<ul\b.*?</ul>`)
 	// data-* markers stamped onto the top-level <section class="sc-trait"> by
 	// trait_cards.go (the first match is the root trait).
 	reDataSub   = regexp.MustCompile(`data-sub="(\d+)"`)
 	reDataGrant = regexp.MustCompile(`data-grant="([^"]*)"`)
 )
 
-// traitFlavorFromHTML returns the trait's one-line summary: the italic flavor if
-// present, else the lead-in run-in, else the first paragraph. Plain text (tags
-// stripped, entities decoded) — the caller re-escapes for output.
+// traitFlavorFromHTML returns the card text: the first paragraph outside callouts
+// and lists, else the first paragraph anywhere in the card. A trait's own text
+// always stands before its nested features, so the first paragraph in document
+// order is its own. Plain text (tags stripped, entities decoded) — the caller
+// re-escapes it.
 func traitFlavorFromHTML(body string) string {
-	for _, re := range []*regexp.Regexp{reTraitFlavorP, reTraitLeadinP, reTraitFirstP} {
-		if m := re.FindStringSubmatch(body); m != nil {
+	for _, s := range []string{reTraitAsideBlocks.ReplaceAllString(body, ""), body} {
+		if m := reTraitFirstP.FindStringSubmatch(s); m != nil {
 			if t := plainText(m[1]); t != "" {
 				return t
 			}
 		}
 	}
 	return ""
+}
+
+// openingProse is the card text of a page buildAbilityCardPage left uncarded
+// (one that holds statblocks or featureblocks), so still markdown here: the first
+// prose line under the injected "# Name" title, before any heading or embed.
+func openingProse(body string) string {
+	body = strings.TrimLeft(body, "\n")
+	if strings.HasPrefix(body, "# ") {
+		_, body, _ = strings.Cut(body, "\n")
+	}
+	if loc := reHeading.FindStringIndex(body); loc != nil {
+		body = body[:loc[0]]
+	}
+	return firstProse(body)
 }
 
 // plainText strips HTML tags, decodes entities, and collapses whitespace.
