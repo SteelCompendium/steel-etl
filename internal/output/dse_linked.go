@@ -42,7 +42,7 @@ func (g *DSELinkedGenerator) WriteSection(sccCode string, parsed *content.Parsed
 		return fmt.Errorf("create directory: %w", err)
 	}
 
-	out, err := buildDSEFile(sccCode, resolved)
+	out, err := buildDSEFile(sccCode, g.Layout, resolved)
 	if err != nil {
 		return fmt.Errorf("build DSE-linked for %s: %w", sccCode, err)
 	}

@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/output"
 	"github.com/SteelCompendium/steel-etl/internal/scc"
 )
 
@@ -196,6 +197,57 @@ func TestUnifiedSharedPaths_LinksToAndFromMovedChapters(t *testing.T) {
 		}
 		if found != len(want) {
 			t.Errorf("%s: found %d links, want %d", format, found, len(want))
+		}
+	}
+}
+
+// The DSE plugin reads file_dpath + file_basename as a note's own path.
+func TestUnifiedSharedPaths_DSEFrontmatterSpellsOwnPath(t *testing.T) {
+	items := sharedChapterItems()
+	tree := runUnified(t, unifiedConfig(t, items), items)
+	field := regexp.MustCompile(`(?m)^(file_dpath|file_basename): (.*)$`)
+	spelled := func(body string) string {
+		fm := map[string]string{}
+		for _, m := range field.FindAllStringSubmatch(body, -1) {
+			fm[m[1]] = m[2]
+		}
+		return fm["file_dpath"] + "/" + fm["file_basename"] + ".md"
+	}
+
+	for _, format := range []string{"md-dse", "md-dse-linked"} {
+		root := "en/unified/" + format + "/"
+		found := 0
+		for file, body := range tree {
+			rel, ok := strings.CutPrefix(file, root)
+			if !ok {
+				continue
+			}
+			found++
+			if got := spelled(body); got != rel {
+				t.Errorf("%s: %s says it is at %s", format, rel, got)
+			}
+		}
+		if found != len(items) {
+			t.Errorf("%s: checked %d files, want %d", format, found, len(items))
+		}
+	}
+
+	// A per-book tree moves nothing.
+	for _, gen := range []output.Generator{
+		&output.DSEGenerator{BaseDir: t.TempDir()},
+		&output.DSELinkedGenerator{BaseDir: t.TempDir(), Resolver: scc.NewResolver(scc.NewRegistry(), ".md")},
+	} {
+		item := chapterItem("mcdm.heroes.v1/chapter/perks", "body")
+		if err := gen.WriteSection(item.SCCCode, item.Parsed); err != nil {
+			t.Fatal(err)
+		}
+		dir := gen.(output.Cleanable).CleanDir()
+		data, err := os.ReadFile(filepath.Join(dir, "chapter", "perks.md"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := spelled(string(data)); got != "chapter/perks.md" {
+			t.Errorf("per-book %s says it is at %s", gen.Format(), got)
 		}
 	}
 }

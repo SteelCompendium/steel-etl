@@ -210,7 +210,7 @@ func TestBuildDSEFrontmatter_TraitType(t *testing.T) {
 		ItemID: "growing-ferocity",
 	}
 
-	fm := buildDSEFrontmatter("mcdm.heroes.v1/feature.trait.fury.level-1/growing-ferocity", parsed)
+	fm := buildDSEFrontmatter("mcdm.heroes.v1/feature.trait.fury.level-1/growing-ferocity", nil, parsed)
 
 	if fm["feature_type"] != "trait" {
 		t.Errorf("expected feature_type=trait, got %v", fm["feature_type"])
@@ -232,7 +232,7 @@ func TestBuildDSEFrontmatter_NoCost(t *testing.T) {
 		ItemID: "dazed",
 	}
 
-	fm := buildDSEFrontmatter("mcdm.heroes.v1/condition/dazed", parsed)
+	fm := buildDSEFrontmatter("mcdm.heroes.v1/condition/dazed", nil, parsed)
 
 	// Conditions should not have feature_type or cost fields
 	if _, ok := fm["feature_type"]; ok {

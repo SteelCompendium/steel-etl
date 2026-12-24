@@ -35,7 +35,7 @@ func (g *DSEGenerator) WriteSection(sccCode string, parsed *content.ParsedConten
 		return fmt.Errorf("create directory: %w", err)
 	}
 
-	out, err := buildDSEFile(sccCode, parsed)
+	out, err := buildDSEFile(sccCode, g.Layout, parsed)
 	if err != nil {
 		return fmt.Errorf("build DSE for %s: %w", sccCode, err)
 	}
@@ -43,9 +43,10 @@ func (g *DSEGenerator) WriteSection(sccCode string, parsed *content.ParsedConten
 	return os.WriteFile(fullPath, []byte(out), 0644)
 }
 
-// buildDSEFile creates the DSE-formatted file content.
-func buildDSEFile(sccCode string, parsed *content.ParsedContent) (string, error) {
-	fm := buildDSEFrontmatter(sccCode, parsed)
+// buildDSEFile creates the DSE-formatted file content. layout is where the
+// file sits in the tree being written.
+func buildDSEFile(sccCode string, layout scc.Layout, parsed *content.ParsedContent) (string, error) {
+	fm := buildDSEFrontmatter(sccCode, layout, parsed)
 
 	fmBytes, err := yaml.Marshal(fm)
 	if err != nil {
@@ -115,7 +116,7 @@ func buildDSEFile(sccCode string, parsed *content.ParsedContent) (string, error)
 }
 
 // buildDSEFrontmatter creates DSE-specific frontmatter with additional metadata fields.
-func buildDSEFrontmatter(sccCode string, parsed *content.ParsedContent) map[string]any {
+func buildDSEFrontmatter(sccCode string, layout scc.Layout, parsed *content.ParsedContent) map[string]any {
 	fm := copyFrontmatter(parsed.Frontmatter)
 
 	// DSE-specific fields
@@ -123,10 +124,10 @@ func buildDSEFrontmatter(sccCode string, parsed *content.ParsedContent) map[stri
 	fm["item_name"] = name
 	fm["item_id"] = parsed.ItemID
 
-	// Derive file_basename and file_dpath from SCC path. These describe the code,
-	// so a file the unified layout moves into a book folder reads the same there
-	// as in its book's own tree.
-	relPath := SCCToFilePath(sccCode, "")
+	// file_dpath + file_basename spell where this file sits in its tree (the DSE
+	// plugin reads them as the note's own path), so a file the unified layout
+	// moves names its book folder.
+	relPath := layout.Path(sccCode, "")
 	fm["file_basename"] = filepath.Base(relPath)
 	fm["file_dpath"] = filepath.Dir(relPath)
 
