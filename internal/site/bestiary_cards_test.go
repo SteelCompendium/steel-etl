@@ -189,6 +189,88 @@ func TestMonsterGroupContent_Echelon(t *testing.T) {
 	}
 }
 
+// mergedLanding writes lore as dir's relocated group-landing page and folds it
+// into the generated card listing, as buildSection + index generation do.
+func mergedLanding(t *testing.T, dir, lore string, files, subdirs []string) (string, string) {
+	t.Helper()
+	listing, ok := buildMonsterGroupContent(dir, filepath.Base(dir), files, subdirs)
+	if !ok {
+		t.Fatalf("%s is not a monster group", dir)
+	}
+	page := "---\nscc: mcdm.monsters.v1/monster.group/x\n---\n# X\n\n---\n\n" + lore
+	if err := os.WriteFile(filepath.Join(dir, "index.md"), []byte(page), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return mergeGroupLanding(dir, listing), listing
+}
+
+// assertInOrder fails unless every want appears in got, each after the last.
+func assertInOrder(t *testing.T, got string, wants ...string) {
+	t.Helper()
+	at := 0
+	for _, want := range wants {
+		i := strings.Index(got[at:], want)
+		if i < 0 {
+			t.Fatalf("missing (or out of order) %q in:\n%s", want, got)
+		}
+		at += i + len(want)
+	}
+}
+
+// Each echelon's prose sits under the generated echelon heading, above its cards
+// (SC-345). An echelon's part runs to the next echelon heading, so the
+// same-level "### Bonecage" stays with the 4th echelon.
+func TestMergeGroupLanding_EchelonProse(t *testing.T) {
+	grp := filepath.Join(t.TempDir(), "monster", "undead")
+	writeMD(t, filepath.Join(grp, "1st-echelon", "shade.md"), goblinWarriorFM)
+	writeMD(t, filepath.Join(grp, "4th-echelon", "lich.md"), goblinWarriorFM)
+
+	got, _ := mergedLanding(t, grp, "Group lore.\n\n### Dark Places\n\nDark lore.\n\n"+
+		"### Undead-1st Echelon\n\nFirst lore.\n\n#### Mummies\n\nMummy lore.\n\n"+
+		"### Undead-4th Echelon\n\nFourth lore.\n\n### Bonecage\n\nBonecage lore.\n\n### Lithgekh\n\nLithgekh lore.\n",
+		nil, []string{"1st-echelon", "4th-echelon"})
+
+	assertInOrder(t, got,
+		"Group lore.", "### Dark Places", "Dark lore.", "\n---\n\n",
+		"## 1st Echelon\n\nFirst lore.", "#### Mummies", "Mummy lore.", `href="1st-echelon/shade/"`,
+		"## 4th Echelon\n\nFourth lore.", "### Bonecage", "Bonecage lore.", "### Lithgekh", "Lithgekh lore.", `href="4th-echelon/lich/"`)
+	if strings.Contains(got, "Undead-1st Echelon") || strings.Contains(got, "Undead-4th Echelon") {
+		t.Errorf("the book's echelon heading must not be repeated:\n%s", got)
+	}
+}
+
+// Prose and card sections that do not pair up lose nothing.
+func TestMergeGroupLanding_UnmatchedEchelons(t *testing.T) {
+	grp := filepath.Join(t.TempDir(), "monster", "demon")
+	writeMD(t, filepath.Join(grp, "2nd-echelon", "wrath.md"), goblinWarriorFM)
+
+	got, _ := mergedLanding(t, grp, "Group lore.\n\n"+
+		"### Demons-1st Echelon\n\nFirst lore.\n\n### Demons-3rd Echelon\n\nThird lore.\n",
+		nil, []string{"2nd-echelon"})
+
+	assertInOrder(t, got,
+		"Group lore.",
+		"## 1st Echelon\n\nFirst lore.",
+		"## 2nd Echelon\n\n<div", `href="2nd-echelon/wrath/"`,
+		"## 3rd Echelon\n\nThird lore.")
+}
+
+// A group without echelon sections merges as before: lore, rule, card listing.
+func TestMergeGroupLanding_FlatGroupUnchanged(t *testing.T) {
+	grp := filepath.Join(t.TempDir(), "monster", "goblin")
+	writeMD(t, filepath.Join(grp, "warrior.md"), goblinWarriorFM)
+
+	got, listing := mergedLanding(t, grp, "Goblin lore.\n\n### Goblin Tactics\n\nTactics.\n",
+		[]string{"warrior.md"}, nil)
+
+	want := "---\nscc: mcdm.monsters.v1/monster.group/x\n---\n# X\n\n---\n\n" +
+		"Goblin lore.\n\n### Goblin Tactics\n\nTactics.\n\n---\n\n" +
+		stripLeadingHeading(listing)
+	if got != want {
+		t.Errorf("flat group landing changed:\ngot:\n%s\nwant:\n%s", got, want)
+	}
+}
+
 func TestIsBestiaryEchelonDir(t *testing.T) {
 	for _, tc := range []struct {
 		dir  string

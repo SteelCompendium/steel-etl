@@ -178,7 +178,7 @@ func buildMonsterGroupContent(dir, dirName string, files, subdirs []string) (str
 	echelons, other := splitEchelonSubdirs(subdirs)
 	if len(echelons) > 0 {
 		for _, ech := range echelons {
-			sb.WriteString("## " + dirToTitle(ech) + "\n\n")
+			sb.WriteString(echelonSectionHeading(ech) + "\n\n")
 			ef, _ := listDirChildren(filepath.Join(dir, ech))
 			statblocks, features := splitByType(dir, ech, ef)
 			sb.WriteString(featureblockCards(dir, ech, features))
@@ -195,6 +195,79 @@ func buildMonsterGroupContent(dir, dirName string, files, subdirs []string) (str
 	sb.WriteString(groupSubdirCards(dir, other))
 	return sb.String(), true
 }
+
+// echelonSectionHeading is the landing's heading over one echelon's cards
+// ("1st-echelon" → "## 1st Echelon").
+func echelonSectionHeading(echelonDir string) string {
+	return "## " + dirToTitle(echelonDir)
+}
+
+// bookEchelonHeadingRe matches the book's heading over a group's echelon section
+// ("### War Dogs-1st Echelon"), capturing the ordinal.
+var bookEchelonHeadingRe = regexp.MustCompile(`(?m)^#{1,6}[ \t]+.+-(\d(?:st|nd|rd|th)) Echelon[ \t]*$`)
+
+// echelonLore is the book prose for one echelon of a monster group.
+type echelonLore struct {
+	dir  string // the echelon's dir name, e.g. "1st-echelon"
+	body string
+}
+
+// splitEchelonLore cuts a group landing's lore into the intro and one part per
+// echelon, dropping the book's echelon headings. A part runs to the next ECHELON
+// heading, not the next heading of equal level: Undead's "### Bonecage" and
+// "### Lithgekh" belong to the 4th echelon (SC-345). Lore without echelon
+// headings comes back whole.
+func splitEchelonLore(lore string) (string, []echelonLore) {
+	marks := bookEchelonHeadingRe.FindAllStringSubmatchIndex(lore, -1)
+	if marks == nil {
+		return lore, nil
+	}
+	parts := make([]echelonLore, len(marks))
+	for i, m := range marks {
+		end := len(lore)
+		if i+1 < len(marks) {
+			end = marks[i+1][0]
+		}
+		parts[i] = echelonLore{
+			dir:  lore[m[2]:m[3]] + "-echelon",
+			body: strings.Trim(lore[m[1]:end], "\n"),
+		}
+	}
+	return strings.TrimRight(lore[:marks[0][0]], "\n"), parts
+}
+
+// placeEchelonLore puts each echelon's prose under that echelon's heading in the
+// card listing, above the cards. An echelon with prose but no card section gets
+// its own section, before the first later echelon, so no text is lost.
+func placeEchelonLore(listing string, parts []echelonLore) string {
+	for _, p := range parts {
+		if p.body == "" {
+			continue
+		}
+		heading := echelonSectionHeading(p.dir)
+		block := p.body + "\n\n"
+		if head, tail, ok := strings.Cut(listing, heading+"\n\n"); ok {
+			listing = head + heading + "\n\n" + block + tail
+			continue
+		}
+		at := len(listing)
+		for _, m := range listingEchelonRe.FindAllStringSubmatchIndex(listing, -1) {
+			if naturalLess(p.dir, listing[m[2]:m[3]]+"-echelon") {
+				at = m[0]
+				break
+			}
+		}
+		before := strings.TrimRight(listing[:at], "\n")
+		if before != "" {
+			before += "\n\n"
+		}
+		listing = before + heading + "\n\n" + block + listing[at:]
+	}
+	return listing
+}
+
+// listingEchelonRe matches the landing's own echelon headings (echelonSectionHeading).
+var listingEchelonRe = regexp.MustCompile(`(?m)^## (\d(?:st|nd|rd|th)) Echelon$`)
 
 // isBestiaryTypeRootWithStatblocks reports whether dir is a bestiary type root
 // (retainer/, minion/, …) that directly contains statblock leaf files — i.e. a

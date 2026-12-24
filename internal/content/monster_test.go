@@ -81,6 +81,40 @@ func TestMonsterParser(t *testing.T) {
 	}
 }
 
+// The echelon sections are @type: monster-group containers, which have no page of
+// their own, so the group page must carry their prose (SC-345). Statblocks and
+// featureblocks do have their own pages and stay out.
+func TestMonsterParser_KeepsEchelonProse(t *testing.T) {
+	sec := newSection("Undead", 2, map[string]string{"type": "monster", "category": "undead"}, "Group lore.")
+
+	echelon := newSection("Undead-4th Echelon", 3, map[string]string{"type": "monster-group", "subcategory": "4th-echelon"}, "Echelon lore.")
+	echelon.Children = []*parser.Section{
+		newSection("Malice", 9, map[string]string{"type": "featureblock"}, "Featureblock text."),
+		newSection("Mummies", 4, nil, "Mummy lore."),
+		newSection("Mummy", 7, map[string]string{"type": "statblock"}, "Statblock text."),
+	}
+	lithgekh := newSection("Lithgekh", 3, nil, "Lithgekh lore.")
+	lithgekh.Children = []*parser.Section{
+		newSection("Lich", 7, map[string]string{"type": "statblock"}, "Lich statblock text."),
+	}
+	sec.Children = []*parser.Section{
+		newSection("Dark Places", 3, nil, "Dark lore."),
+		echelon,
+		lithgekh,
+	}
+
+	got, err := (&MonsterParser{}).Parse(context.NewContextStack(nil), sec)
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	want := "Group lore.\n\n### Dark Places\n\nDark lore.\n\n" +
+		"### Undead-4th Echelon\n\nEchelon lore.\n\n#### Mummies\n\nMummy lore.\n\n" +
+		"### Lithgekh\n\nLithgekh lore."
+	if got.Body != want {
+		t.Errorf("Body:\ngot  %q\nwant %q", got.Body, want)
+	}
+}
+
 func TestFeatureblockParser(t *testing.T) {
 	body := "" +
 		"At the start of any goblin's turn, you can spend Malice...\n\n" +

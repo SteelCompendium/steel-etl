@@ -860,8 +860,10 @@ func embedSiblingAdvancement(data []byte) []byte {
 // `generated` (card grid for skills, browse list for monsters). It preserves the
 // landing's frontmatter — so the scc permalink stub targets THIS dir — and its
 // lore, drops the generated listing's duplicate leading "# Title\n\n---\n\n", and
-// strips any trailing table in the lore that the listing below supersedes. If
-// dir/index.md is absent or has no scc, `generated` is returned unchanged.
+// strips any trailing table in the lore that the listing below supersedes. Lore
+// under an echelon heading moves down into the listing's matching echelon
+// section. If dir/index.md is absent or has no scc, `generated` is returned
+// unchanged.
 func mergeGroupLanding(dir, generated string) string {
 	data, err := os.ReadFile(filepath.Join(dir, "index.md"))
 	if err != nil {
@@ -871,8 +873,8 @@ func mergeGroupLanding(dir, generated string) string {
 	if parseFrontmatterField(fm, "scc") == "" {
 		return generated
 	}
-	lore := loreIntro(body)
-	listing := stripLeadingHeading(generated)
+	lore, echelons := splitEchelonLore(loreIntro(body))
+	listing := placeEchelonLore(stripLeadingHeading(generated), echelons)
 
 	var sb strings.Builder
 	sb.WriteString("---\n")

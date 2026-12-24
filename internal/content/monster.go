@@ -224,10 +224,33 @@ func (p *MonsterParser) Parse(ctx *context.ContextStack, section *parser.Section
 
 	return &ParsedContent{
 		Frontmatter: fm,
-		Body:        section.FullBodySource(),
+		Body:        monsterGroupBody(section),
 		TypePath:    []string{"monster", "group"},
 		ItemID:      category,
 	}, nil
+}
+
+// monsterGroupBody is the group page's body: FullBodySource plus the heading and
+// prose of each @type: monster-group child (a group's echelon sections), in
+// document order. Those containers have no page of their own, so without this
+// their prose is on no page (SC-345). Statblocks and featureblocks have their
+// own pages and stay out.
+func monsterGroupBody(section *parser.Section) string {
+	var parts []string
+	if section.BodySource != "" {
+		parts = append(parts, section.BodySource)
+	}
+	for _, child := range section.Children {
+		if t := child.Type(); t != "" && t != "monster-group" {
+			continue
+		}
+		heading := strings.Repeat("#", child.HeadingLevel) + " " + child.Heading
+		if body := child.FullBodySource(); body != "" {
+			heading += "\n\n" + body
+		}
+		parts = append(parts, heading)
+	}
+	return strings.Join(parts, "\n\n")
 }
 
 // FeatureblockParser handles @type: featureblock sections — a named block of
