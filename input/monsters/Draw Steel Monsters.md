@@ -64,7 +64,7 @@ For certain groups of players, imagining monsters beyond their game definition i
 > - Languages: Chapter 4: [Background](scc.v1:mcdm.heroes.v1/chapter/background)
 > - Abilities, [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency), [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge): Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes)
 > - Actions and maneuvers, creature [size](scc.v1:mcdm.heroes.v1/rule.character/size), damage and [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), dying and death, movement and [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), [high ground](scc.v1:mcdm.heroes.v1/movement/high-ground), [winded](scc.v1:mcdm.heroes.v1/rule.health/winded), [suffocating](scc.v1:mcdm.heroes.v1/rule.health/suffocating): Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat)
-> - Discovering Lore, Finding a Cure, Crafting Treasures: Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects)
+> - [Discovering Lore](scc.v1:mcdm.heroes.v1/project/discover-lore), [Finding a Cure](scc.v1:mcdm.heroes.v1/project/find-a-cure), [Crafting Treasures](scc.v1:mcdm.heroes.v1/project/craft-treasure): Chapter 12: [Downtime Projects](scc.v1:mcdm.heroes.v1/chapter/downtime-projects)
 > - Supernatural treasures: Chapter 13: [Rewards](scc.v1:mcdm.heroes.v1/chapter/rewards)
 
 ### Monster Basics
@@ -18702,7 +18702,7 @@ It is believed these magical origins are what give shambling mounds their abilit
 
 > **Alchemical Ingredients**
 >
-> After a shambling mound dies, a creature can make a Reason test to extract toxins from the remains.
+> After a shambling mound dies, a creature can make a [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) [test](scc.v1:mcdm.heroes.v1/rule.test/test) to extract toxins from the remains.
 >
 > - **≤11:** The creature extracts no toxins.
 > - **12-16:** The creature extracts enough toxins to craft one vial of poison.
@@ -18712,7 +18712,7 @@ It is believed these magical origins are what give shambling mounds their abilit
 >
 > - **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Shambling mound toxins
 > - **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
-> - **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** Reason or Intuition
+> - **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 > - **[Project Goal](scc.v1:mcdm.heroes.v1/rule.downtime/project-points):** 45
 >
 > As a maneuver, one vial of poison can be applied to a weapon. For 1 minute after the poison is applied, damage dealing abilities using that weapon deal an extra 4 + 1d6 poison damage.

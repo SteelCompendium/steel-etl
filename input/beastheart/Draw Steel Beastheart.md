@@ -1262,7 +1262,7 @@ Your companion can't use every [consumable](scc.v1:mcdm.heroes.v1/rule.treasure/
 
 Your companion can't use [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) that are designed to be worn by bipeds (such as cloaks, masks, and hats) or require words or gestures to activate. However, your companion can benefit from one necklace, pendant, collar, or other [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) with the Neck keyword that doesn't require any action to activate, such as a [Necklace of the Bayou](scc.v1:mcdm.heroes.v1/treasure.2nd-echelon.trinket/necklace-of-the-bayou) or one of the new magic [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) presented in this document.
 
-You companion doesn't need to wear their trinket around their neck: a [condor](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/condor) might wear a necklace wrapped around a talon, and a gelatinous sphere might carry it suspended inside their body!
+You companion doesn't need to wear their [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) around their neck: a [condor](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/condor) might wear a necklace wrapped around a talon, and a gelatinous sphere might carry it suspended inside their body!
 
 ###### Leveled Items
 
@@ -2459,12 +2459,12 @@ The following sections provide new [trinkets](scc.v1:mcdm.heroes.v1/rule.treasur
 
 ## Trinkets
 
-This section presents new trinket treasures for a beastheart and their companion in order of echelon.
+This section presents new [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasures for a beastheart and their companion in order of [echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon).
 
 <!-- @type: treasure-group | @echelon: 1 | @treasure-type: trinket -->
 ### 1st-Echelon Trinkets
 
-This section presents 1st-echelon trinket treasures in alphabetical order.
+This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasures in alphabetical order.
 
 <!-- @type: treasure | @id: precious-collar | @echelon: 1 -->
 #### Precious Collar
@@ -2516,7 +2516,7 @@ This section presents 1st-echelon trinket treasures in alphabetical order.
 <!-- @type: treasure-group | @echelon: 2 | @treasure-type: trinket -->
 ### 2nd-Echelon Trinket
 
-This section presents a 2nd-echelon trinket treasure.
+This section presents a 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasure.
 
 <!-- @type: treasure | @id: werewolf-tooth-pendant | @echelon: 2 -->
 #### Werewolf Tooth Pendant
@@ -2538,7 +2538,7 @@ This section presents a 2nd-echelon trinket treasure.
 <!-- @type: treasure-group | @echelon: 3 | @treasure-type: trinket -->
 ### 3rd-Echelon Trinket
 
-This section presents a 3rd-echelon trinket treasure.
+This section presents a 3rd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasure.
 
 <!-- @type: treasure | @id: bandana-of-invisibility | @echelon: 3 -->
 #### Bandana of Invisibility
@@ -2558,7 +2558,7 @@ This section presents a 3rd-echelon trinket treasure.
 <!-- @type: treasure-group | @echelon: 4 | @treasure-type: trinket -->
 ### 4th-Echelon Trinket
 
-This section presents a 4th-echelon trinket treasure.
+This section presents a 4th-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasure.
 
 <!-- @type: treasure | @id: battle-wings | @echelon: 4 -->
 #### Battle Wings
@@ -2582,7 +2582,7 @@ This section presents new [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasur
 <!-- @type: treasure-group | @treasure-type: armor -->
 ### Leveled Armor Treasures
 
-The following leveled armor treasures are presented in alphabetical order.
+The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) are presented in alphabetical order.
 
 <!-- @type: treasure | @id: cavalry-armor -->
 #### Cavalry Armor
@@ -2663,7 +2663,7 @@ The following leveled armor treasures are presented in alphabetical order.
 <!-- @type: treasure-group | @treasure-type: weapon -->
 ### Leveled Weapon Treasures
 
-The following leveled weapon treasures are presented in alphabetical order.
+The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) are presented in alphabetical order.
 
 <!-- @type: treasure | @id: glancing-bow -->
 #### Glancing Bow
