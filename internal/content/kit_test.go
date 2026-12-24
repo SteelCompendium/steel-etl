@@ -578,12 +578,28 @@ You wield a whip.
 <!-- @type: feature-group | @id: plain-kits -->
 ### Plain Kits
 
+<!-- @type: kit | @id: geared -->
+#### Geared
+
+<!-- @type: feature -->
+##### Equipment
+
+You wear heavy armor.
+
 <!-- @type: kit | @id: bare -->
 #### Bare
 
 A kit without equipment.
 
 ### Loose Kits
+
+<!-- @type: feature -->
+#### Loose Rules
+
+<!-- @type: feature -->
+##### Equipment
+
+Not a kit's equipment.
 
 <!-- @type: kit | @id: loose -->
 #### Loose
@@ -622,7 +638,7 @@ func TestKitParser_AnnotatedKitBonuses(t *testing.T) {
 	}
 	// The annotated section is published as its own entry, so the kit body
 	// does not take it in.
-	if strings.Contains(result.Body, "Kit Bonuses") {
+	if strings.Contains(result.Body, "+9 per echelon") {
 		t.Errorf("body must not include the annotated Kit Bonuses section:\n%s", result.Body)
 	}
 }
@@ -654,7 +670,8 @@ func TestKitParser_OwnEquipmentWins(t *testing.T) {
 }
 
 func TestKitParser_NoSharedEquipmentStaysEmpty(t *testing.T) {
-	// Bare sits in a feature-group with no shared Equipment; Loose sits in none.
+	// Bare sits in a feature-group with no shared Equipment (Geared's is its
+	// own). Loose sits in none, though a feature beside it has an Equipment.
 	for _, kit := range []string{"Bare", "Loose"} {
 		if got, ok := parseStormwightKit(t, kit).Frontmatter["equipment_text"]; ok {
 			t.Errorf("%s: equipment_text = %v, want absent", kit, got)
