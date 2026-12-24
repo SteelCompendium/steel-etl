@@ -370,14 +370,14 @@ With the Director's permission, you can also change the [damage types](scc.v1:mc
 |---------------------------------------------|-----------------:|
 | **📏 Melee 1 or ranged 5**                  | **🎯 One enemy** |
 
-**Effect:** The target takes corruption damage equal to 3 + the basilisk's Might score and is stoned (save ends) (see [Stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned)).
+**Effect:** The target takes corruption damage equal to 3 + the basilisk's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score and is [stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned) (save ends) (see [Stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned)).
 
-**Spend 1 Ferocity:** While stoned this way, the target is also [slowed](scc.v1:mcdm.heroes.v1/condition/slowed).
+**Spend 1 Ferocity:** While [stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned) this way, the target is also [slowed](scc.v1:mcdm.heroes.v1/condition/slowed).
 
 <!-- @type: feature | @id: stoned -->
 ##### Stoned
 
-A stoned creature is magically turning to stone. Each time a creature fails the saving throw to end this effect, they take corruption damage equal to the basilisk's Might score. A stoned creature or a creature adjacent to them can use a maneuver to cut the encroaching stone from the stoned target's body, ending the effect and dealing damage to the target equal to twice the basilisk's Might score that can't be reduced in any way. A creature reduced to 0 Stamina while they are stoned, or by an ability that causes a creature to become stoned, is turned to stone until they are restored to life by magical means.
+A stoned creature is magically turning to stone. Each time a creature fails the [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) to end this effect, they take corruption damage equal to the basilisk's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. A stoned creature or a creature [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to them can use a maneuver to cut the encroaching stone from the stoned target's body, ending the effect and dealing damage to the target equal to twice the basilisk's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score that can't be reduced in any way. A creature reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) while they are stoned, or by an ability that causes a creature to become stoned, is turned to stone until they are restored to life by magical means.
 
 <!-- @type: featureblock -->
 ##### Basilisk Advancement Features
@@ -385,17 +385,17 @@ A stoned creature is magically turning to stone. Each time a creature fails the 
 <!-- @type: feature | @id: foes-forever-frozen | @level: 3 -->
 ###### Foes Forever Frozen
 
-Whenever the basilisk makes a strike against a creature while rampaging, the target is stoned (save ends).
+Whenever the basilisk makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the target is [stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned) (save ends).
 
 <!-- @type: feature | @id: rock-smasher | @level: 6 -->
 ###### Rock Smasher
 
-Whenever you deal rolled damage to a stoned creature while the basilisk is rampaging, you deal extra damage equal to twice your Might score.
+Whenever you deal [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) to a [stoned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.basilisk.level-1/stoned) creature while the basilisk is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you deal extra damage equal to twice your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: heart-of-stone | @level: 10 -->
 ###### Heart of Stone
 
-While the basilisk is rampaging, you and the basilisk have damage immunity 10 as you become nearly impervious living statues.
+While the basilisk is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the basilisk have [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) 10 as you become nearly impervious living statues.
 
 <!-- @type: statblock | @companion: bear | @level: 1 -->
 #### Bear
@@ -415,14 +415,14 @@ While the basilisk is rampaging, you and the basilisk have damage immunity 10 as
 |------------------------------|------------------------------:|
 | **📏 Melee 1**               | **🎯 One creature or object** |
 
-**Effect:** The target takes damage equal to 4 + the bear's Might score and is pushed up to 2 squares.
+**Effect:** The target takes damage equal to 4 + the bear's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score and is [pushed](scc.v1:mcdm.heroes.v1/movement/forced-movement) up to 2 squares.
 
-**Spend 1 Ferocity:** The target is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) up to a number of additional squares equal to the bear's Might score.
+**Spend 1 Ferocity:** The target is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) up to a number of additional squares equal to the bear's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: strong-like-bear -->
 ##### Strong Like Bear
 
-You gain a +1 bonus to your stability.
+You gain a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to your [stability](scc.v1:mcdm.heroes.v1/rule.character/stability).
 
 <!-- @type: featureblock -->
 ##### Bear Advancement Features
@@ -430,17 +430,17 @@ You gain a +1 bonus to your stability.
 <!-- @type: feature | @id: foe-thresher | @level: 3 -->
 ###### Foe Thresher
 
-Whenever the bear targets a creature with a strike that doesn't impose [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) while rampaging, the bear can push the target up to a number of squares equal to the bear's Might score.
+Whenever the bear targets a creature with a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) that doesn't impose [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the bear can [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target up to a number of squares equal to the bear's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: ursine-form | @level: 6 -->
 ###### Ursine Form
 
-While the bear is rampaging, you have damage immunity 5 and your size increases to the bear's size (to a maximum of 2). If you don't have enough unoccupied space to grow, you grow as soon as there is sufficient space.
+While the bear is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you have [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) 5 and your [size](scc.v1:mcdm.heroes.v1/rule.character/size) increases to the bear's [size](scc.v1:mcdm.heroes.v1/rule.character/size) (to a maximum of 2). If you don't have enough unoccupied space to grow, you grow as soon as there is sufficient space.
 
 <!-- @type: feature | @id: twin-colossi | @level: 10 -->
 ###### Twin Colossi
 
-While the bear is rampaging, you gain a +1 bonus to distance with melee weapon abilities, your size increases to match the bear's size (to a maximum of 3), and your strikes deal an extra 5 damage.
+While the bear is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you gain a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) with [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon abilities, your [size](scc.v1:mcdm.heroes.v1/rule.character/size) increases to match the bear's [size](scc.v1:mcdm.heroes.v1/rule.character/size) (to a maximum of 3), and your [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) deal an extra 5 damage.
 
 <!-- @type: statblock | @companion: boar | @level: 1 -->
 #### Boar
@@ -460,14 +460,14 @@ While the bear is rampaging, you gain a +1 bonus to distance with melee weapon a
 |------------------------------|------------------------------:|
 | **📏 Melee 1**               | **🎯 One creature or object** |
 
-**Effect:** The boar moves up to their speed in a straight line. When this movement ends, they can deal damage equal to 3 + their Might score to an adjacent target. If the boar moved closer to the target as part of this movement, the boar deals extra damage equal to their Might score.
+**Effect:** The boar moves up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) in a straight line. When this movement ends, they can deal damage equal to 3 + their [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score to an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) target. If the boar moved closer to the target as part of this movement, the boar deals extra damage equal to their [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**Spend 1 Ferocity:** The target is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next turn.
+**Spend 1 Ferocity:** The target is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: spiteful-endurance -->
 ##### Spiteful Endurance
 
-While the boar is winded, they have damage immunity equal to their Might score and ignore the effects of [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding).
+While the boar is [winded](scc.v1:mcdm.heroes.v1/rule.health/winded), they have [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) equal to their [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score and ignore the effects of [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding).
 
 <!-- @type: featureblock -->
 ##### Boar Advancement Features
@@ -475,17 +475,17 @@ While the boar is winded, they have damage immunity equal to their Might score a
 <!-- @type: feature | @id: greased-pig | @level: 3 -->
 ###### Greased Pig
 
-While the boar is rampaging, they have a +2 bonus to speed and a double edge on the Escape Grab maneuver.
+While the boar is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), they have a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on the [Escape Grab](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/escape-grab) maneuver.
 
 <!-- @type: feature | @id: wild-rush | @level: 6 -->
 ###### Wild Rush
 
-While the boar is rampaging, you can use their Gore maneuver, and you and the boar can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) instead of move when using the Charge action or the Gore maneuver.
+While the boar is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you can use their [Gore](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.boar.level-1/gore) maneuver, and you and the boar can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) instead of move when using the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) action or the [Gore](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.boar.level-1/gore) maneuver.
 
 <!-- @type: feature | @id: immortal-rage | @level: 10 -->
 ###### Immortal Rage
 
-Whenever you or the boar use an ability that deals damage while the boar is rampaging, you gain 10 temporary Stamina.
+Whenever you or the boar use an ability that deals damage while the boar is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you gain 10 [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina).
 
 <!-- @type: statblock | @companion: condor | @level: 1 -->
 #### Condor
@@ -505,14 +505,14 @@ Whenever you or the boar use an ability that deals damage while the boar is ramp
 |------------------------------|------------------------------:|
 | **📏 Melee 1**               | **🎯 One creature or object** |
 
-**Effect:** The target takes damage equal to 3 + the condor's Might score. Additionally, enemies are [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) while adjacent to the condor until the end of your next turn.
+**Effect:** The target takes damage equal to 3 + the condor's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. Additionally, enemies are [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) while [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the condor until the end of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Spend 1 Ferocity:** An enemy who would be [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) by this ability is [taunted](scc.v1:mcdm.heroes.v1/condition/taunted) instead.
 
 <!-- @type: feature | @id: moving-target -->
 ##### Moving Target
 
-While the condor is [flying](scc.v1:mcdm.heroes.v1/movement/fly) and has a speed greater than 0, ranged strikes against them take a bane.
+While the condor is [flying](scc.v1:mcdm.heroes.v1/movement/fly) and has a [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) greater than 0, [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) against them take a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane).
 
 <!-- @type: featureblock -->
 ##### Condor Advancement Features
@@ -520,17 +520,17 @@ While the condor is [flying](scc.v1:mcdm.heroes.v1/movement/fly) and has a speed
 <!-- @type: feature | @id: dive-bomb | @level: 3 -->
 ###### Dive Bomb
 
-Whenever the condor makes a strike while rampaging, they deal extra damage equal to the number of squares they've moved on their turn (to a maximum of 5).
+Whenever the condor makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), they deal extra damage equal to the number of squares they've moved on their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) (to a maximum of 5).
 
 <!-- @type: feature | @id: borne-aloft | @level: 6 -->
 ###### Borne Aloft
 
-While the condor is rampaging, you gain wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). While flying, you gain a +2 bonus to speed. If you are midair when the condor's rampage ends, you take no damage from the fall.
+While the condor is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you gain wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). While [flying](scc.v1:mcdm.heroes.v1/movement/fly), you gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed). If you are midair when the condor's [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends, you take no damage from the fall.
 
 <!-- @type: feature | @id: flight-of-the-condor | @level: 10 -->
 ###### Flight of the Condor
 
-While the condor is rampaging, you and the condor gain a +5 bonus to speed.
+While the condor is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the condor gain a +5 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).
 
 <!-- @type: statblock | @companion: deinonychus | @level: 1 -->
 #### Deinonychus
@@ -550,14 +550,14 @@ While the condor is rampaging, you and the condor gain a +5 bonus to speed.
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes damage equal to 3 + the deinonychus's Might score, and if they have M < AVERAGE, they are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next turn.
+**Effect:** The target takes damage equal to 3 + the deinonychus's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have M < AVERAGE, they are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Spend 1 Ferocity:** A target who has M < STRONG is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends).
 
 <!-- @type: feature | @id: blood-frenzy -->
 ##### Blood Frenzy
 
-Whenever the deinonychus deals damage to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature, they gain 1 surge.
+Whenever the deinonychus deals damage to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature, they gain 1 [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge).
 
 <!-- @type: featureblock -->
 ##### Deinonychus Advancement Features
@@ -565,17 +565,17 @@ Whenever the deinonychus deals damage to a [bleeding](scc.v1:mcdm.heroes.v1/cond
 <!-- @type: feature | @id: tear-you-to-ribbons | @level: 3 -->
 ###### Tear You to Ribbons
 
-Whenever the deinonychus makes a strike against a creature while rampaging, the target is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next turn.
+Whenever the deinonychus makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the target is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: slake-my-thirst-in-blood | @level: 6 -->
 ###### Slake My Thirst in Blood
 
-Whenever you use an ability that deals rolled damage to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature while the deinonychus is rampaging, you gain 2 surges.
+Whenever you use an ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature while the deinonychus is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you gain 2 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge).
 
 <!-- @type: feature | @id: reaping-scythe | @level: 10 -->
 ###### Reaping Scythe
 
-The deinonychus's claws slash at creatures underfoot. When the deinonychus moves adjacent to an enemy or enters an enemy's space for the first time on a turn while rampaging, the deinonychus deals damage to that enemy equal to the deinonychus's Might score.
+The deinonychus's claws slash at creatures underfoot. When the deinonychus moves [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to an enemy or enters an enemy's space for the first time on a [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the deinonychus deals damage to that enemy equal to the deinonychus's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: statblock | @companion: drake | @level: 1 -->
 #### Drake
@@ -595,19 +595,19 @@ The deinonychus's claws slash at creatures underfoot. When the deinonychus moves
 |-----------------------------|---------------------------------:|
 | **📏 1 or 2 cube within 1** | **🎯 Each creature in the area** |
 
-**Effect:** The target takes damage of the drake's attuned damage type (see [Elementally Attuned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.drake.level-1/elementally-attuned)) equal to the drake's Might score.
+**Effect:** The target takes damage of the drake's attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) (see [Elementally Attuned](scc.v1:mcdm.beastheart.v1/feature.companion.beastheart.drake.level-1/elementally-attuned)) equal to the drake's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**Spend 1 or 2 Ferocity:** This ability affects a 3 cube (if you spend 1 ferocity) or a 4 cube (if you spend 2 ferocity) within 1.
+**Spend 1 or 2 Ferocity:** This ability affects a 3 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) (if you spend 1 ferocity) or a 4 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) (if you spend 2 ferocity) within 1.
 
 <!-- @type: feature | @id: elementally-attuned -->
 ##### Elementally Attuned
 
-When you gain this companion, you choose their attuned damage type from acid, cold, corruption, fire, lightning, poison, or sonic. The drake's attuned damage type affects their other features.
+When you gain this companion, you choose their attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) from acid, cold, corruption, fire, lightning, poison, or sonic. The drake's attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) affects their other features.
 
 <!-- @type: feature | @id: shared-scales -->
 ##### Shared Scales
 
-You have immunity 3 to the drake's attuned damage type.
+You have immunity 3 to the drake's attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type).
 
 <!-- @type: featureblock -->
 ##### Drake Advancement Features
@@ -615,17 +615,17 @@ You have immunity 3 to the drake's attuned damage type.
 <!-- @type: feature | @id: endless-breath | @level: 3 -->
 ###### Endless Breath
 
-The drake's Drake Breath maneuver deals an extra 2 damage.
+The drake's [Drake Breath](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.drake.level-1/drake-breath) maneuver deals an extra 2 damage.
 
 <!-- @type: feature | @id: a-burning-inside-me | @level: 6 -->
 ###### A Burning Inside Me
 
-While the drake is rampaging, you gain draconic wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). If you are midair when the drake's rampage ends, you take no damage from the fall. Additionally, you can use the drake's Drake Breath maneuver until their rampage ends.
+While the drake is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you gain draconic wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). If you are midair when the drake's [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends, you take no damage from the fall. Additionally, you can use the drake's [Drake Breath](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.drake.level-1/drake-breath) maneuver until their [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends.
 
 <!-- @type: feature | @id: elemental-avatar | @level: 10 -->
 ###### Elemental Avatar
 
-While the drake is rampaging, you and the drake have immunity all to the drake's attuned damage type, and whenever you or the drake make a strike against a creature you can cause the target to be dragonsealed (save ends). A dragonsealed creature has weakness 10 to the drake's attuned damage type.
+While the drake is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the drake have immunity all to the drake's attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type), and whenever you or the drake make a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature you can cause the target to be dragonsealed (save ends). A dragonsealed creature has weakness 10 to the drake's attuned [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type).
 
 <!-- @type: statblock | @companion: elemental-spark | @level: 1 -->
 #### Elemental Spark
@@ -645,14 +645,14 @@ While the drake is rampaging, you and the drake have immunity all to the drake's
 |-----------------------------|------------------------------:|
 | **📏 Melee 1**              | **🎯 One creature or object** |
 
-**Effect:** The target takes lightning damage equal to 2 + the spark's Might score.
+**Effect:** The target takes lightning damage equal to 2 + the spark's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**Spend 1 Ferocity:** The distance increases to melee 5.
+**Spend 1 Ferocity:** The [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) increases to [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 5.
 
 <!-- @type: feature | @id: electric-surge -->
 ##### Electric Surge
 
-The first time on a turn that you or the spark deal lightning damage, you gain 1 surge.
+The first time on a [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) that you or the spark deal lightning damage, you gain 1 [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge).
 
 <!-- @type: featureblock -->
 ##### Elemental Spark Advancement Features
@@ -660,17 +660,17 @@ The first time on a turn that you or the spark deal lightning damage, you gain 1
 <!-- @type: feature | @id: electroshock | @level: 3 -->
 ###### Electroshock
 
-Whenever the spark makes a strike against a creature while rampaging, they can cause a target who has M < AVERAGE to be [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of the target's next turn.
+Whenever the spark makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), they can cause a target who has M < AVERAGE to be [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of the target's next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: conductive | @level: 6 -->
 ###### Conductive
 
-While the spark is rampaging, lightning sings through your blood, and whenever you make a strike against a creature, you deal extra lightning damage equal to your Might score.
+While the spark is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), lightning sings through your blood, and whenever you make a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature, you deal extra lightning damage equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: lightning-speed | @level: 10 -->
 ###### Lightning Speed
 
-While the spark is rampaging, you and the spark can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to your speed as a free maneuver once on each of your turns.
+While the spark is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the spark can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: statblock | @companion: gummy-ball | @level: 1 -->
 #### Gummy Ball
@@ -690,14 +690,14 @@ While the spark is rampaging, you and the spark can [shift](scc.v1:mcdm.heroes.v
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes acid damage equal to 3 + the ball's Might score, and if they have A < AVERAGE, the ball moves into the target's space. If the target completely fits within the ball's space, the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the ball.
+**Effect:** The target takes acid damage equal to 3 + the ball's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have A < AVERAGE, the ball moves into the target's space. If the target completely fits within the ball's space, the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the ball.
 
-**Spend 1 Ferocity:** A target [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) this way takes acid damage equal to the ball's Might score at the end of each of the ball's turns.
+**Spend 1 Ferocity:** A target [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) this way takes acid damage equal to the ball's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score at the end of each of the ball's [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: gelatinous -->
 ##### Gelatinous
 
-The ball can occupy another creature's space. While occupying a creature's space, the ball has line of effect to that creature. If the creature completely fits within the ball's space, the creature has line of effect only to the ball and creatures outside the ball don't have line of effect to the creature. The ball's space is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain).
+The ball can occupy another creature's space. While occupying a creature's space, the ball has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to that creature. If the creature completely fits within the ball's space, the creature has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) only to the ball and creatures outside the ball don't have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the creature. The ball's space is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain).
 
 <!-- @type: featureblock -->
 ##### Gummy Ball Advancement Features
@@ -705,17 +705,17 @@ The ball can occupy another creature's space. While occupying a creature's space
 <!-- @type: feature | @id: suck-it-up | @level: 3 -->
 ###### Suck It Up
 
-Whenever the ball makes a strike while rampaging, one target is pulled up to 3 squares into the ball's space. If the target ends this movement and completely fits within the ball's space, the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the ball.
+Whenever the ball makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), one target is [pulled](scc.v1:mcdm.heroes.v1/movement/forced-movement) up to 3 squares into the ball's space. If the target ends this movement and completely fits within the ball's space, the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the ball.
 
 <!-- @type: feature | @id: taffy-pull | @level: 6 -->
 ###### Taffy Pull
 
-While the ball is rampaging, your arms and legs become viscous and stretchy, and you gain a +2 bonus to speed and melee distance.
+While the ball is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), your arms and legs become viscous and stretchy, and you gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance).
 
 <!-- @type: feature | @id: runaway-expansion | @level: 10 -->
 ###### Runaway Expansion
 
-While the ball is rampaging, you and the ball have acid immunity 10, and whenever a creature is reduced to 0 Stamina while inside the ball, the ball's size increases by 1 (to a maximum of 5). The ball's size can't increase this way more than once a turn, and the ball shrinks back to their original size when their rampage ends.
+While the ball is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the ball have acid immunity 10, and whenever a creature is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) while inside the ball, the ball's [size](scc.v1:mcdm.heroes.v1/rule.character/size) increases by 1 (to a maximum of 5). The ball's [size](scc.v1:mcdm.heroes.v1/rule.character/size) can't increase this way more than once a [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), and the ball shrinks back to their original [size](scc.v1:mcdm.heroes.v1/rule.character/size) when their [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends.
 
 <!-- @type: statblock | @companion: hellhound | @level: 1 -->
 #### Hellhound
@@ -735,9 +735,9 @@ While the ball is rampaging, you and the ball have acid immunity 10, and wheneve
 |-------------------------------------|------------------------------:|
 | **📏 Melee 1 or Ranged 2**          | **🎯 One creature or object** |
 
-**Effect:** The target takes fire damage equal to 3 + the hellhound's Might score.
+**Effect:** The target takes fire damage equal to 3 + the hellhound's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**Spend 1 Ferocity:** This ability gains a bonus to either its damage or distance equal to the hellhound's Intuition score.
+**Spend 1 Ferocity:** This ability gains a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to either its damage or [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) equal to the hellhound's [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 <!-- @type: feature | @id: hellish-pact -->
 ##### Hellish Pact
@@ -750,17 +750,17 @@ You have fire immunity equal to the hellhound's fire immunity.
 <!-- @type: feature | @id: infernal-apparition | @level: 3 -->
 ###### Infernal Apparition
 
-Whenever the hellhound makes a strike against a creature while rampaging, they can cause a target who has P < AVERAGE to be [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) until the end of the target's next turn.
+Whenever the hellhound makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), they can cause a target who has P < AVERAGE to be [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) until the end of the target's next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: slavering-jaws | @level: 6 -->
 ###### Slavering Jaws
 
-While the hellhound is rampaging, your mouth foams with acidic ichor, and whenever you make a strike against a creature, you deal extra acid damage equal to your Might score.
+While the hellhound is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), your mouth foams with acidic ichor, and whenever you make a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature, you deal extra acid damage equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: wreathed-in-flames | @level: 10 -->
 ###### Wreathed in Flames
 
-While the hellhound is rampaging, you and the hellhound are surrounded by an aura of flames, and each enemy who starts their turn adjacent to you or the hellhound takes fire damage equal to the hellhound's Might score.
+While the hellhound is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the hellhound are surrounded by an [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) of flames, and each enemy who starts their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you or the hellhound takes fire damage equal to the hellhound's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: statblock | @companion: lightbender | @level: 1 -->
 #### Lightbender
@@ -780,14 +780,14 @@ While the hellhound is rampaging, you and the hellhound are surrounded by an aur
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes damage equal to 3 + the lightbender's Might score, and if they have M < AVERAGE, they are dazzled until the end of their next turn. A dazzled creature has line of effect only within 1 square.
+**Effect:** The target takes damage equal to 3 + the lightbender's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have M < AVERAGE, they are dazzled until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn). A dazzled creature has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) only within 1 square.
 
-**Spend 1 Ferocity:** A dazzled creature also takes a bane on strikes.
+**Spend 1 Ferocity:** A dazzled creature also takes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike).
 
 <!-- @type: feature | @id: avoidance -->
 ##### Avoidance
 
-Any effect on the lightbender that would be ended by a saving throw instead ends automatically at the end of their next turn.
+Any effect on the lightbender that would be ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) instead ends automatically at the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: featureblock -->
 ##### Lightbender Advancement Features
@@ -795,17 +795,17 @@ Any effect on the lightbender that would be ended by a saving throw instead ends
 <!-- @type: feature | @id: hit-and-run | @level: 3 -->
 ###### Hit and Run
 
-Whenever the lightbender makes a strike against a creature while rampaging, the lightbender can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares and use the [Hide](scc.v1:mcdm.heroes.v1/skill.intrigue/hide) maneuver.
+Whenever the lightbender makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the lightbender can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares and use the [Hide](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/hide) maneuver.
 
 <!-- @type: feature | @id: lightbearer | @level: 6 -->
 ###### Lightbearer
 
-While the lightbender is rampaging, you can use a free maneuver to glow with blinding light that lasts until the rampage ends or you use this ability again. While glowing, your skin sheds light for 10 squares and strikes against you take a bane.
+While the lightbender is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you can use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to glow with blinding light that lasts until the [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends or you use this ability again. While glowing, your skin sheds light for 10 squares and [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) against you take a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane).
 
 <!-- @type: feature | @id: everywhere-and-nowhere | @level: 10 -->
 ###### Everywhere and Nowhere
 
-While the lightbender is rampaging, your grip on spatial reality is [weakened](scc.v1:mcdm.heroes.v1/condition/weakened), and once on each of your turns, you or the lightbender can teleport up to 3 spaces as a free maneuver. Additionally, strikes made against you and the lightbender have a double bane until the lightbender's rampage ends.
+While the lightbender is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), your grip on spatial reality is weakened, and once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), you or the lightbender can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 3 spaces as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Additionally, [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) made against you and the lightbender have a double [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) until the lightbender's [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends.
 
 <!-- @type: statblock | @companion: panther | @level: 1 -->
 #### Panther
@@ -825,14 +825,14 @@ While the lightbender is rampaging, your grip on spatial reality is [weakened](s
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes damage equal to 3 + the panther's Might score, and if they have M < AVERAGE, they are knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+**Effect:** The target takes damage equal to 3 + the panther's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have M < AVERAGE, they are knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
-**Spend 1 Ferocity:** The panther can jump up to a number of squares equal to their speed before using this ability. If they jump at least 1 square in this way, a target who has M < STRONG is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+**Spend 1 Ferocity:** The panther can jump up to a number of squares equal to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) before using this ability. If they jump at least 1 square in this way, a target who has M < STRONG is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: feature | @id: mighty-spring -->
 ##### Mighty Spring
 
-Whenever the panther takes the Advance move action or the Charge action, they can [jump](scc.v1:mcdm.heroes.v1/movement/jump) up to a number of squares equal to their speed in any direction, including vertically, as part of this movement.
+Whenever the panther takes the [Advance](scc.v1:mcdm.heroes.v1/feature.common.move-actions/advance) move action or the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) action, they can [jump](scc.v1:mcdm.heroes.v1/movement/jump) up to a number of squares equal to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) in any direction, including vertically, as part of this movement.
 
 <!-- @type: featureblock -->
 ##### Panther Advancement Features
@@ -840,17 +840,17 @@ Whenever the panther takes the Advance move action or the Charge action, they ca
 <!-- @type: feature | @id: cat-and-mouse | @level: 3 -->
 ###### Cat and Mouse
 
-Whenever the panther makes a strike against a creature while rampaging, the panther can knock the target [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+Whenever the panther makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the panther can knock the target [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: feature | @id: single-bound | @level: 6 -->
 ###### Single Bound
 
-While the panther is rampaging, you can [jump](scc.v1:mcdm.heroes.v1/movement/jump) up to a number of squares equal to your speed as a free maneuver once on each of your turns.
+While the panther is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you can [jump](scc.v1:mcdm.heroes.v1/movement/jump) up to a number of squares equal to your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: panther-spirit | @level: 10 -->
 ###### Panther Spirit
 
-While the panther is rampaging, you and the panther are invisible and can move through objects and terrain, which are [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) for you both. A creature who ends their turn inside a solid object from moving this way is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to the last unoccupied space they previously occupied.
+While the panther is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the panther are invisible and can move through objects and terrain, which are [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) for you both. A creature who ends their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) inside a solid object from moving this way is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to the last unoccupied space they previously occupied.
 
 <!-- @type: statblock | @companion: spider | @level: 1 -->
 #### Spider
@@ -870,14 +870,14 @@ While the panther is rampaging, you and the panther are invisible and can move t
 |-------------------------------|-----------------:|
 | **📏 Ranged 5**               | **🎯 One enemy** |
 
-**Effect:** If the target has M < AVERAGE, they are [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) until the end of their next turn.
+**Effect:** If the target has M < AVERAGE, they are [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Spend 1 Ferocity:** If the target has M < STRONG, they are [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends).
 
 <!-- @type: feature | @id: come-into-my-parlor -->
 ##### Come Into My Parlor
 
-Whenever the spider makes a strike against a [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) creature, the spider deals extra poison damage equal to twice their Intuition score.
+Whenever the spider makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) creature, the spider deals extra poison damage equal to twice their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 <!-- @type: featureblock -->
 ##### Spider Advancement Features
@@ -885,17 +885,17 @@ Whenever the spider makes a strike against a [restrained](scc.v1:mcdm.heroes.v1/
 <!-- @type: feature | @id: dripping-fangs | @level: 3 -->
 ###### Dripping Fangs
 
-Whenever the spider makes a strike against a creature while rampaging, the spider can deal extra poison damage equal to their Might score.
+Whenever the spider makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the spider can deal extra poison damage equal to their [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
 <!-- @type: feature | @id: web-slinger | @level: 6 -->
 ###### Web Slinger
 
-Once on each of your turns while the spider is rampaging, you can shoot a web to a ceiling, wall, or sturdy object above you within 5 squares as a free maneuver. You can then [fly](scc.v1:mcdm.heroes.v1/movement/fly) in a straight line to any space within 5 squares of that object.
+Once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while the spider is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you can shoot a web to a ceiling, wall, or sturdy object above you within 5 squares as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). You can then [fly](scc.v1:mcdm.heroes.v1/movement/fly) in a straight line to any space within 5 squares of that object.
 
 <!-- @type: feature | @id: life-drinker | @level: 10 -->
 ###### Life Drinker
 
-Whenever you or the spider deals damage with a maneuver while the spider is rampaging, the attacker regains Stamina equal to the damage dealt.
+Whenever you or the spider deals damage with a maneuver while the spider is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the attacker regains [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) equal to the damage dealt.
 
 <!-- @type: statblock | @companion: sporeling | @level: 1 -->
 #### Sporeling
@@ -915,14 +915,14 @@ Whenever you or the spider deals damage with a maneuver while the spider is ramp
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes poison damage equal to 3 + the sporeling's Might score, and the sporeling is invisible to the target until the end of the sporeling's next turn or they deal damage to the target.
+**Effect:** The target takes poison damage equal to 3 + the sporeling's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and the sporeling is invisible to the target until the end of the sporeling's next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) or they deal damage to the target.
 
-**Spend 1 Ferocity:** If the target has M < STRONG, they are [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of their next turn.
+**Spend 1 Ferocity:** If the target has M < STRONG, they are [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: skulker -->
 ##### Skulker
 
-The sporeling can end their movement in an ally's space. While occupying an ally's space, the sporeling has cover.
+The sporeling can end their movement in an ally's space. While occupying an ally's space, the sporeling has [cover](scc.v1:mcdm.heroes.v1/rule.combat/cover).
 
 <!-- @type: featureblock -->
 ##### Sporeling Advancement Features
@@ -930,17 +930,17 @@ The sporeling can end their movement in an ally's space. While occupying an ally
 <!-- @type: feature | @id: slowing-spores | @level: 3 -->
 ###### Slowing Spores
 
-Whenever the sporeling makes a strike against a creature while rampaging, the sporeling can cause the target to be [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) until the end of the target's next turn.
+Whenever the sporeling makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), the sporeling can cause the target to be [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) until the end of the target's next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: plant-walk | @level: 6 -->
 ###### Plant Walk
 
-Once on each of your turns while the sporeling is rampaging, you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to a space within 15 squares as a free maneuver, provided the space or an adjacent space contains the sporeling or plants or fungus of size 1S or larger. You then gain an edge on the next strike you make before the end of your turn.
+Once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while the sporeling is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to a space within 15 squares as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver), provided the space or an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space contains the sporeling or plants or fungus of [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1S or larger. You then gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on the next [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) you make before the end of your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: trailing-mycelia | @level: 10 -->
 ###### Trailing Mycelia
 
-While the sporeling is rampaging, you and the sporeling sprout rootlike, gripping mycelia along your limbs, and whenever you or the sporeling makes a strike against a creature who has M < STRONG, the creature is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the attacker. Additionally, you and the sporeling can't be force moved or knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone) until the sporeling's rampage ends.
+While the sporeling is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the sporeling sprout rootlike, gripping mycelia along your limbs, and whenever you or the sporeling makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature who has M < STRONG, the creature is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the attacker. Additionally, you and the sporeling can't be [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) or knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone) until the sporeling's [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) ends.
 
 <!-- @type: statblock | @companion: wolf | @level: 1 -->
 #### Wolf
@@ -960,14 +960,14 @@ While the sporeling is rampaging, you and the sporeling sprout rootlike, grippin
 |------------------------------|-----------------:|
 | **📏 Melee 1**               | **🎯 One enemy** |
 
-**Effect:** The target takes damage equal to 3 + the wolf's Might score, and if they have M < AVERAGE, they are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the wolf.
+**Effect:** The target takes damage equal to 3 + the wolf's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have M < AVERAGE, they are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the wolf.
 
 **Spend 1 Ferocity:** If the target has M < STRONG, they are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by the wolf.
 
 <!-- @type: feature | @id: retriever -->
 ##### Retriever
 
-The wolf can move at full speed while they have a creature [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed), no matter the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature's size.
+The wolf can move at full [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) while they have a creature [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed), no matter the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature's [size](scc.v1:mcdm.heroes.v1/rule.character/size).
 
 <!-- @type: featureblock -->
 ##### Wolf Advancement Features
@@ -975,17 +975,17 @@ The wolf can move at full speed while they have a creature [grabbed](scc.v1:mcdm
 <!-- @type: feature | @id: my-what-big-teeth-you-have | @level: 3 -->
 ###### My, What Big Teeth You Have
 
-Whenever the wolf makes a strike against a creature while rampaging, they can grab the target.
+Whenever the wolf makes a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) against a creature while [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), they can grab the target.
 
 <!-- @type: feature | @id: call-of-the-wild | @level: 6 -->
 ###### Call of the Wild
 
-While the wolf is rampaging, you and the wolf gain a +2 bonus to speed, and creatures within 5 squares can't be hidden or have concealment from you or the wolf.
+While the wolf is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the wolf gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed), and creatures within 5 squares can't be hidden or have [concealment](scc.v1:mcdm.heroes.v1/rule.combat/concealment) from you or the wolf.
 
 <!-- @type: feature | @id: dire-wolf | @level: 10 -->
 ###### Dire Wolf
 
-While the wolf is rampaging, you and the wolf are surrounded by an aura of dread, and enemies who start their turn adjacent to you or the wolf who have P < STRONG are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) until the end of their next turn.
+While the wolf is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), you and the wolf are surrounded by an [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) of dread, and enemies who start their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you or the wolf who have P < STRONG are [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: companion-rules | @level: 1 -->
 ### Companion Rules
