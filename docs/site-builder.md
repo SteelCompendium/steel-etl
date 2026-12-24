@@ -120,7 +120,9 @@ reused for monster/minion/fixture/champion/rival AND retainers) and `terrainCard
 Malice/Tactical-Stance featureblock cards + statblock preview cards, splitting
 demons/undead/rivals/war-dogs under `## <Echelon>` sub-headers; the group lore is
 folded on top by `mergeGroupLanding`, which places each echelon's prose under its
-sub-header (see "Group-landing relocation"). `isBestiaryGroupDir` (generalized 2026-06-10 from
+sub-header (see "Group-landing relocation"). Cards for what sits in the group's own folder
+(featureblocks, statblocks, non-echelon subfolders, e.g. Rival Malice) come first, above
+the first echelon sub-header. `isBestiaryGroupDir` (generalized 2026-06-10 from
 `monster`-only to all statblock roots, incl. the summoner
 minion/fixture/champion/rival trees) also guards `feature_index.go`'s folder
 branch so group dirs reach this assembler. The summoner retainer (Devil Detective) folded

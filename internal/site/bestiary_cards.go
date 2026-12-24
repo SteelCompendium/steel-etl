@@ -153,8 +153,9 @@ func isBestiaryEchelonDir(dir string) bool {
 }
 
 // buildMonsterGroupContent renders a monster group landing's listing: the
-// featureblock card(s) then the statblock preview cards, with echelon groups
-// split under a "## <Echelon>" sub-header each. It emits the standard
+// featureblock card(s), statblock preview cards and non-echelon folder cards of
+// the group's own dir, then, for echelon groups, each echelon's cards under a
+// "## <Echelon>" sub-header. It emits the standard
 // "# Title\n\n---\n\n" head so mergeGroupLanding can strip it and prepend the
 // group lore. ok=false → caller falls through to the default index.
 //
@@ -175,24 +176,23 @@ func buildMonsterGroupContent(dir, dirName string, files, subdirs []string) (str
 	var sb strings.Builder
 	sb.WriteString("# " + dirToTitle(dirName) + "\n\n---\n\n")
 
+	// The group's own files come first: featureblocks + statblock leaves are
+	// sibling files in the dir, and any non-echelon subdirs (e.g.
+	// retainer/summoner) render as folder cards. Echelon sections follow, which is
+	// the book's order (SC-765).
 	echelons, other := splitEchelonSubdirs(subdirs)
-	if len(echelons) > 0 {
-		for _, ech := range echelons {
-			sb.WriteString(echelonSectionHeading(ech) + "\n\n")
-			ef, _ := listDirChildren(filepath.Join(dir, ech))
-			statblocks, features := splitByType(dir, ech, ef)
-			sb.WriteString(featureblockCards(dir, ech, features))
-			sb.WriteString(statblockCards(dir, ech, statblocks))
-		}
-		return sb.String(), true
-	}
-
-	// Flat group: featureblocks + statblock leaves are sibling files in the dir;
-	// any non-echelon subdirs (e.g. retainer/summoner) render as folder cards.
 	statblocks, features := splitByType(dir, "", files)
 	sb.WriteString(featureblockCards(dir, "", features))
 	sb.WriteString(statblockCards(dir, "", statblocks))
 	sb.WriteString(groupSubdirCards(dir, other))
+
+	for _, ech := range echelons {
+		sb.WriteString(echelonSectionHeading(ech) + "\n\n")
+		ef, _ := listDirChildren(filepath.Join(dir, ech))
+		statblocks, features := splitByType(dir, ech, ef)
+		sb.WriteString(featureblockCards(dir, ech, features))
+		sb.WriteString(statblockCards(dir, ech, statblocks))
+	}
 	return sb.String(), true
 }
 

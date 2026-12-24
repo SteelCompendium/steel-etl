@@ -271,6 +271,33 @@ func TestMergeGroupLanding_FlatGroupUnchanged(t *testing.T) {
 	}
 }
 
+// A group with echelon folders still lists what sits in its own folder (the
+// Rivals page's "Rival Malice" featureblock), once, above the first echelon (SC-765).
+func TestMonsterGroupContent_EchelonWithOwnFiles(t *testing.T) {
+	root := t.TempDir()
+	grp := filepath.Join(root, "monster", "rival")
+	writeMD(t, filepath.Join(grp, "rival-malice.md"), "name: Rival Malice\ntype: featureblock\n")
+	writeMD(t, filepath.Join(grp, "loner.md"), goblinWarriorFM)
+	writeMD(t, filepath.Join(grp, "summoner", "minion.md"), goblinWarriorFM)
+	writeMD(t, filepath.Join(grp, "1st-echelon", "rival-fury.md"), goblinWarriorFM)
+	writeMD(t, filepath.Join(grp, "2nd-echelon", "rival-null.md"), goblinWarriorFM)
+
+	got, ok := buildMonsterGroupContent(grp, "rival",
+		[]string{"loner.md", "rival-malice.md"}, []string{"1st-echelon", "2nd-echelon", "summoner"})
+	if !ok {
+		t.Fatal("expected rival to be a monster group")
+	}
+	firstEchelon := strings.Index(got, "## 1st Echelon")
+	for _, href := range []string{`href="rival-malice/"`, `href="loner/"`, `href="summoner/"`} {
+		if n := strings.Count(got, href); n != 1 {
+			t.Errorf("%s appears %d times, want 1:\n%s", href, n, got)
+		}
+		if i := strings.Index(got, href); i < 0 || i > firstEchelon {
+			t.Errorf("%s should precede the first echelon heading:\n%s", href, got)
+		}
+	}
+}
+
 func TestIsBestiaryEchelonDir(t *testing.T) {
 	for _, tc := range []struct {
 		dir  string
