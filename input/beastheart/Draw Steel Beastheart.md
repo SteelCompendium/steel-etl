@@ -270,31 +270,31 @@ Continued in *Between Sun & Shadow*.
 <!-- @type: class | @id: beastheart -->
 ## Beastheart
 
-A beastheart never fights alone! You travel with a ferocious beast by your side—no trained pet, but an untamed creature such as a [wolf](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf), a [basilisk](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/basilisk), or even a young dragon. Bound to you by a primordial connection, your companion honors your wishes just as you are guided by their instincts. But beware! As battle rages on, your companion may succumb to a blood-soaked rampage, lashing out at enemies and friends alike.
+A [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) never fights alone! You travel with a ferocious beast by your side—no trained pet, but an untamed creature such as a [wolf](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf), a [basilisk](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/basilisk), or even a young dragon. Bound to you by a primordial connection, your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) honors your wishes just as you are guided by their instincts. But beware! As battle rages on, your companion may succumb to a blood-soaked [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage), lashing out at enemies and friends alike.
 
-As a beastheart, you face the world's dangers alongside your wild companion. With your combined might, you rush into the thick of combat to challenge enemy champions or prowl around the outskirts to pick off vulnerable foes.
+As a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you face the world's dangers alongside your wild companion. With your combined might, you rush into the thick of combat to challenge enemy champions or prowl around the outskirts to pick off vulnerable foes.
 
 ### Basics
 
-**Starting Characteristics:** You start with a Might of 2 and an Intuition of 2, and can choose one of the following arrays for your other characteristic scores:
+**Starting [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** You start with a [Might](scc.v1:mcdm.heroes.v1/rule.character/might) of 2 and an [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) of 2, and can choose one of the following arrays for your other [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) scores:
 
 - 2, -1, -1
 - 1, 1, -1
 - 1, 0, 0
 
-**Weak Potency:** Might - 2
+**Weak [Potency](scc.v1:mcdm.heroes.v1/rule.character/potency):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) - 2
 
-**Average Potency:** Might - 1
+**Average [Potency](scc.v1:mcdm.heroes.v1/rule.character/potency):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) - 1
 
-**Strong Potency:** Might
+**Strong [Potency](scc.v1:mcdm.heroes.v1/rule.character/potency):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might)
 
-**Starting Stamina at 1st Level:** 21
+**Starting [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) at 1st Level:** 21
 
-**Stamina Gained at 2nd and Higher Levels:** 12
+**[Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) Gained at 2nd and Higher Levels:** 12
 
-**Recoveries:** 12
+**[Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries):** 12
 
-**Skills:** You gain the [Animal Handling](scc.v1:mcdm.heroes.v1/skill.interpersonal/handle-animals) skill. Then choose any two skills from the exploration or intrigue skill groups. (*Quick Build:* [Animal Handling](scc.v1:mcdm.heroes.v1/skill.interpersonal/handle-animals), [Navigate](scc.v1:mcdm.heroes.v1/skill.exploration/navigate), [Track](scc.v1:mcdm.heroes.v1/skill.intrigue/track).)
+**Skills:** You gain the [Animal Handling](scc.v1:mcdm.heroes.v1/skill.interpersonal/handle-animals) skill. Then choose any two skills from the [exploration](scc.v1:mcdm.heroes.v1/skill.group/exploration) or [intrigue](scc.v1:mcdm.heroes.v1/skill.group/intrigue) skill groups. (*Quick Build:* [Animal Handling](scc.v1:mcdm.heroes.v1/skill.interpersonal/handle-animals), [Navigate](scc.v1:mcdm.heroes.v1/skill.exploration/navigate), [Track](scc.v1:mcdm.heroes.v1/skill.intrigue/track).)
 
 ###### Beastheart Advancement Table
 
@@ -313,14 +313,14 @@ As a beastheart, you face the world's dangers alongside your wild companion. Wit
 
 ### Draw Steel Master Classes
 
-The Beastheart is an example of a master class in *Draw Steel*. Master classes are intended for players who are familiar with the game and have played a few sessions. They aren't recommended for first time players—you need to know the rules before we start breaking them on you!
+The [Beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) is an example of a master class in *Draw Steel*. Master classes are intended for players who are familiar with the game and have played a few sessions. They aren't recommended for first time players—you need to know the rules before we start breaking them on you!
 
 If you're new to *Draw Steel*, we recommend checking out *[The Delian Tomb](https://shop.mcdmproductions.com/products/the-delian-tomb-pdf)* starter adventure, which includes a step-by-step tutorial on how to play the game and breaks down all the working parts of a hero. Save Broadhurst first, then hurry back here!
 
 <!-- @type: feature-group | @level: 1 -->
 ### 1st-Level Features
 
-As a 1st-level beastheart, you gain the following features.
+As a 1st-level [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you gain the following features.
 
 <!-- @type: feature | @id: wild-nature | @level: 1 -->
 ### Wild Nature
@@ -335,20 +335,20 @@ Your bond with your companion has awakened ancient, predatory instincts in you t
 
 **Spark:** Your connection to nature has imbued you and your companion with the raging magic of an elemental storm. Flame, frost, and lightning crackle from your hands and their claws. You have the [Magic](scc.v1:mcdm.heroes.v1/skill.lore/magic) skill.
 
-Your wild nature is your subclass, and your choice of wild nature determines many of the features you'll gain as you gain new levels.
+Your wild nature is your [subclass](scc.v1:mcdm.heroes.v1/rule.general/subclass), and your choice of wild nature determines many of the features you'll gain as you gain new levels.
 
 <!-- @type: feature | @id: companion | @level: 1 -->
 ### Companion
 
 You gain the companionship of a wild animal who travels with you. Your companion isn't your pet. Rather, they've forged a mystical bond with you—one that allows you to share your companion's senses and primal instincts.
 
-Choose a companion from the following options. (*Quick Build:* Wolf.)
+Choose a companion from the following options. (*Quick Build:* [Wolf](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf).)
 
 ##### Customizing Your Companion
 
 Want a companion not listed here? You can often use one of these stat blocks to represent a similar beast. For instance, you could use the [condor](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/condor) companion for an escaped Hawklord hawk, the [wolf](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf) for a dog or jackal, or even the [boar](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/boar) for a particularly ornery stag or elk.
 
-With the Director's permission, you can also change the damage types of your companion's abilities to better match your vision. Perhaps instead of a [hellhound](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/hellhound) you travel with a white wolf that deals cold damage instead of fire damage; maybe your [elemental spark](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/elemental-spark) is an elemental ember that deals fire damage; or maybe your [panther](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther) is a shadow whose [Pounce](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.panther.level-1/pounce) maneuver deals corruption or cold damage.
+With the Director's permission, you can also change the [damage types](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) of your companion's abilities to better match your vision. Perhaps instead of a [hellhound](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/hellhound) you travel with a white wolf that deals cold damage instead of fire damage; maybe your [elemental spark](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/elemental-spark) is an elemental ember that deals fire damage; or maybe your [panther](scc.v1:mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther) is a shadow whose [Pounce](scc.v1:mcdm.beastheart.v1/feature.ability.companion.beastheart.panther.level-1/pounce) maneuver deals corruption or cold damage.
 
 ### Companion Stat Blocks
 
