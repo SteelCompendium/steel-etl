@@ -368,15 +368,16 @@ would accumulate ~70 hidden source copies.
 bare `.md`, `.png` or `.jpg` filename to mean "a file of that name anywhere in `docs/`",
 and points it at the last one in its directory walk. Names like `index.md` repeat, and the
 walk order depends on the machine, so `[demons](index.md)` on the demons page opened
-`Read/heroes/`. The plugin skips a target containing a slash, and MkDocs reads `./x.md`
-as `x.md`.
+`Read/heroes/` in a local build and `Read/bestiary/` on the live site. The plugin skips a
+target containing a slash, and MkDocs reads `./x.md` as `x.md`.
 
 `applyDotSlashLinks` is one pass over every `.md` under `docs_dir`, after the last pass
 that writes page bodies (static overrides included), so no generator has to remember the
-rule. Keep it last: the card renderers turn `.md` targets into URLs and expect the bare
-form (`cardHref` would turn `./x.md` into `.././x/`). It leaves alone frontmatter, raw
-HTML `href`s, and the `data-src` copy text (its `[` is entity-encoded). The data repos are
-untouched.
+rule. It runs last so that it covers every page; running it earlier would only leave a
+stray `./` in card URLs. It leaves alone frontmatter, raw HTML `href`s, and the `data-src`
+copy text (its `[` is entity-encoded). The data repos are untouched. The pass covers
+everything under `docs_dir`, so a bare link added to a hand-written page in `v2/docs`
+(such as `index.md`) is rewritten in that tracked file by the next site build.
 
 ### `internal/site/cards_book.go`
 

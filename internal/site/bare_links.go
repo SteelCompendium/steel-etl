@@ -28,10 +28,9 @@ func dotSlashBareLinks(page string) string {
 	return head + bareLinkRe.ReplaceAllString(body, "${1}./${2}${3}")
 }
 
-// applyDotSlashLinks runs dotSlashBareLinks over every page in docsDir. It must
-// run after the last pass that writes page bodies: the card renderers turn
-// ".md" targets into URLs and expect the bare form (cardHref would turn
-// "./x.md" into ".././x/").
+// applyDotSlashLinks runs dotSlashBareLinks over every page in docsDir. It runs
+// after the last pass that writes page bodies, so that it covers every page;
+// running it earlier would only leave a stray "./" in card URLs.
 func applyDotSlashLinks(docsDir string) []string {
 	var errs []string
 	filepath.Walk(docsDir, func(path string, info os.FileInfo, err error) error {
