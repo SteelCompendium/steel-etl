@@ -235,6 +235,14 @@ func TestParseStatblockFields_LabelProseIsNotAFootnote(t *testing.T) {
 	}
 }
 
+// A bold "**Label:** …" line is a structured stat line, not a plain footnote.
+func TestParseStatblockFields_BoldLineIsNotAFootnote(t *testing.T) {
+	fm := ParseStatblockFields("Aspect", championGrid+"\n**Stamina:** Your maximum Stamina\n")
+	if fm["stamina"] != "SPECIAL" {
+		t.Errorf("stamina: got %q, want SPECIAL", fm["stamina"])
+	}
+}
+
 func TestParseStatblockFields_SpecialCellFootnoteAnyLabel(t *testing.T) {
 	grid := strings.Replace(championGrid, "**9**<br>Free Strike", "**SPECIAL**<br>Free Strike", 1)
 	fm := ParseStatblockFields("Aspect", grid+"\nFree Strike: Your [free strike](scc:x)\n")
