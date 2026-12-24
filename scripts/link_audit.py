@@ -1,188 +1,412 @@
 #!/usr/bin/env python3
-"""Link audit for the heroes input doc.
+"""Audit one book's source for game terms that should be links.
 
-Harvests authoritative display names from generated md frontmatter (name+scc),
-then scans the input doc for (a) unlinked occurrences of known game entities and
-(b) truncated links (a link whose display text is a prefix of a longer adjacent
-entity name). Produces a candidate report for per-instance review.
+Terms are the names in the frontmatter of the generated markdown, so run
+`steel-etl gen --config pipeline.yaml --all` first (or pass --data). The script
+only reports; it changes nothing.
+
+Default report:
+  * truncated or wrong links: a link followed by capitalized words that make,
+    with its text, the name of another entry
+  * unlinked proper-noun terms, grouped, with common English words flagged
+
+The default report's unlinked terms cover these types: ancestry, career, class,
+complication, dynamic-terrain, feature.* (abilities, traits and other
+features), kit, monster.*, perk, project, religion.* (gods, saints), title,
+treasure.*. It leaves out the types whose names are ordinary words: chapter,
+condition, culture, movement, negotiation, rule.*, skill.*. Use --type for
+those.
+
+Matching: longest term first, whole words, any case, with plural, possessive
+and hyphen/space variants. Terms under 4 characters are not matched (a longer
+plural such as "Orcs" is). Headings, comments and existing links are skipped.
+
+A section (--by-section, --skip-section) is named by the @id of a class
+annotation or, outside a class, of a chapter annotation.
+
+Examples:
+  link_audit.py
+  link_audit.py --book monsters --terms-from heroes --type condition
+  link_audit.py --term wrath --term piety --by-section --skip-section fury
 """
-import json, re, os, sys
-from collections import defaultdict
+import argparse
+import os
+import re
+import sys
 
-ETL = "/home/scott/code/steelCompendium/workspace/steel-etl"
-DOC = os.path.join(ETL, "input/heroes/Draw Steel Heroes.md")
-MDDIR = "/home/scott/code/steelCompendium/workspace/data/data-rules/en/md"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_DATA = os.path.normpath(
+    os.path.join(ROOT, "..", "data", "data-unified", "en", "unified", "md"))
+BOOKS = {
+    "heroes": "input/heroes/Draw Steel Heroes.md",
+    "monsters": "input/monsters/Draw Steel Monsters.md",
+    "beastheart": "input/beastheart/Draw Steel Beastheart.md",
+    "summoner": "input/summoner/Draw Steel Summoner.md",
+}
+GEN = "run `steel-etl gen --config pipeline.yaml --all` or pass --data"
 
-# ---- 1. harvest code -> display name, and type, from generated md frontmatter
-code2name = {}
-code2type = {}   # the scc "type" segment (e.g. feature.ability.fury.level-1, kit, condition)
-for root, _, files in os.walk(MDDIR):
-    for f in files:
-        if not f.endswith(".md"):
-            continue
-        p = os.path.join(root, f)
-        txt = open(p, encoding="utf-8").read()
-        m = re.match(r"^---\n(.*?)\n---", txt, re.S)
-        if not m:
-            continue
-        fm = m.group(1)
-        nm = re.search(r"^name:\s*(.+)$", fm, re.M)
-        sc = re.search(r"^scc:\s*(\S+)$", fm, re.M)
-        if not (nm and sc):
-            continue
-        name = nm.group(1).strip().strip('"').strip("'")
-        code = sc.group(1).strip()
-        if not code.startswith("mcdm.heroes.v1/"):
-            continue
-        code2name[code] = name
-        # type = the part between the version prefix and the final /id
-        body = code[len("mcdm.heroes.v1/"):]
-        code2type[code] = body.rsplit("/", 1)[0] if "/" in body else body
+# The first segment of a code's type, for the default report.
+DEFAULT_TYPES = {
+    "ancestry", "career", "class", "complication", "dynamic-terrain", "feature",
+    "kit", "monster", "perk", "project", "religion", "title", "treasure",
+}
+# Entity names that are also common English words.
+COMMON_WORDS = {
+    "shadow", "fury", "null", "talent", "advance", "ride", "hide", "climb",
+    "search", "sneak", "lift", "escape", "grab", "aid", "charge", "knockback",
+    "free", "strike", "censor", "conduit", "might", "reason", "intuition",
+    "defend", "heal",
+}
+MIN_TERM = 4
+
+# The link and heading rules of link_apply.py. Headings go past H6 here: the
+# Monsters book uses H7 and H9, and abilities are blockquoted H8s.
+LINKSPAN = re.compile(r"\[[^\]]*\]\(scc(?:\.v\d+)?:[^)]*\)")
+LINK = re.compile(r"\[([^\]]+)\]\(scc(?:\.v\d+)?:([^)]+)\)")
+COMMENT = re.compile(r"<!--.*?-->")
+HEADING = re.compile(r"^\s*(>\s*)*#+\s")
+
+
+def die(message):
+    sys.exit(f"link_audit.py: error: {message}")
+
+
+def blank(match):
+    return " " * len(match.group(0))
+
+
+# ---- terms -----------------------------------------------------------------
+
+def unquote(value):
+    """A frontmatter name without its YAML quoting or surrounding quotes."""
+    value = value.strip()
+    if len(value) > 1 and value[0] == value[-1] == "'":
+        value = value[1:-1].replace("''", "'")
+    return value.strip('"')
+
+
+def harvest(data_dir, books):
+    """code -> name for every entry of the given books under data_dir."""
+    if not os.path.isdir(data_dir):
+        die(f"no generated data: {data_dir} is not a folder; {GEN}")
+    prefixes = tuple(f"mcdm.{book}." for book in books)
+    names = {}
+    for folder, subfolders, files in os.walk(data_dir):
+        subfolders.sort()
+        for file in sorted(files):
+            if not file.endswith(".md"):
+                continue
+            with open(os.path.join(folder, file), encoding="utf-8") as f:
+                front = re.match(r"^---\n(.*?)\n---", f.read(), re.S)
+            if not front:
+                continue
+            name = re.search(r"^name:\s*(.+)$", front.group(1), re.M)
+            code = re.search(r"^scc:\s*(\S+)$", front.group(1), re.M)
+            if name and code and code.group(1).startswith(prefixes):
+                names[code.group(1)] = unquote(name.group(1))
+    for book in books:
+        if not any(code.startswith(f"mcdm.{book}.") for code in names):
+            die(f"no terms: no {book} codes under {data_dir}; {GEN}")
+    return names
+
+
+def code_body(code):
+    """The part of a code after its source: type/id."""
+    return code.split("/", 1)[1]
+
 
 def top_type(code):
-    t = code2type.get(code, "")
-    return t.split(".")[0] if t else ""   # feature, kit, condition, ...
+    return code_body(code).split("/")[0].split(".")[0]
 
-def subtype(code):
-    t = code2type.get(code, "")
-    parts = t.split(".")
-    return parts[1] if len(parts) > 1 else ""  # ability/trait for feature.*
 
-# ---- 2. build name -> [codes], with variants
-name2codes = defaultdict(set)
-
-def add(name, code):
-    name2codes[name].add(code)
-
-for code, name in code2name.items():
-    add(name, code)
-
-# variant generation
 def variants(name):
-    vs = {name}
-    # plural / possessive
-    vs.add(name + "s")
-    vs.add(name + "'s")
-    vs.add(name + "’s")
+    found = {name, name + "s", name + "'s", name + "’s"}
     if name.endswith("y"):
-        vs.add(name[:-1] + "ies")
-    # hyphen <-> space swap
+        found.add(name[:-1] + "ies")
     if "-" in name:
-        vs.add(name.replace("-", " "))
+        found.add(name.replace("-", " "))
     if " " in name:
-        vs.add(name.replace(" ", "-"))
-    return vs
+        found.add(name.replace(" ", "-"))
+    return found
 
-allterms = defaultdict(set)  # term -> codes
-for code, name in code2name.items():
-    for v in variants(name):
-        allterms[v].add(code)
 
-# ---- 3. read doc lines, mask links + comments (preserve offsets)
-lines = open(DOC, encoding="utf-8").read().split("\n")
-LINKSPAN = re.compile(r"\[[^\]]*\]\(scc:[^)]*\)")
-COMMENT = re.compile(r"<!--.*?-->")
-HEADING = re.compile(r"^#{1,6}\s")
+def term_table(names):
+    """lowercased term -> (term as written, codes), for every variant."""
+    table = {}
+    for code, name in sorted(names.items()):
+        for term in sorted(variants(name)):
+            if len(term) >= MIN_TERM:
+                table.setdefault(term.lower(), (term, set()))[1].add(code)
+    return table
 
-def mask(line):
-    line = LINKSPAN.sub(lambda m: " " * len(m.group(0)), line)
-    line = COMMENT.sub(lambda m: " " * len(m.group(0)), line)
-    return line
 
-# which entity types to treat as high-precision proper nouns
-PROPER_SUB = {"ability", "trait"}  # feature.ability / feature.trait
-PROPER_TOP = {"kit", "complication", "title", "treasure", "god", "project",
-              "career", "ancestry", "class", "perk"}
+def pattern(terms):
+    """One whole-word, any-case pattern that tries the longest term first.
 
-def is_proper(code):
-    tt = top_type(code)
-    if tt == "feature":
-        return subtype(code) in PROPER_SUB
-    return tt in PROPER_TOP
+    The terms are folded into a tree of shared prefixes. A flat list of several
+    thousand alternatives takes minutes over one book.
+    """
+    tree = {}
+    for term in terms:
+        node = tree
+        for char in term.lower():
+            node = node.setdefault(char, {})
+        node[""] = {}  # a term ends here
 
-# Single-word common-English entity names to handle with care (report separately)
-COMMON_WORDS = {"shadow","fury","null","talent","advance","ride","hide","climb",
-                "search","sneak","lift","escape","grab","aid","charge","knockback",
-                "free","strike","censor","conduit","might","reason","intuition"}
+    def branch(node):
+        rest = [re.escape(c) + branch(node[c]) for c in sorted(node) if c]
+        if not rest:
+            return ""
+        # greedy, so a longer term wins and a shorter one is the fallback
+        return "(?:" + "|".join(rest) + ")" + ("?" if "" in node else "")
 
-# ---- 4. scan for unlinked occurrences (combined alternation regex = fast)
-missing = defaultdict(list)   # (term,key,flagcommon) -> [(lineno, matched, context)]
+    return re.compile(r"(?<![\w-])(" + branch(tree) + r")(?![\w-])", re.I)
 
-# keep only proper-noun terms, length >= 4
-lower2 = {}   # lowercased term -> (canonical term, proper codes)
-for term, codes in allterms.items():
-    if len(term) < 4:
-        continue
-    pcodes = [c for c in codes if is_proper(c)]
-    if not pcodes:
-        continue
-    lt = term.lower()
-    # prefer the longest canonical term for a given lowercase key
-    if lt not in lower2 or len(term) > len(lower2[lt][0]):
-        prev = lower2.get(lt, (term, set()))
-        lower2[lt] = (term, set(pcodes) | prev[1])
+
+# ---- book ------------------------------------------------------------------
+
+def sections(lines):
+    """For each line, the id of its class, else of its chapter, else None.
+
+    A class or chapter starts at the heading under its annotation and ends
+    where the next one starts, or at a heading of the same or higher level.
+    """
+    chapter = cls = pending = None  # chapter and cls are (id, heading level)
+    out = []
+    for line in lines:
+        comment = re.match(r"\s*<!--(.*?)-->", line)
+        if comment:
+            keys = dict(re.findall(r"@([\w-]+):\s*([^\s|]+)", comment.group(1)))
+            if keys.get("type") in ("chapter", "class"):
+                pending = (keys["type"], keys.get("id"))
+        heading = re.match(r"(#+)\s+(.*)", line)
+        if heading:
+            level = len(heading.group(1))
+            if cls and level <= cls[1]:
+                cls = None
+            if chapter and level <= chapter[1]:
+                chapter = cls = None
+            if pending:
+                kind, ident = pending
+                started = (ident or heading.group(2).strip(), level)
+                if kind == "chapter":
+                    chapter, cls = started, None
+                else:
+                    cls = started
+                pending = None
+        current = cls or chapter
+        out.append(current[0] if current else None)
+    return out
+
+
+def scannable(lines):
+    """(line number, line without comments, line without comments and links)."""
+    for number, raw in enumerate(lines, 1):
+        if HEADING.match(raw):
+            continue
+        bare = COMMENT.sub(blank, raw)
+        yield number, bare, LINKSPAN.sub(blank, bare)
+
+
+def unlinked(lines, rx):
+    """(line number, matched text, context) for each unlinked match of rx."""
+    for number, _, masked in scannable(lines):
+        for match in rx.finditer(masked):
+            yield number, match.group(0), lines[number - 1].strip()[:160]
+
+
+def truncated(lines, names):
+    """(line number, message) for links that stop short of a longer name."""
+    known = {}
+    for code, name in names.items():
+        for term in variants(name):
+            known.setdefault(term, set()).add(code)
+    for number, bare, _ in scannable(lines):
+        for link in LINK.finditer(bare):
+            text, code = link.group(1), link.group(2).split("#")[0]
+            # capitalized continuation right after the link
+            tail = re.match(
+                r"\s+((?:[A-Z][\w'’-]*(?:\s+(?:and|of|the|to|for|[A-Z][\w'’-]*))*))",
+                bare[link.end():])
+            if not tail:
+                continue
+            words = tail.group(1).split()
+            for count in range(min(len(words), 5), 0, -1):
+                longer = text + " " + " ".join(words[:count])
+                if longer in known and code not in known[longer]:
+                    yield number, (f"[{text}] (-> {code})  SHOULD BE [{longer}]"
+                                   f" -> {', '.join(sorted(known[longer]))}")
+                    break
+
+
+# ---- report ----------------------------------------------------------------
+
+def by_section_of(rows, section_of):
+    """rows (line number first) grouped by section, largest group first."""
+    groups = {}
+    for row in rows:
+        groups.setdefault(section_of[row[0] - 1] or "no section", []).append(row)
+    return sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
+
+
+def show(rows, section_of, by_section, limit, render):
+    for section, part in by_section_of(rows, section_of) if by_section else [(None, rows)]:
+        if section:
+            print(f"  [{section}] ({len(part)})")
+        for row in part[:limit]:
+            print("   " + render(row))
+        if limit and len(part) > limit:
+            print(f"   … +{len(part) - limit} more")
+
+
+def occurrence(row):
+    return f"L{row[0]}: …{row[2]}…"
+
+
+def banner(title):
+    print("=" * 70)
+    print(title)
+    print("=" * 70)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--book", choices=BOOKS, default="heroes",
+                        help="the book source to scan (default: %(default)s)")
+    parser.add_argument("--terms-from", action="append",
+                        choices=[*BOOKS, "all"], metavar="BOOK",
+                        help="a book whose codes supply the terms: one of "
+                             f"{', '.join(BOOKS)}, or all; repeatable "
+                             "(default: the book being audited)")
+    parser.add_argument("--data", metavar="DIR",
+                        help=f"the generated markdown (default: {DEFAULT_DATA})")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--type", action="append", metavar="SUBSTR",
+                      help="list every unlinked use of the terms whose code "
+                           "(type/id) contains SUBSTR, e.g. condition or "
+                           "religion.god; repeatable")
+    mode.add_argument("--term", action="append", metavar="WORD",
+                      help="list every unlinked use of WORD, which needs no "
+                           "code; repeatable")
+    parser.add_argument("--by-section", action="store_true",
+                        help="group occurrences by class or chapter")
+    parser.add_argument("--skip-section", action="append", metavar="ID",
+                        help="leave out occurrences grouped under this class or "
+                             "chapter id (a chapter id does not cover the "
+                             "classes inside it); repeatable")
+    args = parser.parse_args(argv)
+    if args.term and (args.terms_from or args.data):
+        parser.error("--term reads no codes: drop --terms-from and --data")
+    if args.term and not all(word.strip() for word in args.term):
+        parser.error("--term needs a word")
+
+    source = os.path.join(ROOT, BOOKS[args.book])
+    if not os.path.isfile(source):
+        die(f"no book: {source} is not a file")
+    with open(source, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    links = sum(len(LINKSPAN.findall(COMMENT.sub("", line))) for line in lines)
+    if not links:
+        die(f"no scc links recognised in {source}, so linked terms cannot be "
+            "told from unlinked ones")
+    section_of = sections(lines)
+    skip = set(args.skip_section or [])
+    ids = sorted(set(filter(None, section_of)))
+    for ident in sorted(skip.difference(ids)):
+        die(f"unknown section '{ident}' in the {args.book} book; "
+            f"known: {', '.join(ids) or 'none'}")
+
+    def kept(row):
+        return section_of[row[0] - 1] not in skip
+
+    header = f"Book: {args.book} ({links} scc links)."
+    cut = []      # truncated-link rows, default report only
+    groups = []   # (heading, rows)
+    found = []    # every unlinked match, for the totals
+    limit = None
+
+    if args.term:
+        for word in args.term:
+            rows = list(unlinked(lines, pattern(variants(word))))
+            found += rows
+            rows = [r for r in rows if kept(r)]
+            groups.append((f"TERM '{word}'  ({len(rows)} unlinked occ)", rows))
     else:
-        lower2[lt][1].update(pcodes)
+        books = args.terms_from or [args.book]
+        books = list(BOOKS) if "all" in books else list(dict.fromkeys(books))
+        data_dir = os.path.abspath(args.data) if args.data else DEFAULT_DATA
+        names = harvest(data_dir, books)
+        header += f" Terms from: {', '.join(books)} ({len(names)} codes)."
 
-# build one big alternation, longest-first
-alts = sorted((re.escape(t) for t in lower2.keys()), key=len, reverse=True)
-BIG = re.compile(r"(?<![\w-])(" + "|".join(alts) + r")(?![\w-])", re.I)
+        if args.type:
+            for want in args.type:
+                if not any(want in code_body(code) for code in names):
+                    die(f"unknown category '{want}': no code of "
+                        f"{', '.join(books)} contains it")
+            chosen = {code: name for code, name in names.items()
+                      if any(want in code_body(code) for want in args.type)}
+        else:
+            chosen = {code: name for code, name in names.items()
+                      if top_type(code) in DEFAULT_TYPES}
+        table = term_table(chosen)
+        if not table:
+            die("no terms: no name of the chosen types has "
+                f"{MIN_TERM} characters or more")
 
-for i, raw in enumerate(lines, 1):
-    if HEADING.match(raw):
-        continue
-    masked = mask(raw)
-    if not masked.strip():
-        continue
-    for m in BIG.finditer(masked):
-        matched = m.group(0)
-        lt = matched.lower()
-        if lt not in lower2:
-            continue
-        term, pcodes = lower2[lt]
-        pcodes = sorted(pcodes)
-        base = lt.rstrip("s").rstrip("'").rstrip("’")
-        flagcommon = base in COMMON_WORDS
-        key = pcodes[0] if len(pcodes) == 1 else "AMBIG:" + ",".join(pcodes)
-        missing[(term, key, flagcommon)].append((i, matched, raw.strip()[:160]))
+        matches = {}
+        for row in unlinked(lines, pattern(term for term, _ in table.values())):
+            # a few characters match across cases without lowercasing alike
+            if row[1].lower() not in table:
+                continue
+            found.append(row)
+            if not kept(row):
+                continue
+            term, codes = table[row[1].lower()]
+            if args.type:
+                for code in sorted(codes):
+                    matches.setdefault((chosen[code], code), []).append(row)
+            else:
+                matches.setdefault((term, tuple(sorted(codes))), []).append(row)
 
-# ---- 5. truncated-link detection
-trunc = []
-LINK = re.compile(r"\[([^\]]+)\]\(scc:([^)]+)\)")
-for i, raw in enumerate(lines, 1):
-    for m in LINK.finditer(raw):
-        disp, code = m.group(1), m.group(2)
-        after = raw[m.end():]
-        # capitalized continuation right after the link
-        cont = re.match(r"\s+((?:[A-Z][\w'’-]*(?:\s+(?:and|of|the|to|for|[A-Z][\w'’-]*))*))", after)
-        if not cont:
-            continue
-        tail = cont.group(1)
-        # try disp + tail words against known names (greedy shrink)
-        words = tail.split()
-        for n in range(min(len(words), 5), 0, -1):
-            combo = disp + " " + " ".join(words[:n])
-            if combo in allterms and code not in allterms[combo]:
-                trunc.append((i, disp, code, combo, sorted(allterms[combo])))
-                break
+        if args.type:
+            for (name, code), rows in sorted(matches.items(),
+                                             key=lambda kv: -len(kv[1])):
+                groups.append((f"### {name}  ->  {code}   ({len(rows)})", rows))
+        else:
+            limit = 12
+            cut = [r for r in truncated(lines, names) if kept(r)]
+            flagged = []
+            for (term, codes), rows in matches.items():
+                stem = term.lower().rstrip("s").rstrip("'").rstrip("’")
+                common = term.lower() in COMMON_WORDS or stem in COMMON_WORDS
+                flagged.append((common, term, codes, rows))
+            for common, term, codes, rows in sorted(
+                    flagged, key=lambda g: (g[0], -len(g[3]))):
+                key = codes[0] if len(codes) == 1 else "AMBIG:" + ",".join(codes)
+                tag = " [COMMON-WORD: verify mundane vs mechanic]" if common else ""
+                groups.append(
+                    (f"### '{term}' -> {key}  ({len(rows)} occ){tag}", rows))
 
-# ---- 6. report
-print("="*70)
-print("TRUNCATED / WRONG LINK CANDIDATES")
-print("="*70)
-for i, disp, code, combo, tgt in trunc:
-    print(f"L{i}: [{disp}] (-> {code})  SHOULD BE [{combo}] -> {tgt}")
+    total = sum(1 for r in found if kept(r))
+    header += f" Unlinked: {total} occurrences."
+    if skip:
+        header += (f" Left out: {len(found) - total} in "
+                   f"{', '.join(sorted(skip))}.")
+    print(header)
 
-print()
-print("="*70)
-print("MISSING PROPER-NOUN LINK CANDIDATES (grouped)")
-print("="*70)
-# group: non-common first
-items = sorted(missing.items(), key=lambda kv: (kv[0][2], -len(kv[1])))
-for (term, key, flagcommon), occs in items:
-    tag = " [COMMON-WORD: verify mundane vs mechanic]" if flagcommon else ""
-    print(f"\n### '{term}' -> {key}  ({len(occs)} occ){tag}")
-    for (ln, matched, ctx) in occs[:12]:
-        print(f"   L{ln}: …{ctx}…")
-    if len(occs) > 12:
-        print(f"   … +{len(occs)-12} more")
+    if not args.term and not args.type:
+        print()
+        banner(f"TRUNCATED / WRONG LINK CANDIDATES ({len(cut)})")
+        show(cut, section_of, args.by_section, None,
+             lambda row: f"L{row[0]}: {row[1]}")
+        print()
+        banner("MISSING PROPER-NOUN LINK CANDIDATES (grouped)")
+    for heading, rows in groups:
+        print("\n" + heading)
+        show(rows, section_of, args.by_section, limit, occurrence)
+
+
+if __name__ == "__main__":
+    main()
