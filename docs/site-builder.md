@@ -58,10 +58,12 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   chapter's first prose paragraph). A book index's grid is kept out of search
   (`bookLandingGrid`, `build.go`, SC-346), since a chapter card repeats the chapter's
   opening text; the page and its `#` title stay indexed, so the book's name still finds
-  it. The section landing stays fully indexed: its cards carry the book descriptions,
-  which are on no other page. Chapter order comes from the `order:` frontmatter field
-  the pipeline assigns in document order. Intra-book links are rewritten to the
-  per-book folder.
+  it. Each book index also carries `search: boost: 2` (`bookLandingFrontmatter`): with
+  only the title indexed, a chapter sharing the book's name ("The summoner") would
+  otherwise rank first. The section landing stays fully indexed and unboosted: its cards
+  carry the book descriptions, which are on no other page. Chapter order comes from the
+  `order:` frontmatter field the pipeline assigns in document order. Intra-book links are
+  rewritten to the per-book folder.
 - **Natural sort**: numeric-aware ordering in generated index pages (Level 1, 2, ... 10).
 - **Nav titles**: each generated type-directory index (`generateIndexesRecursive`) also
   writes a sibling `.nav.yml` with `title: <dirToTitle(name)>`, so awesome-nav labels the
@@ -355,7 +357,8 @@ class before the statblocks. Statblocks, featureblocks and dynamic terrain use t
 default boost since SC-306 (the demotion buried monsters under their own names). v2's
 Read tab is `search_uncovered_only` (SC-329), not `search_exclude`, so its chapter
 pages DO get boosted — unmapped `chapter` type keeps the default 1, so Browse pages
-still win ties.
+still win ties. The Read book indexes get `boost: 2` from `build.go`
+(`bookLandingFrontmatter`, SC-346), not from this table; the section landing has none.
 
 `searchBoostFor` adds one **SCC-derived** rule on top of the type table (SC-179),
 checked first for `type: feature` / `type: ability` pages: a page whose SCC type-path

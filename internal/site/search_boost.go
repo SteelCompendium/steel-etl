@@ -9,7 +9,9 @@ package site
 // every section not in search_exclude (those get `search: exclude` later via
 // applySearchExclusion and MUST NOT carry a second `search:` YAML key). v2's
 // Read tab is search_uncovered_only (SC-329): its chapter pages are unmapped
-// here, so they keep the default boost 1 and Browse pages win ties.
+// here, so they keep the default boost 1 and Browse pages win ties. The one
+// boost set elsewhere is the Read book landings' (bookLandingFrontmatter,
+// build.go, SC-346); the section landing has none.
 // See workspace docs/superpowers/specs/2026-07-01-v2-ux-analysis.md §2.7 and
 // docs/superpowers/specs/2026-09-06-search-ranking-design.md.
 

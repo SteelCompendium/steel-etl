@@ -1201,15 +1201,16 @@ func TestBuildBookIndexesUseCards(t *testing.T) {
 	}
 
 	// SC-346: a book landing's cards repeat chapter text, so its grid is kept
-	// out of search while the title stays indexed. The section landing's cards
-	// carry book descriptions that are on no other page, so it is left as it was.
+	// out of search while the title stays indexed, and the boost keeps it ahead
+	// of a chapter that shares its name. The section landing's cards carry book
+	// descriptions that are on no other page, so it gets neither.
 	if !strings.HasPrefix(string(landing), "# Books\n") || strings.Contains(string(landing), "data-search-exclude") ||
-		strings.Contains(string(landing), "<address") {
-		t.Errorf("section landing must stay fully indexed:\n%s", landing)
+		strings.Contains(string(landing), "<address") || strings.Contains(string(landing), "boost:") {
+		t.Errorf("section landing must stay fully indexed and unboosted:\n%s", landing)
 	}
 	before, grid, ok := strings.Cut(string(idx), `<address class="sc-embed" data-search-exclude="">`+"\n"+`<div class="sc-cards">`)
-	if !ok || !strings.HasPrefix(before, "# Heroes\n") || strings.Contains(before, "sc-card") {
-		t.Errorf("want the title outside and the card grid inside the search-excluded wrapper:\n%s", idx)
+	if !ok || !strings.HasPrefix(before, "---\nsearch:\n  boost: 2\n---\n\n# Heroes\n") || strings.Contains(before, "sc-card") {
+		t.Errorf("want the boost, then the title outside and the card grid inside the search-excluded wrapper:\n%s", idx)
 	}
 	if !strings.HasSuffix(grid, "</div>\n</address>\n") {
 		t.Errorf("wrapper must close right after the grid:\n%s", idx)
@@ -1748,5 +1749,31 @@ func TestBuild_ActionAbilityGridNotTranscluded(t *testing.T) {
 	}
 	if hits[0] != "Browse/feature/common/main-actions/free-strike.md" {
 		t.Errorf("heading landed on %q, want the Free Strike rule page", hits[0])
+	}
+}
+
+// SC-346: an excluded Read section gets `search: exclude` from
+// applySearchExclusion, so its landings carry no `search:` key of their own.
+func TestBuildBookIndexesSearchExcluded(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "src")
+	docs := filepath.Join(dir, "docs")
+	writeFile(t, filepath.Join(src, "chapter", "ancestries.md"),
+		"---\nname: Ancestries\nscc: mcdm.heroes.v1/chapter/ancestries\ntype: chapter\norder: 3\n---\n\nPeoples.\n")
+	cfg := &Config{
+		SourceDirs:    []string{src},
+		DocsDir:       docs,
+		Books:         []BookConfig{{Key: "mcdm.heroes.v1", Folder: "heroes", Label: "Heroes", Order: 1}},
+		Sections:      []SectionConfig{{Name: "Read", Title: "Books", Include: []string{"chapter/"}, GroupByBook: true}},
+		SearchExclude: []string{"Read"},
+	}
+	if _, err := Build(cfg); err != nil {
+		t.Fatalf("build: %v", err)
+	}
+	for _, p := range []string{"Read/index.md", "Read/heroes/index.md"} {
+		page, _ := os.ReadFile(filepath.Join(docs, p))
+		if strings.Count(string(page), "search:\n") != 1 || !strings.Contains(string(page), "exclude: true") {
+			t.Errorf("%s: want one search key, the exclusion:\n%s", p, page)
+		}
 	}
 }

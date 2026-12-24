@@ -520,6 +520,13 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 	books := append([]BookConfig(nil), cfg.Books...)
 	sort.SliceStable(books, func(i, j int) bool { return books[i].Order < books[j].Order })
 
+	// A search-excluded section gets its `search:` key from applySearchExclusion
+	// and must not carry a second one.
+	head := bookLandingFrontmatter
+	if searchExcluded(cfg.SearchExclude, section.Name) {
+		head = ""
+	}
+
 	// Every configured book is shown (in Book.Order). A book with no generated
 	// chapters still gets a folder + placeholder index so it appears in the tab.
 	present := books
@@ -573,7 +580,7 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 		// Per-book index.md: ordered chapter cards, or a placeholder when the
 		// book has no chapters yet.
 		var ib strings.Builder
-		ib.WriteString("# " + b.Label + "\n\n---\n\n")
+		ib.WriteString(head + "# " + b.Label + "\n\n---\n\n")
 		if len(chapters) == 0 {
 			ib.WriteString("*Chapters for this book haven't been added to the compendium yet.*\n")
 		} else {
@@ -620,6 +627,11 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 
 	return navCount, errs
 }
+
+// bookLandingFrontmatter ranks a book landing above a chapter that shares its
+// name. With the grid out of search only the landing's title is indexed, and the
+// Summoner book's "The summoner" chapter then came first for "the summoner".
+const bookLandingFrontmatter = "---\nsearch:\n  boost: 2\n---\n\n"
 
 // bookLandingGrid wraps a book landing's chapter cards in their grid and keeps
 // the grid out of the search index (SC-346): a chapter card repeats the
