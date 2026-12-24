@@ -1,6 +1,7 @@
 package site
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 
@@ -296,6 +297,19 @@ func TestBuildStatblockIsland_SoloMonsterTrait(t *testing.T) {
 	}
 	if !strings.Contains(html, `<span class="tag">Solo Turns</span>`) {
 		t.Errorf("rendered card is missing the Solo Turns section:\n%s", html)
+	}
+}
+
+// A value ending in its own cell label ("Your maximum Stamina" under
+// "Stamina") prints without it; every other value prints as written (SC-452).
+func TestBuildStatblockIsland_DefenseValueDropsOwnLabel(t *testing.T) {
+	d := buildStatblockIsland("name: Aspect\nsize: \"2\"\nfree_strike: = yours\nstamina: Your maximum Stamina\nmovement: Teleport", "")
+	want := []sbLV{
+		{L: "Size", V: "2"}, {L: "Speed", V: "—"}, {L: "Stamina", V: "Your maximum"},
+		{L: "Stability", V: "—"}, {L: "Free Strike", V: "= yours"},
+	}
+	if !reflect.DeepEqual(d.Defenses, want) {
+		t.Errorf("defenses: got %+v, want %+v", d.Defenses, want)
 	}
 }
 

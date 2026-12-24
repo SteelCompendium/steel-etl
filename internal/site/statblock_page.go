@@ -258,6 +258,17 @@ func statblockKindNoun(scc string) string {
 	}
 }
 
+// sbDefense builds one defenses cell. The value prints above its label, so a
+// value ending in that same label ("Your maximum Stamina") drops it rather than
+// printing the word twice.
+func sbDefense(label, value string) sbLV {
+	v := orDash(value)
+	if head, ok := strings.CutSuffix(v, " "+label); ok {
+		v = head
+	}
+	return sbLV{L: label, V: v}
+}
+
 func buildStatblockIsland(fm, body string) sbIsland {
 	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
 	org := strings.TrimSpace(parseFrontmatterField(fm, "organization"))
@@ -302,11 +313,11 @@ func buildStatblockIsland(fm, body string) sbIsland {
 		EV:       strings.TrimSpace(parseFrontmatterField(fm, "ev")),
 		Cost:     strings.TrimSpace(parseFrontmatterField(fm, "cost")),
 		Defenses: []sbLV{
-			{L: "Size", V: orDash(parseFrontmatterField(fm, "size"))},
-			{L: "Speed", V: orDash(parseFrontmatterField(fm, "speed"))},
-			{L: "Stamina", V: orDash(parseFrontmatterField(fm, "stamina"))},
-			{L: "Stability", V: orDash(parseFrontmatterField(fm, "stability"))},
-			{L: "Free Strike", V: orDash(parseFrontmatterField(fm, "free_strike"))},
+			sbDefense("Size", parseFrontmatterField(fm, "size")),
+			sbDefense("Speed", parseFrontmatterField(fm, "speed")),
+			sbDefense("Stamina", parseFrontmatterField(fm, "stamina")),
+			sbDefense("Stability", parseFrontmatterField(fm, "stability")),
+			sbDefense("Free Strike", parseFrontmatterField(fm, "free_strike")),
 		},
 		Meta: sbMeta{
 			Immunity: joinOrDash(parseFrontmatterList(fm, "immunities")),

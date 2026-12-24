@@ -116,6 +116,12 @@ labeled bullets with dice (`**2d10 + highest characteristic:**`): when that bold
 the whole line, `content.DiceHeaderRoll` (used by both the data and site statblock
 parsers) takes it as the `roll`.
 
+**`SPECIAL` stat cells (SC-452).** A plain `<Label>: <text>` line after the stat grid, whose
+label names a cell of that grid holding `SPECIAL`, is that cell's footnote
+(`resolveStatFootnotes`): the text becomes the field's value and the line is never `flavor`.
+The md body keeps both as printed, and the site's stat row drops a trailing copy of the
+cell's own label (`sbDefense`: `Your maximum` over `Stamina`).
+
 ### Broken pipe-table rows (source lint, SC-748)
 
 A typo at the edge of an ability's spec table publishes silently as a wrong ability. The

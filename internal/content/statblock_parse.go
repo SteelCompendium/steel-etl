@@ -199,6 +199,9 @@ func splitOnTitles(block string) []string {
 // unclassified (`@classify: false`) statblock straight from its book markdown.
 func ParseStatblockFields(name, body string) map[string]any {
 	grid := parseStatGrid(body)
+	// Before the label reads below, so they see a footnoted cell's real value.
+	// The returned body no longer holds the footnotes, keeping them out of flavor.
+	body = resolveStatFootnotes(body, grid.labels)
 
 	fm := map[string]any{
 		"name": name,
@@ -298,6 +301,36 @@ func ParseStatblockFields(name, body string) map[string]any {
 	}
 
 	return fm
+}
+
+// statFootnoteRe matches a "<Label>: <text>" stat footnote line.
+var statFootnoteRe = regexp.MustCompile(`^([^:]+):\s+(.+)$`)
+
+// resolveStatFootnotes handles a stat cell the book prints as "SPECIAL" and
+// explains below the grid (Summoner champions: "Stamina: Your maximum Stamina").
+// A plain "<Label>: <text>" line after the stat grid, whose Label is a SPECIAL
+// cell of that grid, replaces the cell's value with <text> in labels. It returns
+// body without the lines it used this way.
+func resolveStatFootnotes(body string, labels map[string]string) string {
+	var kept []string
+	inGrid, pastGrid := false, false
+	for _, line := range strings.Split(body, "\n") {
+		t := strings.TrimSpace(line)
+		switch {
+		case strings.HasPrefix(t, "|"):
+			inGrid = true
+		case inGrid:
+			pastGrid = true
+		}
+		if pastGrid && isFlavorProse(t) {
+			if m := statFootnoteRe.FindStringSubmatch(stripInlineMarkdown(t)); m != nil && labels[m[1]] == "SPECIAL" {
+				labels[m[1]] = m[2]
+				continue
+			}
+		}
+		kept = append(kept, line)
+	}
+	return strings.Join(kept, "\n")
 }
 
 // ParseStatblockFeatures parses the feature blockquotes of a statblock body into

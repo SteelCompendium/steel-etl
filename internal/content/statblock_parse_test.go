@@ -6,6 +6,8 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/SteelCompendium/steel-etl/internal/parser"
 )
 
 const cursespitterGrid = "" +
@@ -176,6 +178,110 @@ func TestParseStatblockFields_NoFlavorWhenAbsent(t *testing.T) {
 	fm := ParseStatblockFields("Cursespitter", cursespitterGrid)
 	if v, ok := fm["flavor"]; ok {
 		t.Errorf("flavor present when body has no leading prose: %q", v)
+	}
+}
+
+// championGrid is the Summoner-book champion shape: a SPECIAL stat cell whose
+// footnote is a plain "<Label>: <text>" line after the grid (SC-452).
+const championGrid = "" +
+	"| Abyssal, Demon | - | - | Champion | 9 essence for one champion |\n" +
+	"|:-:|:--------------:|:--------:|:-:|:--------------------------:|\n" +
+	"| **2**<br>Size | **5**<br>Speed | **SPECIAL**<br>Stamina | **2**<br>Stability | **9**<br>Free Strike |\n"
+
+func TestParseStatblockFields_SpecialCellFootnote(t *testing.T) {
+	fm := ParseStatblockFields("Aspect", championGrid+"\nStamina: Your maximum Stamina\n")
+	if fm["stamina"] != "Your maximum Stamina" {
+		t.Errorf("stamina: got %q, want the footnote text", fm["stamina"])
+	}
+	if v, ok := fm["flavor"]; ok {
+		t.Errorf("footnote taken as flavor: %q", v)
+	}
+}
+
+func TestParseStatblockFields_SpecialCellWithoutFootnote(t *testing.T) {
+	fm := ParseStatblockFields("Aspect", championGrid)
+	if fm["stamina"] != "SPECIAL" {
+		t.Errorf("stamina: got %q, want SPECIAL", fm["stamina"])
+	}
+}
+
+func TestParseStatblockFields_FlavorAndSpecialCellFootnote(t *testing.T) {
+	const flavor = "The demon lord's Aspect enjoys bringing enemies in close."
+	fm := ParseStatblockFields("Aspect", flavor+"\n\n"+championGrid+"\nStamina: Your maximum Stamina\n")
+	if fm["flavor"] != flavor {
+		t.Errorf("flavor: got %q, want %q", fm["flavor"], flavor)
+	}
+	if fm["stamina"] != "Your maximum Stamina" {
+		t.Errorf("stamina: got %q, want the footnote text", fm["stamina"])
+	}
+}
+
+// Only a line after the grid whose label names a SPECIAL cell is a footnote.
+// Any other "Label: …" line is ordinary prose.
+func TestParseStatblockFields_LabelProseIsNotAFootnote(t *testing.T) {
+	const line = "Speed: faster than you would think."
+	fm := ParseStatblockFields("Aspect", championGrid+"\n"+line+"\n")
+	if fm["speed"] != 5 || fm["stamina"] != "SPECIAL" {
+		t.Errorf("speed/stamina: got %v/%v, want 5/SPECIAL", fm["speed"], fm["stamina"])
+	}
+	if fm["flavor"] != line {
+		t.Errorf("flavor: got %q, want %q", fm["flavor"], line)
+	}
+
+	const before = "Stamina: a word about endurance."
+	fm = ParseStatblockFields("Aspect", before+"\n\n"+championGrid)
+	if fm["stamina"] != "SPECIAL" || fm["flavor"] != before {
+		t.Errorf("line before the grid: got stamina %q, flavor %q", fm["stamina"], fm["flavor"])
+	}
+}
+
+func TestParseStatblockFields_SpecialCellFootnoteAnyLabel(t *testing.T) {
+	grid := strings.Replace(championGrid, "**9**<br>Free Strike", "**SPECIAL**<br>Free Strike", 1)
+	fm := ParseStatblockFields("Aspect", grid+"\nFree Strike: Your [free strike](scc:x)\n")
+	if fm["free_strike"] != "Your free strike" {
+		t.Errorf("free_strike: got %q, want the link-free footnote text", fm["free_strike"])
+	}
+	if v, ok := fm["flavor"]; ok {
+		t.Errorf("footnote taken as flavor: %q", v)
+	}
+}
+
+// TestBookSources_ChampionStaminaFootnote guards the real Summoner book: each
+// champion's "SPECIAL" Stamina cell resolves to its footnote, not to flavor.
+func TestBookSources_ChampionStaminaFootnote(t *testing.T) {
+	data, err := os.ReadFile("../../input/summoner/Draw Steel Summoner.md")
+	if err != nil {
+		t.Skipf("skipping corpus guard: %v", err)
+	}
+	doc, err := parser.ParseDocument(data)
+	if err != nil {
+		t.Fatalf("ParseDocument failed: %v", err)
+	}
+	champions := 0
+	var walk func(sections []*parser.Section)
+	walk = func(sections []*parser.Section) {
+		for _, s := range sections {
+			walk(s.Children)
+			if s.Type() != "statblock" {
+				continue
+			}
+			name := CleanHeading(s.Heading)
+			fm := ParseStatblockFields(name, s.FullBodySource())
+			if fm["organization"] != "Champion" {
+				continue
+			}
+			champions++
+			if fm["stamina"] != "Your maximum Stamina" {
+				t.Errorf("%s stamina: got %q", name, fm["stamina"])
+			}
+			if v, ok := fm["flavor"]; ok {
+				t.Errorf("%s flavor: got %q, want none", name, v)
+			}
+		}
+	}
+	walk(doc.Sections)
+	if champions != 4 {
+		t.Errorf("champions: got %d, want 4", champions)
 	}
 }
 
