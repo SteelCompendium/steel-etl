@@ -30,6 +30,7 @@ ENTRIES = {
     "ancestry/devil": "Devil",
     "title/devil-bargain": "'Devil Bargain'",
     "condition/prone": "Prone",
+    "religion.god/kit": "Kit",
 }
 
 
@@ -80,6 +81,9 @@ class LinkAuditTest(unittest.TestCase):
         out = self.audit("--type", "condition")
         self.assertIn("### Prone  ->  mcdm.heroes.v1/condition/prone   (1)", out)
         self.assertNotIn("career/criminal", out)
+
+    def test_type_leaves_out_short_names(self):
+        self.assertIn("no terms", self.error("--type", "religion.god"))
 
     def test_term_needs_no_data(self):
         out = self.audit("--term", "kit", data=False)

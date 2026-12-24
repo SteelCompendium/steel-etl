@@ -18,8 +18,10 @@ condition, culture, movement, negotiation, rule.*, skill.*. Use --type for
 those.
 
 Matching: longest term first, whole words, any case, with plural, possessive
-and hyphen/space variants. Terms under 4 characters are not matched (a longer
-plural such as "Orcs" is). Headings, comments and existing links are skipped.
+and hyphen/space variants. Headings, comments and existing links are skipped.
+Short names: the default report matches any form of 4 characters or more
+("Orcs", not "Orc"); --type leaves out names under 4 characters altogether, so
+use --term for those.
 
 A section (--by-section, --skip-section) is named by the @id of a class
 annotation or, outside a class, of a chapter annotation.
@@ -55,7 +57,6 @@ COMMON_WORDS = {
     "shadow", "fury", "null", "talent", "advance", "ride", "hide", "climb",
     "search", "sneak", "lift", "escape", "grab", "aid", "charge", "knockback",
     "free", "strike", "censor", "conduit", "might", "reason", "intuition",
-    "defend", "heal",
 }
 MIN_TERM = 4
 
@@ -346,7 +347,8 @@ def main(argv=None):
                     die(f"unknown category '{want}': no code of "
                         f"{', '.join(books)} contains it")
             chosen = {code: name for code, name in names.items()
-                      if any(want in code_body(code) for want in args.type)}
+                      if len(name) >= MIN_TERM
+                      and any(want in code_body(code) for want in args.type)}
         else:
             chosen = {code: name for code, name in names.items()
                       if top_type(code) in DEFAULT_TYPES}
