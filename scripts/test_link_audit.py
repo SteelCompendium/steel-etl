@@ -147,9 +147,11 @@ class LinkAuditTest(unittest.TestCase):
         self.entry("mcdm.heroes.v1/religion.god/strike", "Strike")
         self.entry("mcdm.beastheart.v1/kit/boar", "Boar")
         self.entry("mcdm.summoner.v1/kit/husk", "Husk")
-        # heroes has no source here, so ignoring --book fails
-        with mock.patch.dict(link_audit.BOOKS, {"monsters": self.book,
-                                                "heroes": "no such book"}):
+        other = os.path.join(os.path.dirname(self.book), "other.md")
+        self.write(other, "[x](scc.v1:mcdm.heroes.v1/kit/rapid-fire)\n")
+        # only the monsters source has the terms, so ignoring --book fails
+        books = dict.fromkeys(link_audit.BOOKS, other) | {"monsters": self.book}
+        with mock.patch.dict(link_audit.BOOKS, books):
             out = self.audit("--book", "monsters", "--terms-from", "all")
         self.assertIn("Book: monsters", out)
         self.assertIn("### 'Orcs' -> mcdm.monsters.v1/monster.group/orc", out)
@@ -164,11 +166,18 @@ class LinkAuditTest(unittest.TestCase):
         self.assertIn("Not searched (under 4 characters): Kit; use --term", out)
 
     def test_data_without_a_linked_name_is_an_error(self):
-        self.write(self.book, BOOK + "[c](scc.v1:mcdm.heroes.v1/chapter/perks) "
-                   "[g](scc.v1:mcdm.heroes.v1/condition/gone#md)\n")
+        self.write(self.book, BOOK + "[g](scc.v1:mcdm.heroes.v1/condition/gone#md)\n")
         message = self.error()
-        self.assertIn("1 linked codes have no name", message)
+        self.assertIn("1 linked heroes codes have no name", message)
         self.assertIn("mcdm.heroes.v1/condition/gone", message)
+
+    def test_a_terms_book_with_incomplete_data_is_an_error(self):
+        other = os.path.join(os.path.dirname(self.book), "other.md")
+        self.write(other, "[g](scc.v1:mcdm.monsters.v1/monster.group/gone)\n")
+        self.entry("mcdm.monsters.v1/monster.group/orc", "Orc")
+        with mock.patch.dict(link_audit.BOOKS, {"monsters": other}):
+            message = self.error("--terms-from", "monsters")
+        self.assertIn("1 linked monsters codes have no name", message)
 
     def test_one_unreadable_link_is_an_error(self):
         self.write(self.book, BOOK + "[x](scc.v1.1:mcdm.heroes.v1/kit/x)\n")

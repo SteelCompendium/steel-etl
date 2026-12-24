@@ -27,7 +27,8 @@ report lists the names concerned; use --term for those.
 
 It stops with an error, instead of reporting, when it cannot tell what is
 linked: no data, no terms, a book with no scc link or with one it cannot read,
-or data that lacks the name of a code the book links.
+or data that lacks the name of a code linked by the audited book or by a book
+the terms come from.
 
 A section (--by-section, --skip-section) is named by the @id of a class
 annotation or, outside a class, of a chapter annotation.
@@ -70,9 +71,6 @@ MIN_TERM = 4
 # Monsters book uses H7 and H9, and abilities are blockquoted H8s.
 LINKSPAN = re.compile(r"\[[^\]]*\]\(scc(?:\.v\d+)?:[^)]*\)")
 LINK = re.compile(r"\[([^\]]+)\]\(scc(?:\.v\d+)?:([^)]+)\)")
-# The chapters of the books overwrite each other in the unified data, so some
-# have no entry there (SC-759 fixes the cause).
-UNNAMED_TYPES = {"chapter"}
 COMMENT = re.compile(r"<!--.*?-->")
 HEADING = re.compile(r"^\s*(>\s*)*#+\s")
 
@@ -185,6 +183,19 @@ def pattern(terms):
 
 # ---- book ------------------------------------------------------------------
 
+def read_book(book):
+    """The path and lines of a book's source, its frontmatter left blank."""
+    source = os.path.join(ROOT, BOOKS[book])
+    if not os.path.isfile(source):
+        die(f"no book: {source} is not a file")
+    with open(source, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    if lines[0] == "---" and "---" in lines[1:]:
+        end = lines.index("---", 1) + 1
+        lines[:end] = [""] * end  # line numbers stay
+    return source, lines
+
+
 def sections(lines):
     """For each line, the id of its class, else of its chapter, else None.
 
@@ -276,18 +287,19 @@ def check_links(lines, source):
 
 
 def check_names(lines, names, books, data_dir):
-    """Stop if the book links a code of these books that has no name."""
+    """Stop if these lines link a code of these books that has no name."""
     prefixes = tuple(f"mcdm.{book}." for book in books)
     linked = {link.group(2).split("#")[0]
               for line in lines
               for link in LINK.finditer(COMMENT.sub("", line))}
     missing = sorted(code for code in linked - names.keys()
-                     if code.startswith(prefixes)
-                     and top_type(code) not in UNNAMED_TYPES)
+                     if code.startswith(prefixes))
     if missing:
-        die(f"{len(missing)} linked codes have no name under {data_dir}, e.g. "
-            f"{', '.join(missing[:3])}: the data is incomplete or out of date "
-            f"({GEN}), or the link's code is wrong")
+        book = missing[0].split(".")[1]  # mcdm.<book>.v1/...
+        missing = [c for c in missing if c.startswith(f"mcdm.{book}.")]
+        die(f"{len(missing)} linked {book} codes have no name under "
+            f"{data_dir}, e.g. {', '.join(missing[:3])}: the {book} data is "
+            f"incomplete or out of date ({GEN}), or the link's code is wrong")
 
 
 # ---- report ----------------------------------------------------------------
@@ -355,14 +367,7 @@ def main(argv=None):
     if args.type and not all(want.strip() for want in args.type):
         parser.error("--type needs a category")
 
-    source = os.path.join(ROOT, BOOKS[args.book])
-    if not os.path.isfile(source):
-        die(f"no book: {source} is not a file")
-    with open(source, encoding="utf-8") as f:
-        lines = f.read().split("\n")
-    if lines[0] == "---" and "---" in lines[1:]:
-        end = lines.index("---", 1) + 1
-        lines[:end] = [""] * end  # frontmatter; line numbers stay
+    source, lines = read_book(args.book)
     links = check_links(lines, source)
     section_of = sections(lines)
     skip = set(args.skip_section or [])
@@ -392,7 +397,10 @@ def main(argv=None):
         books = list(BOOKS) if "all" in books else list(dict.fromkeys(books))
         data_dir = os.path.abspath(args.data) if args.data else DEFAULT_DATA
         names = harvest(data_dir, books)
-        check_names(lines, names, books, data_dir)
+        # a terms book's own links show whether its data is complete
+        others = [line for book in books if book != args.book
+                  for line in read_book(book)[1]]
+        check_names(lines + others, names, books, data_dir)
         header += f" Terms from: {', '.join(books)} ({len(names)} codes)."
 
         if args.type:
