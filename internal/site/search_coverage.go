@@ -5,13 +5,11 @@ package site
 // fully-indexed section (v2: Browse) already carries: those get
 // data-search-exclude="" in their attr_list, so covered book text is findable
 // from its Browse page and uncovered book text from the book itself, without
-// duplicates. Not quite every word: a container page's own intro prose (e.g. a
-// Monsters group landing's per-echelon introduction) is itself excluded as
-// covered while its Browse copy renders only the coded children, not the
-// container's own prose — deferred to Backlog SC-345. Material opens a new
-// index section at EVERY heading
-// (material/plugins/search/plugin.py Parser), so every covered heading is
-// marked, not only the root of a covered subtree. Heading-level exclusion is
+// duplicates. This relies on a covered section's Browse page carrying its text:
+// a Monsters group landing carries its echelon sections' prose, which have no
+// page of their own (SC-345). Material opens a new index section at EVERY
+// heading (material/plugins/search/plugin.py Parser), so every covered heading
+// is marked, not only the root of a covered subtree. Heading-level exclusion is
 // safe from the tag-name-keyed skip-set bug that forced markSearchExcluded's
 // <address> wrapper: headings never nest, so the heading's own close tag
 // clears it. Spec: workspace

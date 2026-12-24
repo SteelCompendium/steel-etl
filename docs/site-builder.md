@@ -119,7 +119,8 @@ reused for monster/minion/fixture/champion/rival AND retainers) and `terrainCard
 `buildFeatureIndexContent`) renders a `monster/<group>/` landing's
 Malice/Tactical-Stance featureblock cards + statblock preview cards, splitting
 demons/undead/rivals/war-dogs under `## <Echelon>` sub-headers; the group lore is
-folded on top by `mergeGroupLanding`. `isBestiaryGroupDir` (generalized 2026-06-10 from
+folded on top by `mergeGroupLanding`, which places each echelon's prose under its
+sub-header (see "Group-landing relocation"). `isBestiaryGroupDir` (generalized 2026-06-10 from
 `monster`-only to all statblock roots, incl. the summoner
 minion/fixture/champion/rival trees) also guards `feature_index.go`'s folder
 branch so group dirs reach this assembler. The summoner retainer (Devil Detective) folded
@@ -375,6 +376,16 @@ the card grid). There is **no phantom `group/` folder card** (the relocation mea
 `<root>/group/` never exists in Browse). The `skill/` Browse root still renders
 `.sc-folder` group cards (`usesFolderIndex`) and each group dir a `.sc-card` skill grid
 (`buildCardsContent`).
+
+**Echelon prose** (SC-345). The demon, rival, undead and war-dog books' echelon sections
+are `@type: monster-group` containers with no page of their own, so `MonsterParser` puts
+their headings and prose in the group page body (`monsterGroupBody`, not their
+statblocks or featureblocks). `mergeGroupLanding` cuts that lore at the book's
+`<Group>-Nth Echelon` headings and moves each part under the listing's `## Nth Echelon`
+heading, above the cards, dropping the book heading. A part runs to the next echelon
+heading, not the next heading of equal level (Undead's `### Bonecage` and `### Lithgekh`
+belong to the 4th echelon). The echelon sub-pages stay cards only, so the prose is in
+search once.
 
 ## Advancement-features flatten (companions / fixtures)
 

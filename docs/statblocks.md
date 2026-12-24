@@ -16,7 +16,8 @@ rely on this; Plan 6 — 2026-06-18 — instead moved their `######## Level N �
 into sibling `@type: featureblock` sections as **blockquote** labels `> **Level N …**`, the
 form `ParseRichFeatures` collects. See "Retainers" below.)
 
-Parsers: `monster` (group lore page + `category` context), `statblock`, `featureblock`
+Parsers: `monster` (group lore page, incl. its echelon sections' prose + `category`
+context), `statblock`, `featureblock`
 (malice), `dynamic-terrain`, and the non-code `monster-group` container
 (`internal/content/monster.go`).
 
