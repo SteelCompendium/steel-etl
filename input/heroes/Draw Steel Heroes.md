@@ -97,7 +97,7 @@ For us, fantasy includes magic, like wizards casting spells, and psionics, the n
 We know that many folks are coming to this game having only experienced d20 fantasy RPGs. This section details a few key distinctions between this game and typical d20 fantasy that you'll notice right away. These aren't the only distinctions, but they're the most obvious.
 
 - **Character options are different.** We strongly recommend you start exploring *Draw Steel* by looking through the character creation section before you decide what you want to play. You can't just assume the [conduit](scc.v1:mcdm.heroes.v1/class/conduit) is "basically a cleric." In some ways, it is! But in other ways, it's quite different. You might have some cool character archetype you love to play in d20 fantasy, and you're [dying](scc.v1:mcdm.heroes.v1/rule.health/dying) to see how that might work in *Draw Steel*. But you'll have a lot more fun if you start by browsing the [Ancestries](scc.v1:mcdm.heroes.v1/chapter/ancestries) and [Classes](scc.v1:mcdm.heroes.v1/chapter/classes) sections and getting inspired. Once you know a bit more about how the game works, you'll have a better handle on how to build your favorite character the *Draw Steel* way.
-- **Smaller [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es and [penalties](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).** *Draw Steel* is built around the roll of two ten-sided dice to produce three possible outcomes—tier 1, tier 2, or tier 3. On the surface, this might not seem that different from rolling a twenty-sided die and having two outcomes—success or failure. But we've run the math. A lot. A [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +1 or [penalty](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of −2 is significant in *Draw Steel*, much more so than in a typical d20 fantasy game. That means you should feel pretty good attempting most [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll)—the rolls you make to determine success both in and out of combat—if you have a decent [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to add to those rolls. And if you have a specific skill that applies to a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made as a [test](scc.v1:mcdm.heroes.v1/rule.test/test) outside of combat, you'll do even better.
+- **Smaller [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) and [penalties](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).** *Draw Steel* is built around the roll of two ten-sided dice to produce three possible outcomes—tier 1, tier 2, or tier 3. On the surface, this might not seem that different from rolling a twenty-sided die and having two outcomes—success or failure. But we've run the math. A lot. A [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +1 or [penalty](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of −2 is significant in *Draw Steel*, much more so than in a typical d20 fantasy game. That means you should feel pretty good attempting most [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll)—the rolls you make to determine success both in and out of combat—if you have a decent [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to add to those rolls. And if you have a specific skill that applies to a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made as a [test](scc.v1:mcdm.heroes.v1/rule.test/test) outside of combat, you'll do even better.
 - **Abilities automatically deal damage.** When you use an ability—one of the unique combat features that defines your character—you can still have a bad [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn)! A tier 1 outcome with minimal damage and effects is the worst outcome you can obtain with an ability. It's not awesome. But you're still always making progress. The question is: Who's making progress faster? You or the monsters? Since there's no, "I miss, who's next?" in this game, fights typically last 3 or fewer rounds. A fight that lasts 5 rounds is a *long* fight. Because everyone's always doing damage!
 - **You don't need to rest all the time.** Most d20 fantasy games are games of attrition. Your spell slots and other features dwindle as the adventuring day goes on. In *Draw Steel*, you need to rest to regain your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries)—the stats that determine how robust you are in combat. But all characters earn the capability to use their magic and other awesome abilities as they adventure, encouraging you to press on heroically.
 - **Our game has a lot of skills.** Your character can make use of a long list of skills, but we don't expect you to memorize that list. We get into why the [Tests](scc.v1:mcdm.heroes.v1/chapter/tests) chapter features so many skills, but the short version is that we think having a lot of skills allows you to create more distinct and specialized heroes, which supports the sort of gameplay we want to see in *Draw Steel*. And skills in the game aren't tied to [characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic). If you're trying to lose someone in a crowd, you can use [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)—the [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) that represents your character's force of personality—to try to hide! Why not?
@@ -468,7 +468,7 @@ Whenever you see a rule or game term in the glossary index underlined in cross-r
 
 **[Ride](scc.v1:mcdm.heroes.v1/feature.common.move-actions/ride) Move Action:** A move action that allows a rider on a mount to move the mount up to the mount's [speed](scc.v1:mcdm.heroes.v1/rule.character/speed), taking the rider with them.
 
-**[Rolled Damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage):** Variable damage determined by the outcome of an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll). Effects that grant [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es to rolled damage have no effect on damage that is dealt without an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll).
+**[Rolled Damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage):** Variable damage determined by the outcome of an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll). Effects that grant [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to rolled damage have no effect on damage that is dealt without an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll).
 
 **[Sage](scc.v1:mcdm.heroes.v1/career/sage):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [research projects](scc.v1:mcdm.heroes.v1/rule.downtime/research-project) for a hero.
 
@@ -775,7 +775,7 @@ Though it might sound as if the math with bonuses and penalties can get confusin
 
 #### Automatic Tier Outcomes
 
-Effects in the game sometimes allow a creature to obtain an automatic tier 1, 2, or 3 outcome on a power roll. Such effects supersede any [edges](scc.v1:mcdm.heroes.v1/rule.dice/edge), [banes](scc.v1:mcdm.heroes.v1/rule.dice/bane), [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es, or [penalties](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) that might affect the roll. If you obtain an automatic [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) and the power roll would have an additional effect if you get a specific roll, such as scoring a [critical hit](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) in combat, you can still make the roll to determine if you obtain the additional effect in addition to the automatic outcome.
+Effects in the game sometimes allow a creature to obtain an automatic tier 1, 2, or 3 outcome on a power roll. Such effects supersede any [edges](scc.v1:mcdm.heroes.v1/rule.dice/edge), [banes](scc.v1:mcdm.heroes.v1/rule.dice/bane), [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), or [penalties](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) that might affect the roll. If you obtain an automatic [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) and the power roll would have an additional effect if you get a specific roll, such as scoring a [critical hit](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) in combat, you can still make the roll to determine if you obtain the additional effect in addition to the automatic outcome.
 
 If you are under multiple effects that each grant you a different automatic outcome, those effects cancel each other out and all automatic outcomes are ignored. If multiple effects grant you the same automatic outcome, you obtain that outcome.
 
@@ -1161,7 +1161,7 @@ Choose your hero's class. This choice has the biggest impact on how your hero in
 
 #### 6. Kit
 
-Your class might grant your hero a kit that helps define your approach to martial combat. The kit you choose provides you with equipment and a fighting style that grants a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability), as well as [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es to one or more of your game statistics. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for more information.
+Your class might grant your hero a kit that helps define your approach to martial combat. The kit you choose provides you with equipment and a fighting style that grants a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability), as well as [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to one or more of your game statistics. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for more information.
 
 #### 7. Add Free Strikes
 
@@ -3501,7 +3501,7 @@ A hero with a [martial](scc.v1:mcdm.heroes.v1/culture/martial) upbringing was ra
 <!-- @type: culture | @id: noble -->
 ##### Noble
 
-Your hero grew up among leaders who rule over others and play the games of politics to maintain power. Many families are [noble](scc.v1:mcdm.heroes.v1/culture/noble)s by birthright, but some cultures have [noble](scc.v1:mcdm.heroes.v1/culture/noble) titles earned through deeds or popularity. Whatever the case, heroes with this background understand why the whispered words in the right ear can sometimes be more powerful than any army.
+Your hero grew up among leaders who rule over others and play the games of politics to maintain power. Many families are [nobles](scc.v1:mcdm.heroes.v1/culture/noble) by birthright, but some cultures have [noble](scc.v1:mcdm.heroes.v1/culture/noble) titles earned through deeds or popularity. Whatever the case, heroes with this background understand why the whispered words in the right ear can sometimes be more powerful than any army.
 
 **Skill Options:** One skill from the [interpersonal skill group](scc.v1:mcdm.heroes.v1/skill.group/interpersonal). (*Quick Build:* [Lead](scc.v1:mcdm.heroes.v1/skill.interpersonal/lead).)
 
@@ -3899,7 +3899,7 @@ You gain the following career benefits:
 | 3  | **Cursed:** While tilling your fields, you found something in the dirt. Perhaps it was a chipped and dented weapon, a piece of ancient jewelry, or something altogether unique. Excited by your find, you showed it to a loved one, but when they touched it, something happened. You now know it was a curse conveyed by the item, though you don't know why it affected them and not you. You left your old life in search of answers. |
 | 4  | **Hard Times:** Your farm had always been prosperous, until the last few years. Changes in the weather caused smaller yields until you could no longer pay your tithe to the local noble. Her soldiers took what items of value they found, including a precious family heirloom. You left the struggling farm behind to find a better life. |
 | 5  | **Razed:** Your animals were killed, your crops and home set ablaze. The culprits might have been wandering bandits, raiders from a nearby kingdom, or hired thugs sent by a rival farm. Whoever they were, they left you with nothing. You couldn't face the thought of starting again from scratch, so you took up a life of heroism to protect others from such villainy. |
-| 6  | **Stolen:** Your family bred horses—beautiful creatures that few could rival on the track and in the jousting lists. When a local noble arrived with an offer to buy your prized stallion, your father refused. The noble struck him down where he stood and stole the horse. Without that stallion, the [renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed bloodline would end. You intend to get them back—and get revenge. |
+| 6  | **Stolen:** Your family bred horses—beautiful creatures that few could rival on the track and in the jousting lists. When a local noble arrived with an offer to buy your prized stallion, your father refused. The noble struck him down where he stood and stole the horse. Without that stallion, the renowned bloodline would end. You intend to get them back—and get revenge. |
 
 <!-- @type: career -->
 #### Gladiator
@@ -4197,7 +4197,7 @@ Your class provides you with many of your features, most of your abilities—you
 
 **[Censor](scc.v1:mcdm.heroes.v1/class/censor):** A [censor](scc.v1:mcdm.heroes.v1/class/censor) is a trained warrior devoted to a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) or god. They hunt down the forces of evil using [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapons and magic granted to them by their divine patron, specializing in confronting the wicked and locking down single enemies during combat.
 
-**[Conduit](scc.v1:mcdm.heroes.v1/class/conduit):** A [conduit](scc.v1:mcdm.heroes.v1/class/conduit) is the devoted priest of a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) or god. They wield divine magic that smites enemies with holy energy and supports their allies, and are [renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed for their healing abilities.
+**[Conduit](scc.v1:mcdm.heroes.v1/class/conduit):** A [conduit](scc.v1:mcdm.heroes.v1/class/conduit) is the devoted priest of a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) or god. They wield divine magic that smites enemies with holy energy and supports their allies, and are renowned for their healing abilities.
 
 **[Elementalist](scc.v1:mcdm.heroes.v1/class/elementalist):** An [elementalist](scc.v1:mcdm.heroes.v1/class/elementalist) studies the elemental forces of the timescape and controls earth, fire, the void, and more with magic. Many of their abilities cover wide areas of the battlefield, and they have a versatile array of tricks that allow them to both control combat and manipulate the environment around them when the fight is done.
 
@@ -5819,7 +5819,7 @@ You can maintain bonds with up to three willing creatures using your [Invocation
 > |-------------------|--------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**  | **🎯 Self and each ally** |
 > 
-> **Effect:** Each target is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.censor.level-4/invocation-of-the-heart) feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
+> **Effect:** Each target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.censor.level-4/invocation-of-the-heart) feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
 
 <!-- @type: feature | @subclass: creation -->
 ##### Divine Quartermaster
@@ -6774,8 +6774,8 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 > 
-> - **≤11:** 3 + I holy damage; A < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** 6 + I holy damage; A < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** 3 + I holy damage; A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** 6 + I holy damage; A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **17+:** 9 + I holy damage; A < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
 
 <!-- @type: ability | @cost: 3 Piety -->
@@ -7577,7 +7577,7 @@ You can maintain bonds with up to three willing creatures using your Invocation 
 > |--------------------|--------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Self and each ally** |
 > 
-> **Effect:** Each target is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your Invocation of the Heart feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
+> **Effect:** Each target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your Invocation of the Heart feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
 
 <!-- @type: feature | @subclass: creation -->
 ##### Divine Quartermaster
@@ -8244,7 +8244,7 @@ Your [elemental specialization](scc.v1:mcdm.heroes.v1/feature.elementalist.level
 > |--------------------------|------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**         | **🎯 Self or one ally** |
 > 
-> **Trigger:** The target [force move](scc.v1:mcdm.heroes.v1/movement/forced-movement)s a creature or object. 
+> **Trigger:** The target [force moves](scc.v1:mcdm.heroes.v1/movement/forced-movement) a creature or object. 
 > 
 > **Effect:** The [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) gains a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) equal to your [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) score.
 > 
@@ -8546,7 +8546,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > 
 > - **≤11:** 3 damage
 > - **12-16:** 5 damage
-> - **17+:** 8 damage; M < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 8 damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > 
 > **Effect:** You must be touching the ground to use this ability. Additionally, you can choose a square of ground in the area that is unoccupied or is occupied by you or any ally. A pillar of earth rises out of the ground in that square, with a height in squares up to your [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) score. The pillar can't collide with any creatures or objects, nor can it force creatures raised by it to collide with other creatures or objects.
 
@@ -8706,9 +8706,9 @@ You have the following ability.
 > |-------------------------|---------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**        | **🎯 Special** |
 > 
-> **Effect:** You open two [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1 portals in unoccupied spaces within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance), which last until you move beyond [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) from any portal, end the effect as a maneuver, or are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying). Each portal must be placed at a height of no more than 1 square above the ground. When you or any ally touch a portal, that creature can choose to be instantly [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to an unoccupied space of their choice [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the other portal. If an enemy is force moved into a portal, their [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) ends and they emerge from the other portal in an unoccupied space chosen by the creature who force moved them.
+> **Effect:** You open two [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1 portals in unoccupied spaces within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance), which last until you move beyond [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) from any portal, end the effect as a maneuver, or are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying). Each portal must be placed at a height of no more than 1 square above the ground. When you or any ally touch a portal, that creature can choose to be instantly [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to an unoccupied space of their choice [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the other portal. If an enemy is force moved into a portal, their [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) ends and they emerge from the other portal in an unoccupied space chosen by the creature who force moved them.
 > 
-> At the start of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while the portals are active, you can open a new portal connected to the others. If three or more portals are present, you and your allies choose which portal to emerge from when entering a portal, and a creature who [force move](scc.v1:mcdm.heroes.v1/movement/forced-movement)s an enemy into a portal chooses that enemy's destination portal.
+> At the start of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while the portals are active, you can open a new portal connected to the others. If three or more portals are present, you and your allies choose which portal to emerge from when entering a portal, and a creature who [force moves](scc.v1:mcdm.heroes.v1/movement/forced-movement) an enemy into a portal chooses that enemy's destination portal.
 
 <!-- @type: feature -->
 #### New 5-Essence Ability
@@ -8758,7 +8758,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |-------------------------------|------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**              | **🎯 Self or one ally** |
 > 
-> **Effect:** The target is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to another space within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). Make a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) that affects each enemy [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target's new space.
+> **Effect:** The target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to another space within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). Make a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) that affects each enemy [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target's new space.
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason):**
 > 
@@ -9170,7 +9170,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > - **12-16:** You [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the target up to 6 squares.
 > - **17+:** You [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the target up to 8 squares.
 > 
-> **Effect:** If the target is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to a space where they would fall, they immediately do so, treating the fall as if their [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score were 0. The target takes fire damage from the fall, and each enemy within 3 squares of where they land takes the same amount of fire damage. The ground within 3 squares of where the target lands is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain).
+> **Effect:** If the target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to a space where they would fall, they immediately do so, treating the fall as if their [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score were 0. The target takes fire damage from the fall, and each enemy within 3 squares of where they land takes the same amount of fire damage. The ground within 3 squares of where the target lands is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain).
 
 <!-- @type: ability | @cost: 9 Essence -->
 > ###### The Wode Remembers and Returns (9 Essence)
@@ -9369,9 +9369,9 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason):**
 > 
-> - **≤11:** M < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** M < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** M < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > 
 > **Effect:** You create a fissure in the ground [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you that is a 10 x 2 line and 6 squares deep. Each creature in the area who [is prone](scc.v1:mcdm.heroes.v1/condition/prone) and [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or smaller falls in. Other creatures can enter the fissure or can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) to the nearest unoccupied space of their choice outside it.
 
@@ -10838,7 +10838,7 @@ You wear no armor and wield only your unarmed [strikes](scc.v1:mcdm.heroes.v1/ru
 <!-- @type: feature -->
 ##### Kit Bonuses
 
-These [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es apply in your true form, your [animal form](scc.v1:mcdm.heroes.v1/complication/animal-form), and your hybrid form. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for information on [kit bonuses](scc.v1:mcdm.heroes.v1/feature.fury.boren/kit-bonuses).
+These [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) apply in your true form, your [animal form](scc.v1:mcdm.heroes.v1/complication/animal-form), and your hybrid form. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for information on [kit bonuses](scc.v1:mcdm.heroes.v1/feature.fury.boren/kit-bonuses).
 
 ##### Signature Ability
 
@@ -11096,9 +11096,9 @@ Your primordial [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) is 
 
 **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
-- **≤11:** 4 + M damage; A < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **12-16:** 7 + M damage; A < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **17+:** 9 + M damage; A < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **≤11:** 4 + M damage; A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **12-16:** 7 + M damage; A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **17+:** 9 + M damage; A < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
 <!-- @type: feature -->
 ##### Growing Ferocity
@@ -11454,7 +11454,7 @@ Choose two [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-abi
 > - **12-16:** 6 + A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 4
 > - **17+:** 8 + A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 6
 >
-> **Effect:** Before the [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) is resolved, you [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the target to a square [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you and opposite the one they started in. If the target can't be [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed this way, you can't [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) them.
+> **Effect:** Before the [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) is resolved, you [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) the target to a square [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you and opposite the one they started in. If the target can't be [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) this way, you can't [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) them.
 
 <!-- @type: ability | @subtype: signature -->
 > ###### Pressure Points
@@ -12055,7 +12055,7 @@ Choose one of the following abilities.
 > - **12-16:** Vertical [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) 7
 > - **17+:** Vertical [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) 9
 >
-> **Effect:** This movement ignores [stability](scc.v1:mcdm.heroes.v1/rule.character/stability). If you [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) into another creature, you resolve damage to both of you as if your [force move](scc.v1:mcdm.heroes.v1/movement/forced-movement)ment had ended, but you keep moving through that creature's space.
+> **Effect:** This movement ignores [stability](scc.v1:mcdm.heroes.v1/rule.character/stability). If you [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) into another creature, you resolve damage to both of you as if your [force movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) had ended, but you keep moving through that creature's space.
 
 <!-- @type: ability | @cost: 9 Discipline | @subclass: metakinetic -->
 > ###### Iron Body (9 Discipline)
@@ -12670,7 +12670,7 @@ Choose one [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-abili
 >
 > - **≤11:** 3 + A damage
 > - **12-16:** 5 + A damage
-> - **17+:** 8 + A damage; I < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 8 + A damage; I < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 >
 > **Effect:** One ally within 5 squares of the target gains 1 [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge).
 
@@ -12911,7 +12911,7 @@ Choose one of the following abilities.
 <!-- @type: ability | @cost: 5 Insight | @subclass: black-ash -->
 > ###### In a Puff of Ash (5 Insight)
 >
-> *You enchant a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) with your [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ation magic.*
+> *You enchant a [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) with your [teleportation](scc.v1:mcdm.heroes.v1/movement/teleport) magic.*
 >
 > | **Magic, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** |     **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |------------------------------------------|--------------------:|
@@ -13172,7 +13172,7 @@ If the creature is the same [size](scc.v1:mcdm.heroes.v1/rule.character/size) as
 
 Whenever you reduce a non-minion creature to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), you can immediately use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to use your [Black Ash Teleport](scc.v1:mcdm.heroes.v1/feature.ability.shadow.level-1/black-ash-teleport) ability.
 
-Additionally, you can now bring an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) willing creature along with you whenever you use a shadow ability to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport). The creature appears in an unoccupied space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the space into which you [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed. If no such space exists, they can't [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) with you.
+Additionally, you can now bring an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) willing creature along with you whenever you use a shadow ability to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport). The creature appears in an unoccupied space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the space into which you [teleported](scc.v1:mcdm.heroes.v1/movement/teleport). If no such space exists, they can't [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) with you.
 
 <!-- @type: feature | @subclass: caustic-alchemy -->
 ##### Volatile Reagents
@@ -13887,7 +13887,7 @@ Your [tactical doctrine](scc.v1:mcdm.heroes.v1/feature.tactician.level-1/tactica
 
 You have drilled with a broad array of arms and armor, and have developed techniques to optimize their use. You can use and gain the benefits of two kits, including both their [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability). Whenever you would choose or change one kit, you can choose or change your second kit as well. See Chapter 6: [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) for more information. (*Quick Build:* [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-armor), Sniper.)
 
-If both kits grant you the same benefit, you take one or the other and can't change your choice until you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite). (This usually means taking the higher of two [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es.)
+If both kits grant you the same benefit, you take one or the other and can't change your choice until you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite). (This usually means taking the higher of two [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).)
 
 For example, if you take the [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-armor) and [Sniper](scc.v1:mcdm.heroes.v1/kit/sniper) kits, you gain the following benefits overall:
 
@@ -13900,7 +13900,7 @@ For example, if you take the [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-a
 - Disengage [Bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties): +1
 - You can use the [Patient Shot](scc.v1:mcdm.heroes.v1/feature.ability.sniper/patient-shot) and [Protective Attack](scc.v1:mcdm.heroes.v1/feature.ability.shining-armor/protective-attack) [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability).
 
-Kit [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) have their kit's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es already applied, which might require you to adjust the [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es of the [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) you gain from a kit. For example, you might take the [Martial Artist](scc.v1:mcdm.heroes.v1/kit/martial-artist) kit, which gives a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +2/+2/+2, and the Mountain kit, which gives a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +0/+0/+4. If you choose to use the Mountain kit's damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), then the [Battle Grace](scc.v1:mcdm.heroes.v1/feature.ability.martial-artist/battle-grace) [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) from the [Martial Artist](scc.v1:mcdm.heroes.v1/kit/martial-artist) kit loses the +2/+2/+2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) from that kit, reducing its usual 5/8/11 damage for its tier 1, tier 2, and tier 3 outcomes to 3/6/9. It then gains the +0/+0/+4 of the Mountain kit to deal 3/6/13 damage.
+Kit [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) have their kit's [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) already applied, which might require you to adjust the [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of the [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) you gain from a kit. For example, you might take the [Martial Artist](scc.v1:mcdm.heroes.v1/kit/martial-artist) kit, which gives a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +2/+2/+2, and the Mountain kit, which gives a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +0/+0/+4. If you choose to use the Mountain kit's damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), then the [Battle Grace](scc.v1:mcdm.heroes.v1/feature.ability.martial-artist/battle-grace) [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) from the [Martial Artist](scc.v1:mcdm.heroes.v1/kit/martial-artist) kit loses the +2/+2/+2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) from that kit, reducing its usual 5/8/11 damage for its tier 1, tier 2, and tier 3 outcomes to 3/6/9. It then gains the +0/+0/+4 of the Mountain kit to deal 3/6/13 damage.
 
 <!-- @type: feature -->
 #### Mark
@@ -14721,7 +14721,7 @@ Choose one of the following abilities.
 <!-- @type: ability | @cost: 11 Focus | @id: squad-hit-and-run | @subclass: insurgent -->
 > ###### Squad! Hit and Run! (11 Focus)
 >
-> *I had to pry this secret from the [shadow college](scc.v1:mcdm.heroes.v1/feature.shadow.level-1/shadow-college)s.*
+> *I had to pry this secret from the [shadow colleges](scc.v1:mcdm.heroes.v1/feature.shadow.level-1/shadow-college).*
 >
 > | **[Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged)**       |            **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |------------------|---------------------------:|
@@ -14911,7 +14911,7 @@ As a 1st-level [talent](scc.v1:mcdm.heroes.v1/class/talent), you gain the follow
 <!-- @type: feature -->
 #### Talent Tradition
 
-Psionic abilities are grouped into categories according to their effects, with each category comprising one of many [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition)s:
+Psionic abilities are grouped into categories according to their effects, with each category comprising one of many [talent traditions](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition):
 
 - **Animapathy** abilities allow you to manipulate, meld, and exchange the souls of living things.
 - **Chronopathy** abilities allow you to view future and past events, and to manipulate time to aid allies and hinder foes.
@@ -14922,7 +14922,7 @@ Psionic abilities are grouped into categories according to their effects, with e
 - **Telekinesis** abilities allow you to physically manipulate creatures and objects.
 - **Telepathy** abilities allow you to communicate with, read, and influence the minds of other creatures.
 
-You choose a [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) from the following options: chronopathy, telekinesis, or telepathy. Your [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) is your [subclass](scc.v1:mcdm.heroes.v1/rule.general/subclass), and your choice of tradition determines many of the features you'll gain as you gain new levels. (Other [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition)s will be featured in future products.) (*Quick Build:* Telekinesis.)
+You choose a [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) from the following options: chronopathy, telekinesis, or telepathy. Your [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) is your [subclass](scc.v1:mcdm.heroes.v1/rule.general/subclass), and your choice of tradition determines many of the features you'll gain as you gain new levels. (Other [talent traditions](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) will be featured in future products.) (*Quick Build:* Telekinesis.)
 
 <!-- @type: feature -->
 #### Clarity and Strain
@@ -15160,7 +15160,7 @@ You have the following ability.
 <!-- @type: feature -->
 #### Talent Abilities
 
-You manifest a variety of psionic powers that let you impact the environment, bolster your allies, and empower yourself. You can choose abilities across different [talent tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition)s or focus on abilities tied to your chosen tradition to dedicate yourself to its power.
+You manifest a variety of psionic powers that let you impact the environment, bolster your allies, and empower yourself. You can choose abilities across different [talent traditions](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition) or focus on abilities tied to your chosen tradition to dedicate yourself to its power.
 
 ##### Signature Abilities
 
@@ -15285,9 +15285,9 @@ Choose two [signature abilities](scc.v1:mcdm.heroes.v1/rule.combat/signature-abi
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason):**
 > 
-> - **≤11:** 2 + R damage; M < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** 4 + R damage; M < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 6 + R damage; M < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** 2 + R damage; M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** 4 + R damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 6 + R damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > 
 > **Effect:** When targeting an object with a solid reflective surface or a creature carrying or wearing such an object (such as a mirror, an unpainted metal shield, or shiny metal plate armor), you can target one additional creature or object within 3 squares of the first target.
 > 
@@ -15555,8 +15555,8 @@ Choose one of the following abilities.
 >
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason):**
 >
-> - **≤11:** 6 + R damage; M < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** 10 + R damage; M < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** 6 + R damage; M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** 10 + R damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **17+:** 14 + R damage; M < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
 >
 > **Strained:** You take half the damage the target takes.
@@ -16133,7 +16133,7 @@ You have the following ability.
 >
 > **Trigger:** The target takes damage.
 >
-> **Effect:** The target is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed to an unoccupied space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you, taking no damage and suffering no additional effects if this movement would get them out of harm's way.
+> **Effect:** The target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to an unoccupied space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you, taking no damage and suffering no additional effects if this movement would get them out of harm's way.
 >
 > **Strained:** You can't target yourself, and you take the damage and any additional effects instead of the target.
 
@@ -16584,7 +16584,7 @@ You have the following performance ability, which is usable with your [Routines]
 > |------------------------------|---------------------------------:|
 > | **📏 2 [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura)**                | **🎯 Each creature in the area** |
 >
-> **Effect:** At the end of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while this performance is active, you can choose up to a number of targets equal to your [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) score and [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) those targets to unoccupied spaces in the area. A target can't be [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed in a way that would harm them (such as over a cliff), leave them [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), or result in them suffering a [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) or other negative effect.
+> **Effect:** At the end of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) while this performance is active, you can choose up to a number of targets equal to your [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) score and [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) those targets to unoccupied spaces in the area. A target can't be [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) in a way that would harm them (such as over a cliff), leave them [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), or result in them suffering a [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) or other negative effect.
 
 <!-- @type: feature | @subclass: auteur -->
 ##### Dramatic Monologue
@@ -16887,8 +16887,8 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 >
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence):**
 >
-> - **≤11:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **17+:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn))
 
 ###### 5-Drama Ability
@@ -16930,7 +16930,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |-----------------|--------------------------------------:|
 > | **📏 3 [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst)**  | **🎯 Self and each ally in the area** |
 >
-> **Effect:** Each target can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares. Any [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed target who was [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) is no longer [slowed](scc.v1:mcdm.heroes.v1/condition/slowed).
+> **Effect:** Each target can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares. Any [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) target who was [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) is no longer [slowed](scc.v1:mcdm.heroes.v1/condition/slowed).
 
 <!-- @type: ability | @cost: 5 Drama -->
 > ###### Method Acting (5 Drama)
@@ -17288,7 +17288,7 @@ Choose one of the following features.
 <!-- @type: feature | @subclass: auteur -->
 ###### Fix It in Post
 
-Once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to change one [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) affecting a creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [Dramatic Monologue](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/dramatic-monologue) ability. Choose one of the following [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) on the target: [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding), [frightened](scc.v1:mcdm.heroes.v1/condition/frightened)[, prone](scc.v1:mcdm.heroes.v1/condition/prone), [slowed](scc.v1:mcdm.heroes.v1/condition/slowed), or [taunted](scc.v1:mcdm.heroes.v1/condition/taunted). You change that [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) to another of those [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), maintaining the duration and origin of the original [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). A target who is no longer prone can stand up.
+Once on each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to change one [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) affecting a creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [Dramatic Monologue](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/dramatic-monologue) ability. Choose one of the following [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) on the target: [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding), [frightened](scc.v1:mcdm.heroes.v1/condition/frightened), [prone](scc.v1:mcdm.heroes.v1/condition/prone), [slowed](scc.v1:mcdm.heroes.v1/condition/slowed), or [taunted](scc.v1:mcdm.heroes.v1/condition/taunted). You change that [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) to another of those [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), maintaining the duration and origin of the original [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). A target who is no longer prone can stand up.
 
 ###### Take Two!
 
@@ -17463,7 +17463,7 @@ Choose one of the following abilities.
 > |-----------------|-----------------------------:|
 > | **📏 5 [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst)**  | **🎯 Each ally in the area** |
 >
-> **Effect:** Until the end of the encounter, each target gains the [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), weapon [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), disengage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), and [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of your currently equipped kit in addition to their own kit's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es.
+> **Effect:** Until the end of the encounter, each target gains the [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), weapon [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), disengage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), and [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of your currently equipped kit in addition to their own kit's [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).
 
 ##### 6th-Level Duelist Abilities
 
@@ -17512,9 +17512,9 @@ Choose one of the following abilities.
 >
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence):**
 >
-> - **≤11:** 7 sonic damage; P < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **12-16:** 10 sonic damage; P < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 13 sonic damage; P < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **≤11:** 7 sonic damage; P < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **12-16:** 10 sonic damage; P < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 13 sonic damage; P < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
 <!-- @type: ability | @cost: 9 Drama | @subclass: virtuoso -->
 > ###### Legendary Drum Fill (9 Drama)
@@ -17630,7 +17630,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |-------------|-------------:|
 > | **📏 Self** |  **🎯 Self** |
 >
-> **Effect:** Until the end of the encounter, whenever you reduce a creature to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) using an ability, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) an ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of that ability into the creature's space in a plume of rose petals. You or the [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed ally can then make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
+> **Effect:** Until the end of the encounter, whenever you reduce a creature to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) using an ability, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) an ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of that ability into the creature's space in a plume of rose petals. You or the [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) ally can then make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
 
 <!-- @type: ability | @cost: 11 Drama -->
 > ###### Power Ballad (11 Drama)
@@ -17855,7 +17855,7 @@ Each kit's equipment entry details the armor and weapons the kit provides. It's 
 
 The description of equipment in your kit is limited to broad categories, leaving you free to decide the specifics that best align with your vision of your character. For instance, the [Guisarmier](scc.v1:mcdm.heroes.v1/kit/guisarmier) kit provides medium armor and a polearm. One player using this kit could wear heavy layers of hide and wield a longspear, while another might wear a shining breastplate and carry a halberd into battle.
 
-You can wear armor and wield weapons that aren't part of your kit, but if you do, you don't get your kit's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es.
+You can wear armor and wield weapons that aren't part of your kit, but if you do, you don't get your kit's [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).
 
 > **Customizing Equipment Appearances**
 >
@@ -17925,7 +17925,7 @@ Whip weapons include the standard whip, spiked chains, flails, and any similarly
 
 #### Kits and Treasures
 
-When you find a [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) treasure such as a magic sword, you can use the item as long as it's in one of your kit's equipment categories. A Blade of Quintessence is a medium weapon, so you can use it with the [Ranger](scc.v1:mcdm.heroes.v1/kit/ranger) or [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-armor) kits. However, you can't use it with the [Cloak and Dagger](scc.v1:mcdm.heroes.v1/kit/cloak-and-dagger) or [Stick and Robe](scc.v1:mcdm.heroes.v1/kit/stick-and-robe) kits because those kits don't include medium weapons, meaning you haven't done the necessary preparations to use the weapon effectively. You can still swing a Blade of Quintessence around as an improvised weapon, but you don't get any of its [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es or benefits.
+When you find a [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) treasure such as a magic sword, you can use the item as long as it's in one of your kit's equipment categories. A Blade of Quintessence is a medium weapon, so you can use it with the [Ranger](scc.v1:mcdm.heroes.v1/kit/ranger) or [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-armor) kits. However, you can't use it with the [Cloak and Dagger](scc.v1:mcdm.heroes.v1/kit/cloak-and-dagger) or [Stick and Robe](scc.v1:mcdm.heroes.v1/kit/stick-and-robe) kits because those kits don't include medium weapons, meaning you haven't done the necessary preparations to use the weapon effectively. You can still swing a Blade of Quintessence around as an improvised weapon, but you don't get any of its [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) or benefits.
 
 If you find a piece of equipment you really want to use that isn't part of your kit, you can always change your kit as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
 
@@ -17951,7 +17951,7 @@ Kits can grant you a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalti
 
 ##### Bonuses Across Tiers
 
-Kit damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es increase based on the [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) of the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) for a weapon ability, and are presented as "+X/+Y/+Z." The X [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 1 outcome, the Y [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 2 outcome, and the Z [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 3 outcome.
+Kit damage [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) increase based on the [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) of the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) for a weapon ability, and are presented as "+X/+Y/+Z." The X [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 1 outcome, the Y [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 2 outcome, and the Z [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) is added to a tier 3 outcome.
 
 For example, the [Shining Armor](scc.v1:mcdm.heroes.v1/kit/shining-armor) kit has a +2/+2/+2 [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), increasing the damage of [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon abilities across all [tier outcomes](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome). The [Sniper](scc.v1:mcdm.heroes.v1/kit/sniper) kit has a +0/+0/+4 [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), having no effect on a tier 1 or tier 2 outcome on an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll), but increasing the damage of tier 3 outcomes by +4 for your [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon abilities.
 
@@ -17967,19 +17967,19 @@ A kit that has a disengage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-p
 
 ### Kit Signature Ability
 
-Each kit grants a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability), **whose [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and damage already includes the kit's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es**. For instance, the [Guisarmier](scc.v1:mcdm.heroes.v1/kit/guisarmier) kit's Forward Thrust, Backward Smash ability has a [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 2 and deals 4, 7, or 9 damage depending on the [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome), with that [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and damage including the [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es from the kit.
+Each kit grants a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability), **whose [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and damage already includes the kit's [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)**. For instance, the [Guisarmier](scc.v1:mcdm.heroes.v1/kit/guisarmier) kit's Forward Thrust, Backward Smash ability has a [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 2 and deals 4, 7, or 9 damage depending on the [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome), with that [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and damage including the [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) from the kit.
 
 For details on the ability format, see Abilities in Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes).
 
 ### Kits A to Z
 
-This section details each kit, whose [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es and benefits are summarized in the Kits table.
+This section details each kit, whose [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) and benefits are summarized in the Kits table.
 
 > **Improvised Weapons**
 >
 > Improvised weapons include rocks, bottles, plates, furniture, and anything else you pick up that can be bashed, hurled, or stabbed into an enemy. As well, any weapons that aren't part of your kit count as improvised weapons for you. If you're not using a kit with unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike), then your feet and fists are improvised weapons. If you're not using any kit and pick up a sword to use as part of a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike), the sword counts as an improvised weapon.
 >
-> Improvised weapons can be used with weapon abilities you gain from your class. For instance, many [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee)-focused heroes choose a kit that maximizes their [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) capabilities, then make [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) [free strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) with improvised weapons. However, you can't use improvised weapons with weapon abilities gained from your kit, and you add no special [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es from your kit to a weapon ability used with an improvised weapon.
+> Improvised weapons can be used with weapon abilities you gain from your class. For instance, many [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee)-focused heroes choose a kit that maximizes their [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) capabilities, then make [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) [free strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) with improvised weapons. However, you can't use improvised weapons with weapon abilities gained from your kit, and you add no special [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) from your kit to a weapon ability used with an improvised weapon.
 
 <!-- @type: kit | @id: arcane-archer -->
 #### Arcane Archer
@@ -18366,7 +18366,7 @@ You wear light armor and wield a shield and a light weapon.
 <!-- @type: kit | @id: ranger -->
 #### Ranger
 
-The [Ranger](scc.v1:mcdm.heroes.v1/kit/ranger) kit outfits you with medium armor and weapons for every challenge, letting you easily switch between [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) and [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) combat. This kit provides a good balance of [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es to defense and offense to create a hero who is a jack-of-all-trades.
+The [Ranger](scc.v1:mcdm.heroes.v1/kit/ranger) kit outfits you with medium armor and weapons for every challenge, letting you easily switch between [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) and [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) combat. This kit provides a good balance of [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to defense and offense to create a hero who is a jack-of-all-trades.
 
 ##### Equipment
 
@@ -18701,7 +18701,7 @@ You wear medium armor and wield a shield and a medium weapon.
 
 - **≤11:** 4 + M or A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 1
 - **12-16:** 7 + M or A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 2
-- **17+:** 9 + M or A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 3; M < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **17+:** 9 + M or A damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 3; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
 <!-- @type: kit | @id: warrior-priest -->
 #### Warrior Priest
@@ -19463,7 +19463,7 @@ Ever since you were a kid, you've been obsessed with a certain topic. During you
 
 **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** None
 
-**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** A significant source of information on the topic of your obsession, such as a major library or a world-[renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed sage 
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** A significant source of information on the topic of your obsession, such as a major library or a world-renowned sage 
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason)
 
@@ -19694,7 +19694,7 @@ At the edge of the world, you were lost in a winter storm and [presumed dead](sc
 <!-- @type: complication -->
 #### Getting Too Old for This
 
-You were once a [renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed hero, but you've been living the last few years in blissful peace. Now you're coming out of retirement for one last hurrah. Your fighting skills might have atrophied to the point where you're no stronger than a wet-behind-the-ears novice adventurer, but you still remember some of your old tricks.
+You were once a renowned hero, but you've been living the last few years in blissful peace. Now you're coming out of retirement for one last hurrah. Your fighting skills might have atrophied to the point where you're no stronger than a wet-behind-the-ears novice adventurer, but you still remember some of your old tricks.
 
 **Benefit:** On your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you can choose a [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) that you would be able to learn if you were one level higher. Provided you meet the ability's other prerequisites and can spend any required [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource), you can use the ability. Once you use this benefit, you can't do so again until you earn 2 or more [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories).
 
@@ -20059,7 +20059,7 @@ In times of stress, you get headaches. Psionic energy builds up in your mind unt
 
 You were orphaned or lost in the wild, and a friendly animal pack (perhaps apes, bears, or wolves) took you in. Returning to so-called civilization was a shock, but you're now determined to learn all you can about your own kind.
 
-**Benefit:** You have the Handle Animals skill (from the [interpersonal skill group](scc.v1:mcdm.heroes.v1/skill.group/interpersonal)). Additionally, choose a type of animal related to the animals who helped you, such as wolf. You gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the Handle Animals skill when interacting with animals of this type. You can also communicate with animals of this type as if you shared a language, and animals of this type aren't initially hostile to you unless they're [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural)ly compelled to be.
+**Benefit:** You have the Handle Animals skill (from the [interpersonal skill group](scc.v1:mcdm.heroes.v1/skill.group/interpersonal)). Additionally, choose a type of animal related to the animals who helped you, such as wolf. You gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the Handle Animals skill when interacting with animals of this type. You can also communicate with animals of this type as if you shared a language, and animals of this type aren't initially hostile to you unless they're [supernaturally](scc.v1:mcdm.heroes.v1/rule.general/supernatural) compelled to be.
 
 **Drawback:** You don't have a culture (see Culture in Chapter 4: [Background](scc.v1:mcdm.heroes.v1/chapter/background)), though you can speak Caelian.
 
@@ -20603,7 +20603,7 @@ Except in certain scenarios (explored at [NPCs](scc.v1:mcdm.heroes.v1/rule.gener
 To quickly assess the difficulty of a task opposed by one or more creatures and the [test](scc.v1:mcdm.heroes.v1/rule.test/test) made to attempt it, the Director can use the following guidelines (though these are not hard and fast rules):
 
 - **Easy [Test](scc.v1:mcdm.heroes.v1/rule.test/test):** A [test](scc.v1:mcdm.heroes.v1/rule.test/test) is easy if only one creature opposes the hero, and that opposed creature would have a lower [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [test](scc.v1:mcdm.heroes.v1/rule.test/test) roll for the task than the hero does. If a hero with an [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score of 2 attempts to sneak by a guard with an [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score of 0, the [test](scc.v1:mcdm.heroes.v1/rule.test/test) is easy.
-- **Moderate [Test](scc.v1:mcdm.heroes.v1/rule.test/test):** A [test](scc.v1:mcdm.heroes.v1/rule.test/test) is moderate if multiple creatures oppose the hero and those creatures would have lower [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es to their [test](scc.v1:mcdm.heroes.v1/rule.test/test) rolls than the hero, or if only one creature opposes the hero and has the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) as the hero.
+- **Moderate [Test](scc.v1:mcdm.heroes.v1/rule.test/test):** A [test](scc.v1:mcdm.heroes.v1/rule.test/test) is moderate if multiple creatures oppose the hero and those creatures would have lower [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [test](scc.v1:mcdm.heroes.v1/rule.test/test) rolls than the hero, or if only one creature opposes the hero and has the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) as the hero.
 - **Hard [Test](scc.v1:mcdm.heroes.v1/rule.test/test):** A [test](scc.v1:mcdm.heroes.v1/rule.test/test) is hard if an opposed creature would have a higher [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [test](scc.v1:mcdm.heroes.v1/rule.test/test) roll than the hero, or if multiple creatures with the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) as the hero oppose the hero.
 
 The failure consequences of opposed tasks are some of the easiest to create on the fly. Fail to hide from someone, and they notice you. Fail to lie to someone, and they catch your duplicity. Fail to arm wrestle someone for a free ale, and you're picking up the tab. The consequence is that the opposition bests the hero.
@@ -21624,10 +21624,10 @@ While you climb or ride a creature, you gain an [edge](scc.v1:mcdm.heroes.v1/rul
 **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility):**
 
 - **≤11:** You fall off the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice, taking falling damage and landing [prone](scc.v1:mcdm.heroes.v1/condition/prone) as usual (see Falling below).
-- **12-16:** You slide down the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice and don't l[and prone](scc.v1:mcdm.heroes.v1/condition/prone).
+- **12-16:** You slide down the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice and don't land [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 - **17+:** You continue to hold on to the creature.
 
-If you are [knocked prone](scc.v1:mcdm.heroes.v1/condition/prone) while climbing or riding a creature, you fall and l[and prone](scc.v1:mcdm.heroes.v1/condition/prone) in an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice, taking damage as usual from the fall.
+If you are [knocked prone](scc.v1:mcdm.heroes.v1/condition/prone) while climbing or riding a creature, you fall and land [prone](scc.v1:mcdm.heroes.v1/condition/prone) in an [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice, taking damage as usual from the fall.
 
 <!-- @type: movement | @id: jump -->
 ##### Jump
@@ -21666,18 +21666,18 @@ When a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport), they move 
 
 - [Teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) or other effects that are triggered by a creature moving.
 - When a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport), they bypass any obstacles between the space they leave and their destination space.
-- A creature [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) themself must have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to their destination space. A creature [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) another creature must have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) from the space the [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed creature leaves and to their destination space.
+- A creature [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) themself must have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to their destination space. A creature [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) another creature must have [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) from the space the [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) creature leaves and to their destination space.
 - A [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) creature's destination space can't be occupied by another creature or object.
 - The effect that lets a creature [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) indicates how far they can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport). That [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) can be greater than the creature's [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).
 - If a creature can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) as part of their usual movement, they can use the [Advance](scc.v1:mcdm.heroes.v1/feature.common.move-actions/advance) move action to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) a number of squares up to their usual [speed](scc.v1:mcdm.heroes.v1/rule.character/speed), unmodified by [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) or effects.
-- If a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport) [while prone](scc.v1:mcdm.heroes.v1/condition/prone), they can be standing when they reach their destination space provided they are able to stand. If a prone creature is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed by another creature, it is up to that creature whether the [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed creature remains prone or stands if they are able.
+- If a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport) [while prone](scc.v1:mcdm.heroes.v1/condition/prone), they can be standing when they reach their destination space provided they are able to stand. If a prone creature is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) by another creature, it is up to that creature whether the [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) creature remains prone or stands if they are able.
 - If you [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) while affected by the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) or [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition), those [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) end for you.
 - When a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport), they must leave the space where they start and enter a new space. A creature can't [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to and from the same space.
 
 <!-- @type: rule | @group: health | @id: falling -->
 #### Falling
 
-When a creature falls 2 or more squares and lands on the ground, they take 2 damage for each square they fall (to a maximum of 50 damage) and l[and prone](scc.v1:mcdm.heroes.v1/condition/prone). A creature who falls can reduce the effective height of the fall by a number of squares equal to their [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score (to a minimum of 0). Falling into liquid that is 1 square or more deep reduces the effective height of a fall by 4 squares (to a minimum of 0).
+When a creature falls 2 or more squares and lands on the ground, they take 2 damage for each square they fall (to a maximum of 50 damage) and land [prone](scc.v1:mcdm.heroes.v1/condition/prone). A creature who falls can reduce the effective height of the fall by a number of squares equal to their [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score (to a minimum of 0). Falling into liquid that is 1 square or more deep reduces the effective height of a fall by 4 squares (to a minimum of 0).
 
 Falling is not [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), but being force moved downward is considered falling. Movement from falling doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) (see [Opportunity Attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) below).
 
@@ -21741,7 +21741,7 @@ When you force move a creature into another creature, the movement ends and both
 
 It's possible to move a creature or object of a larger [size](scc.v1:mcdm.heroes.v1/rule.character/size) into several creatures of a smaller [size](scc.v1:mcdm.heroes.v1/rule.character/size) at the same time. When this happens, the larger creature in the collision takes damage only once, not once for each smaller creature they slam into.
 
-If a creature is killed by damage from an ability or effect that also [force move](scc.v1:mcdm.heroes.v1/movement/forced-movement)s them, a second creature they are slammed into still takes damage unless the Director deems otherwise.
+If a creature is killed by damage from an ability or effect that also [force moves](scc.v1:mcdm.heroes.v1/movement/forced-movement) them, a second creature they are slammed into still takes damage unless the Director deems otherwise.
 
 You can [force move](scc.v1:mcdm.heroes.v1/movement/forced-movement) another creature into yourself with a pull or a slide.
 
@@ -22147,7 +22147,7 @@ A willing creature with the Mount role (see Creature Roles in *Draw Steel: Monst
 
 If a creature riding a mount is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement), they are knocked off the mount and must make a [test](scc.v1:mcdm.heroes.v1/rule.test/test) to determine how they land (see Climbing Other Creatures\). If a mount is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement), they carry any riders with them. Riders and mounts [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) separately.
 
-If your mount dies, they [fall prone](scc.v1:mcdm.heroes.v1/condition/prone), and you fall off them and l[and prone](scc.v1:mcdm.heroes.v1/condition/prone) in the nearest unoccupied space of your choice.
+If your mount dies, they [fall prone](scc.v1:mcdm.heroes.v1/condition/prone), and you fall off them and land [prone](scc.v1:mcdm.heroes.v1/condition/prone) in the nearest unoccupied space of your choice.
 
 <!-- @type: rule | @group: combat | @id: end-of-combat -->
 ### End of Combat
@@ -22463,7 +22463,7 @@ Arguments that appeal to the [vengeance](scc.v1:mcdm.heroes.v1/negotiation/venge
 
 A negotiation begins when the heroes ask something of an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) and the Director deems that the circumstances require a negotiation. Those circumstances always involve the heroes requiring assistance that could change the course of the adventure, and having the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) conflicted about working with them. Unlike combat, which can be thrust upon the heroes by violent allies or unexpected circumstances, the heroes must be the ones to willingly start a negotiation. Characters must want something from an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc). Otherwise they have no reason to negotiate!
 
-The Director can decide that an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) who has something the players want could show up at their door and ask if the heroes want to negotiate. But it's always okay for the characters to say, "Not [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest)ed," and refuse to do so.
+The Director can decide that an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) who has something the players want could show up at their door and ask if the heroes want to negotiate. But it's always okay for the characters to say, "Not interested," and refuse to do so.
 
 #### Stop Combat, Start Negotiation
 
@@ -22579,7 +22579,7 @@ If a hero has enough [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown) for th
 | 4          | Assassin, baron, locally famous entertainer                 |
 | 5          | Captain of the watch in a large city, high priest, viscount |
 | 6          | Count, warlord                                              |
-| 7          | Marquis, world-[renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed entertainer                         |
+| 7          | Marquis, world-renowned entertainer                         |
 | 8          | Duke, spymaster                                             |
 | 9          | Archmage, prince                                            |
 | 10         | Demon lord, monarch                                         |
@@ -22597,7 +22597,7 @@ After a hero makes an argument, an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)
 
 - An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) responds positively if the heroes increase the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)'s [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest). "That's an excellent point." "You've given me much to consider." "Fair enough." "Makes sense to me."
 - An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) responds negatively if the heroes decrease their [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest). "I don't buy that." "Poppycock!" "I hear you, but I disagree." "That's not going to sway me."
-- An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) responds with im[patience](scc.v1:mcdm.heroes.v1/rule.negotiation/patience) if the heroes fail to increase or decrease their [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest). "I've heard that before." "Are you going to offer me anything real?" "This debate is tiresome." "BORING!"
+- An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) responds with impatience if the heroes fail to increase or decrease their [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest). "I've heard that before." "Are you going to offer me anything real?" "This debate is tiresome." "BORING!"
 
 Unless the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) is deceitful, it should be clear to the heroes if their argument helped convince the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc), if they need to take a new approach, or if the argument actually did more harm than good.
 
@@ -22679,7 +22679,7 @@ Zola is glad that people are finally opposing Lord Saxton, but is angry that no 
 
 Here's how the negotiation with Zola might play out.
 
-**Director (Djordi):** *The windows are boarded up, allowing no light to enter the seemingly abandoned Goat's Eye tavern. The whole place smells of charred wood, evidence of the fire that burned most of the building's interior three years ago. As the door shuts behind you, light from a hooded lantern on the opposite side of the tavern suddenly fills the room. Amid the blackened walls and pillars, you note where six burly ruffians flank your group on both sides. The [human](scc.v1:mcdm.heroes.v1/ancestry/human) holding the lantern smiles. "Welcome. I'm Zola. Willoughby told me you were coming. Have a seat." She motions to a few crates ar[ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) in a circle around a wide barrel.*
+**Director (Djordi):** *The windows are boarded up, allowing no light to enter the seemingly abandoned Goat's Eye tavern. The whole place smells of charred wood, evidence of the fire that burned most of the building's interior three years ago. As the door shuts behind you, light from a hooded lantern on the opposite side of the tavern suddenly fills the room. Amid the blackened walls and pillars, you note where six burly ruffians flank your group on both sides. The [human](scc.v1:mcdm.heroes.v1/ancestry/human) holding the lantern smiles. "Welcome. I'm Zola. Willoughby told me you were coming. Have a seat." She motions to a few crates arranged in a circle around a wide barrel.*
 
 **James (playing Korvo, a [shadow](scc.v1:mcdm.heroes.v1/class/shadow)):** *I have a seat and say, "Korvo at your service, Ms. Honeycut. And these here are the finest companions a [polder](scc.v1:mcdm.heroes.v1/ancestry/polder) could ask for: Linn, Jorn, and Val."*
 
@@ -22981,9 +22981,9 @@ Time spent traveling between locations on the road is cut in half. Access to res
 
 **Project Goal:** 1,500
 
-When you complete this project, you end up with a 3-square-by-3 square [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ation platform activated by a [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) password. The platform is permanently affixed to the ground in the location where you create it. Any creature with the password can use the [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ation platform to instantly [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) any creatures or objects on the platform to a location they know, including another [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ation platform whose [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) password they know. You and any creature you designate upon completion of the activity can change the password as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
+When you complete this project, you end up with a 3-square-by-3 square [teleportation](scc.v1:mcdm.heroes.v1/movement/teleport) platform activated by a [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) password. The platform is permanently affixed to the ground in the location where you create it. Any creature with the password can use the [teleportation](scc.v1:mcdm.heroes.v1/movement/teleport) platform to instantly [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) any creatures or objects on the platform to a location they know, including another [teleportation](scc.v1:mcdm.heroes.v1/movement/teleport) platform whose [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) password they know. You and any creature you designate upon completion of the activity can change the password as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
 
-Each time the [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ation platform is used, the chance of it malfunctioning and [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) creatures or objects on it to a random platform increases by 1 percent (to a maximum of 50 percent). You can restore the platform back to its original [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) and reset this chance of malfunction as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
+Each time the [teleportation](scc.v1:mcdm.heroes.v1/movement/teleport) platform is used, the chance of it malfunctioning and [teleporting](scc.v1:mcdm.heroes.v1/movement/teleport) creatures or objects on it to a random platform increases by 1 percent (to a maximum of 50 percent). You can restore the platform back to its original [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) and reset this chance of malfunction as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
 
 <!-- @type: project -->
 #### Craft Treasure
@@ -23261,7 +23261,7 @@ An implement imbued with an [enhancement](scc.v1:mcdm.heroes.v1/rule.treasure/en
 
 **Forceful II:** Whenever you use a magic or psionic ability to [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) or [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) a creature, you can move that creature an additional 3 squares. This replaces the benefit of Forceful I.
 
-**Hallucinatory:** As a maneuver, you create an area of sensory in[stability](scc.v1:mcdm.heroes.v1/rule.character/stability) in a 2 [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) centered on yourself. The area is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) for your enemies until the end of the encounter.
+**Hallucinatory:** As a maneuver, you create an area of sensory instability in a 2 [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) centered on yourself. The area is [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) for your enemies until the end of the encounter.
 
 **Lingering I:** Whenever you damage a creature using a magic or psionic ability and obtain a tier 3 outcome, that creature takes 8 damage at the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
@@ -23775,7 +23775,7 @@ While undertaking this project, you provide help to people in need, doing odd jo
 | 4   | Before the roll, a sympathetic [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)—perhaps a friend or ally from the community or from the hero's past—offers to assist with the project. The hero gains a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to the [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll).                                                                                                                                                                                                                                         |
 | 5   | Before the roll, work on the project unearths a previously lost detail of the community—a lost or hidden section of a settlement, a surprising historical detail, a secret regarding a prominent local, and so forth. The locals take a keen interest in the development, but the revelation threatens to tear the community apart. If the character can't take steps to undo this strife, they take a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on the [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll). |
 | 6   | After the roll, a seemingly benign action taken by the hero curses them with bad luck. Until they break the curse, all [project rolls](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) they make are halved.                                                                                                                                                                                                                                                                       |
-| 7   | After the roll, a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) blesses the hero's work. The hero feels [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural)ly rejuvenated, increasing their [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries) by 1 until the end of their next [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite). If the character is a [conduit](scc.v1:mcdm.heroes.v1/class/conduit), they also gain an automatic breakthrough on the project.                                                                                                                                                                        |
+| 7   | After the roll, a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) blesses the hero's work. The hero feels [supernaturally](scc.v1:mcdm.heroes.v1/rule.general/supernatural) rejuvenated, increasing their [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries) by 1 until the end of their next [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite). If the character is a [conduit](scc.v1:mcdm.heroes.v1/class/conduit), they also gain an automatic breakthrough on the project.                                                                                                                                                                        |
 | 8   | Before the roll, the hero becomes aware of a previously unknown radenwight warren within the community, which has the potential to become a point of tension and conflict. The hero must engage with the radenwights and other locals to create understanding between the two communities or take a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on the [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll).                                                                                                    |
 | 9   | Before the roll, a local malcontent has turned their focus on the hero and roused the people against them. The hero must either contend with angry locals preventing them from resting (losing the usual benefit of the [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite)) or find the malcontent and win them over before proceeding.                                                                                                                                     | 
 | 10  | Before the roll, a thief, assassin, or other criminal offers to assist the hero. They can offer 50 points toward the completion of the project, as long as the hero looks the other way if they ever cross paths again.                                                                                                                                                                                                          |
@@ -23892,7 +23892,7 @@ When a hero finds a treasure, they learn its properties if they examine it for 5
 
 #### Wearing Treasures
 
-Many treasures, such as cloaks, jewelry, hats, and boots, must be worn. Unless the Director deems otherwise, these items [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural)ly resize themselves to fit the creature using them.
+Many treasures, such as cloaks, jewelry, hats, and boots, must be worn. Unless the Director deems otherwise, these items [supernaturally](scc.v1:mcdm.heroes.v1/rule.general/supernatural) resize themselves to fit the creature using them.
 
 Wearable treasures have keywords that indicate which part of the body they are meant to adorn—Arms, Feet, Hands, Head, Neck, or Waist. The Ring keyword marks treasures typically worn on the finger. You can wear any number of treasures that have the same body keyword as long as the Director deems it reasonable. For example, it might be fine for a four-armed [time raider](scc.v1:mcdm.heroes.v1/ancestry/time-raider) to wear two pairs of bracers, but the Director might decide that the same hero can't benefit from wearing two magic cloaks at once. If the Director decides you're wearing too many treasures with the same body keyword, none of those treasures function.
 
@@ -23920,7 +23920,7 @@ The Magic and Psionic keywords for treasures refer to how those treasures are cr
 
 #### Stamina Bonuses and Damage Bonuses
 
-If two treasures give a creature a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) or a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to the [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) of their abilities, only the higher [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) applies unless the treasure's description notes otherwise. [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es and damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es from [consumables](scc.v1:mcdm.heroes.v1/rule.treasure/consumable) ignore this rule, and can be stacked with other [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es and damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es granted by treasures.
+If two treasures give a creature a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) or a [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to the [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) of their abilities, only the higher [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) applies unless the treasure's description notes otherwise. [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) and damage [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) from [consumables](scc.v1:mcdm.heroes.v1/rule.treasure/consumable) ignore this rule, and can be stacked with other [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) and damage [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) granted by treasures.
 
 <!-- @type: rule | @group: treasure | @id: consumable -->
 ### Consumables
@@ -24113,7 +24113,7 @@ Any fire caused by the oil is extinguished after burning for 1 hour.
 
 **Project Goal:** 45 (yields 1d3 teeth)
 
-**Effect:** As a maneuver, you attach a lachomp tooth to a weapon, allowing that weapon to [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural)ly flicker in and out of reality. Your next strike that uses the weapon can tear through multiple targets in a line (for a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)) or surrounding you (for a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)). The [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) adds the following effects to the [tier outcomes](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) of the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll):
+**Effect:** As a maneuver, you attach a lachomp tooth to a weapon, allowing that weapon to [supernaturally](scc.v1:mcdm.heroes.v1/rule.general/supernatural) flicker in and out of reality. Your next strike that uses the weapon can tear through multiple targets in a line (for a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)) or surrounding you (for a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)). The [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) adds the following effects to the [tier outcomes](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) of the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll):
 
 - **≤11:** You can affect one additional target with this [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike).
 - **12-16:** You can affect up to three additional targets with this [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike).
@@ -26356,7 +26356,7 @@ Titles suitable for 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 
 **Effect:** Choose one of the following benefits:
 
-- *Dirty Fighting:* While you are standing, your [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) gain a +3 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) against [prone creature](scc.v1:mcdm.heroes.v1/condition/prone)s. Additionally, being prone doesn't impose a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on your [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike).
+- *Dirty Fighting:* While you are standing, your [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) gain a +3 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) against [prone creatures](scc.v1:mcdm.heroes.v1/condition/prone). Additionally, being prone doesn't impose a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on your [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike).
 - *Foes as Weapons:* Whenever you have a creature of your [size](scc.v1:mcdm.heroes.v1/rule.character/size) or smaller [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed), you can use them as a weapon when you make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) weapon free strike. Both the target and the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) enemy take the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)'s damage.
 - *Instant Celebrity:* You earn 1 [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown).
 - *Showstopper:* You have the following ability, which can be paid for using the [Heroic Resource](scc.v1:mcdm.heroes.v1/rule.resource/heroic-resource) of your class.
@@ -26409,7 +26409,7 @@ Titles suitable for 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 >
 > **Effect:** Each target can use the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action.
 
-- *[Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown)ed Warrior:* You earn 1 [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown).
+- *Renowned Warrior:* You earn 1 [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown).
 - *Student of War:* Choose a 1st-level doctrine feature from the [tactician](scc.v1:mcdm.heroes.v1/class/tactician) class. You gain that feature even if you don't have the [Tactical Doctrine](scc.v1:mcdm.heroes.v1/feature.tactician.level-1/tactical-doctrine) feature.
 
 <!-- @type: title -->
@@ -26484,9 +26484,9 @@ Titles suitable for 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) ch
 >
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility):**
 >
-> - **≤11:** 7 damage; M < WEAK[, prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
-> - **12-16:** 11 damage; M < AVERAGE[, prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
-> - **17+:** 16 damage; M < STRONG[, prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **≤11:** 7 damage; M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **12-16:** 11 damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **17+:** 16 damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 >
 > **Special:** If the target is [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or larger, you gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on this ability.
 
@@ -27078,7 +27078,7 @@ As an optional rule, the Director can allow a hero to make a purchase that is on
 <!-- @type: chapter | @id: gods-and-religion -->
 # Gods and Religion
 
-[Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) is a fantasy world in which the gods are [objective](scc.v1:mcdm.heroes.v1/rule.combat/objective)ly real. In spite of this the people of [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), regardless of ancestry, do not believe the gods control everything that happens in the world. They believe the gods created a natural world with its own cycles that are sometimes predictable, but which cannot be understood. It rained last Lyleth, and the Lyleth before that, so it'll probably rain this Lyleth—but maybe not! And if not, that may be because the gods are displeased. But it might just as easily be because the gods are bored, or fickle or—even more likely, it has nothing to do with the gods, and there's no way to know which.
+[Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) is a fantasy world in which the gods are objectively real. In spite of this the people of [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), regardless of ancestry, do not believe the gods control everything that happens in the world. They believe the gods created a natural world with its own cycles that are sometimes predictable, but which cannot be understood. It rained last Lyleth, and the Lyleth before that, so it'll probably rain this Lyleth—but maybe not! And if not, that may be because the gods are displeased. But it might just as easily be because the gods are bored, or fickle or—even more likely, it has nothing to do with the gods, and there's no way to know which.
 
 When a river floods or crops fail, some people may curse the gods, but those people do not all believe a god caused these events. They may curse simply because the gods didn't prevent catastrophe. They do not think, "Why did the gods do that?" They think, "Why did the gods make a world that behaves like this?"
 
@@ -27553,7 +27553,7 @@ Thellasko served in Dispater's army, rising to the rank of major general. He ret
 
 He felt the high command of Hell's armies fought battles on outdated principles. Which side had the best fighting spirit, which side's officers had the greater noble pedigree. Thellasko's treatise, never published, was titled *The Proper Application of Force*. As he wrote, he created a kind of ideal battlefield to use as his running example. The example became more and more critical to the text, more robust, such that eventually Thellasko put his manuscript down to develop the example into a proper game.
 
-This first game was played on a board of sixty-four squares ar[ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) in an eight-by-eight grid. There were two armies each with sixteen pieces. Eight serfs, two soldiers, two prelates, two towers, a king and queen. The game was superficially simple but held hidden depths. It taught the principles of sacrifice and territory control, of thinking like your enemy.
+This first game was played on a board of sixty-four squares arranged in an eight-by-eight grid. There were two armies each with sixteen pieces. Eight serfs, two soldiers, two prelates, two towers, a king and queen. The game was superficially simple but held hidden depths. It taught the principles of sacrifice and territory control, of thinking like your enemy.
 
 The game evolved into the game of *Shere*, played throughout the timescape. But while the game was immediately popular far outside its intended audience, Thellasko grew dissatisfied with it, and began work on his masterpiece simply called *The Game of War*. It was complex, using hexagonal tiles to build modular terrain boards, and featuring dozens of different unit types with extensive tables that factored supplies, morale, visibility. Unlike Shere, which was an abstraction, The Game of War was a true simulation.
 
@@ -28224,7 +28224,7 @@ If your players participate in other games of *Draw Steel*, it's a good idea to 
 
 You can always change the rules of the game to fit your campaign and taste! Maybe it better suits the pace of the campaign to have a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) last 8 hours, or perhaps a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) should take a week. You might prefer if [critical hits](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) are super rare and happen only on a [natural 20](scc.v1:mcdm.heroes.v1/rule.dice/natural-19-20). You could allow heroes to spend [hero tokens](scc.v1:mcdm.heroes.v1/rule.resource/hero-token) to reduce the amount of Malice you have (see *Draw Steel: Monsters*). You might decide that all heroes have a free +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to any [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) of their choice at 1st level.
 
-The rules you create or modify to suit your group are called house rules. You can have as many house rules as you like, but you should discuss these rule changes with the players before [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement)ing them. If you decide that [critical hits](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) only occur on a [natural 20](scc.v1:mcdm.heroes.v1/rule.dice/natural-19-20), the worst time for a player to find that out is right after they roll a [natural 19](scc.v1:mcdm.heroes.v1/rule.dice/natural-19-20) in combat.
+The rules you create or modify to suit your group are called house rules. You can have as many house rules as you like, but you should discuss these rule changes with the players before implementing them. If you decide that [critical hits](scc.v1:mcdm.heroes.v1/rule.combat/critical-hit) only occur on a [natural 20](scc.v1:mcdm.heroes.v1/rule.dice/natural-19-20), the worst time for a player to find that out is right after they roll a [natural 19](scc.v1:mcdm.heroes.v1/rule.dice/natural-19-20) in combat.
 
 Talk to the players about the house rules you want to use in your campaign, and discuss any ideas they bring to you for house rules during your first session.
 
@@ -28250,7 +28250,7 @@ If you're planning on making your own campaign setting, start small. Instead of 
 
 **Locations:** Make a list of any important locations in the campaign starting point, such as an inn or house where the heroes are staying, merchants they might want to visit, and the headquarters of organizations that might be important to them.
 
-- **[NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)S:** Write the name, ancestry, age, gender, and a brief note on personality for each [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) the characters might interact with in the locations you've created.
+- **[NPCS](scc.v1:mcdm.heroes.v1/rule.general/npc):** Write the name, ancestry, age, gender, and a brief note on personality for each [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) the characters might interact with in the locations you've created.
 - **Adventure Sites:** Repeat the above two steps for any adventure sites the heroes might visit during their first adventure. Detail the sites, as well as any important [NPCs](scc.v1:mcdm.heroes.v1/rule.general/npc) and villains the heroes might interact with.
 - **Organizations:** You can also detail the laws and function of organizations the heroes might interact with during their first adventure. What governments, churches, and guilds could they come across? How might these organizations interact with the characters? You don't need to write up every bylaw in a pirate code, but it would be good to know how the pirates react to adventurers asking to sail the seas on their ship.
 - **Map:** Make a map of the starting area. It doesn't need to be good! Just a few clearly labeled dots and squiggles showing the setup of city neighborhoods or the locations of forests, deserts, mountains, bodies of water, and other landforms should be plenty.
@@ -28649,7 +28649,7 @@ Some hazards deal effects in addition to or instead of damage. A hazard that is 
 - A character loses a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries).
 - A curse leaves a character with a demonic-sounding voice that imposes a [bane](scc.v1:mcdm.heroes.v1/rule.dice/bane) on [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) [tests](scc.v1:mcdm.heroes.v1/rule.test/test).
 - A character receives a gaping wound that causes them to take 1d10 damage whenever they roll a natural 2 before they next finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
-- A character is [teleport](scc.v1:mcdm.heroes.v1/movement/teleport)ed into the middle of a nearby body of water.
+- A character is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) into the middle of a nearby body of water.
 
 But although lasting and interesting consequences are fun, make sure they don't derail your story to the point where the whole game becomes about solving the problems created by a hazard—unless your group thinks that's fun!
 
@@ -29180,7 +29180,7 @@ The following challenges can be part of the [montage test](scc.v1:mcdm.heroes.v1
 - **Fortification:** Characters can help build or repair walls and other defensive structures. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills:* Architecture, Endurance, Lift.
 - **Inspiration:** Improving morale with rousing speeches or performances can help prepare the locals for the fight to come. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Brag, Lead, Perform.
 - **Propaganda:** Characters can attempt to sow confusion or rebellion in the ranks of the approaching army. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Disguise, Forgery, Lie.
-- **Stockpiling:** Characters can hunt, forage, or [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural)ly conjure food or water to augment the settlement's supplies. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills:* Nature, Sneak, Track.
+- **Stockpiling:** Characters can hunt, forage, or [supernaturally](scc.v1:mcdm.heroes.v1/rule.general/supernatural) conjure food or water to augment the settlement's supplies. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills:* Nature, Sneak, Track.
 - **Training:** Heroes can help to train the settlement's defenders. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Endurance, Intimidate, Lead.
 - **Trapmaking:** Digging concealed pits, placing hindrances, and setting up ambushes will make it harder for the invaders to approach the settlement. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills:* Conceal Object, Endurance, Mechanics.
 
@@ -29298,7 +29298,7 @@ Ultimately, the players, not the Director, decide when the heroes take a [respit
 
 #### Optional Rule: Average Roll
 
-When the heroes take a long series of [respites](scc.v1:mcdm.heroes.v1/rule.resource/respite), it might not be fun for the players to do a ton of die rolling covering many projects. Instead of rolling, you can calculate the progress for each [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) as if a hero had rolled a natural 11 on their progress roll, then adding appropriate [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties)es. Although rolling lots of dice and hoping for breakthroughs can be a lot of fun, taking the average of the 2d10 roll allows players to get through a lot of downtime with minimal math.
+When the heroes take a long series of [respites](scc.v1:mcdm.heroes.v1/rule.resource/respite), it might not be fun for the players to do a ton of die rolling covering many projects. Instead of rolling, you can calculate the progress for each [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) as if a hero had rolled a natural 11 on their progress roll, then adding appropriate [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties). Although rolling lots of dice and hoping for breakthroughs can be a lot of fun, taking the average of the 2d10 roll allows players to get through a lot of downtime with minimal math.
 
 #### Optional Rule: Easier Crafting
 
