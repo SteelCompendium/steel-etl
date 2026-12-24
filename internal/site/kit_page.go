@@ -109,7 +109,7 @@ func isKitAbilityCode(code string) bool {
 // ability card is NOT rendered here — only its band head; the card is spliced
 // beneath the (closed) plate by embedItemCards via the preserved {data-scc} marker.
 func renderKitPlate(fm, body string) string {
-	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	name := strings.TrimSpace(displayName(fm))
 
 	var sb strings.Builder
 	sb.WriteString(`<section class="sc-kit sc-fil">` + "\n")

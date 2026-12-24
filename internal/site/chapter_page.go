@@ -19,7 +19,7 @@ import (
 // prefix. The printing stamp that injects printing_book runs AFTER
 // buildSection, so during page transforms it is normally absent.
 func bookLabelFromFM(cfg *Config, fm string) string {
-	if b := unquote(strings.TrimSpace(parseFrontmatterField(fm, "printing_book"))); b != "" {
+	if b := strings.TrimSpace(parseFrontmatterField(fm, "printing_book")); b != "" {
 		return b
 	}
 	code := strings.TrimSpace(parseFrontmatterField(fm, "scc"))

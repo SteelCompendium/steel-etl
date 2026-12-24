@@ -142,7 +142,7 @@ func buildCardsContent(dir, dirName string, files, subdirs []string) (content st
 			continue
 		}
 		fm, body := splitFrontmatter(string(data))
-		name := parseFrontmatterField(fm, "name")
+		name := displayName(fm)
 		if name == "" {
 			name = fileToTitle(f)
 		}
@@ -174,7 +174,7 @@ func buildTitleEchelonSections(dir string, files []string) (string, bool) {
 			continue
 		}
 		fm, body := splitFrontmatter(string(data))
-		name := parseFrontmatterField(fm, "name")
+		name := displayName(fm)
 		if name == "" {
 			name = fileToTitle(f)
 		}
@@ -980,12 +980,14 @@ func joinField(fm, key string) string {
 }
 
 // parseFrontmatterList reads a YAML list (block "- item" lines, or inline
-// "[a, b]") for a top-level key.
+// "[a, b]") for a top-level key. Each item is read like a scalar field.
 func parseFrontmatterList(fm, key string) []string {
-	if v := parseFrontmatterField(fm, key); strings.HasPrefix(v, "[") {
+	// Test the raw text: a quoted string that starts with a markdown link also
+	// starts with "[" once decoded, and is not a list.
+	if v := rawFrontmatterField(fm, key); strings.HasPrefix(v, "[") {
 		var out []string
-		for _, p := range strings.Split(strings.Trim(v, "[]"), ",") {
-			if p = strings.TrimSpace(strings.Trim(strings.TrimSpace(p), "\"'")); p != "" {
+		for _, p := range splitInlineList(strings.TrimSuffix(v[1:], "]")) {
+			if p = strings.TrimSpace(scalarValue(p)); p != "" {
 				out = append(out, p)
 			}
 		}
@@ -1000,7 +1002,7 @@ func parseFrontmatterList(fm, key string) []string {
 		for j := i + 1; j < len(lines); j++ {
 			t := strings.TrimSpace(lines[j])
 			if strings.HasPrefix(t, "- ") {
-				out = append(out, strings.Trim(strings.TrimSpace(t[2:]), "\"'"))
+				out = append(out, scalarValue(t[2:]))
 			} else if t == "" {
 				continue
 			} else {
@@ -1010,6 +1012,35 @@ func parseFrontmatterList(fm, key string) []string {
 		break
 	}
 	return out
+}
+
+// splitInlineList splits the inside of an inline "[a, b]" list on the commas
+// between items. A comma inside a quoted item or a markdown link does not split.
+func splitInlineList(s string) []string {
+	var items []string
+	var quote byte // the open quote mark, or 0
+	start := 0
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case quote == '"' && c == '\\', quote == '\'' && strings.HasPrefix(s[i:], "''"):
+			i++ // an escaped character does not close the quote
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case (c == '"' || c == '\'') && strings.TrimSpace(s[start:i]) == "":
+			quote = c // only a mark that opens an item quotes it
+		case c == '[':
+			if loc := mdLinkRe.FindStringIndex(s[i:]); loc != nil && loc[0] == 0 {
+				i += loc[1] - 1
+			}
+		case c == ',':
+			items = append(items, s[start:i])
+			start = i + 1
+		}
+	}
+	return append(items, s[start:])
 }
 
 var (

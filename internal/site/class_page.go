@@ -50,7 +50,7 @@ func buildClassLandingPage(data []byte, cfg *Config) ([]byte, bool) {
 	if strings.TrimSpace(parseFrontmatterField(fm, "type")) != "class" {
 		return data, false
 	}
-	name := stripMD(parseFrontmatterField(fm, "name"))
+	name := stripMD(displayName(fm))
 	book := bookLabelFromFM(cfg, fm)
 	primaries := classPrimaries(fm)
 
@@ -93,7 +93,7 @@ func buildClassLandingPage(data []byte, cfg *Config) ([]byte, bool) {
 // frontmatter flavor the card now displays — otherwise the same text renders
 // twice within a screenful. Site-only; the data repos keep the full body.
 func dropDuplicateFlavor(body, fm string) string {
-	flavor := normalizeProse(stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "flavor")))))
+	flavor := normalizeProse(stripMD(strings.TrimSpace(parseFrontmatterField(fm, "flavor"))))
 	if flavor == "" {
 		return body
 	}
@@ -126,7 +126,7 @@ func classCell(label, value string) string {
 // classFlavor renders the frontmatter flavor paragraph inside the card, or ""
 // when the class has none.
 func classFlavor(fm string) string {
-	f := stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "flavor"))))
+	f := stripMD(strings.TrimSpace(parseFrontmatterField(fm, "flavor")))
 	if f == "" {
 		return ""
 	}
@@ -172,7 +172,7 @@ func classPotencyStrip(fm string) string {
 	pots := []pot{{"Weak", "weak_potency"}, {"Average", "average_potency"}, {"Strong", "strong_potency"}}
 	var cells []string
 	for _, p := range pots {
-		v := stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, p.field))))
+		v := stripMD(strings.TrimSpace(parseFrontmatterField(fm, p.field)))
 		if v == "" {
 			continue
 		}
@@ -188,7 +188,7 @@ func classPotencyStrip(fm string) string {
 func classSkillsLine(fm string) string {
 	items := parseFrontmatterList(fm, "skills")
 	if len(items) == 0 {
-		if v := stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "skills")))); v != "" {
+		if v := stripMD(strings.TrimSpace(parseFrontmatterField(fm, "skills"))); v != "" {
 			items = []string{v}
 		}
 	}
@@ -197,7 +197,7 @@ func classSkillsLine(fm string) string {
 	}
 	var parts []string
 	for _, it := range items {
-		parts = append(parts, stripMD(unquote(strings.TrimSpace(it))))
+		parts = append(parts, stripMD(strings.TrimSpace(it)))
 	}
 	return `<p class="sc-classhead__skills"><span class="l">Skills</span> ` +
 		html.EscapeString(strings.Join(parts, " ")) + `</p>`

@@ -50,7 +50,7 @@ func buildProjectCardPage(data []byte) ([]byte, bool) {
 			}
 		}
 	}
-	name := parseFrontmatterField(fm, "name")
+	name := displayName(fm)
 	prose := stripProjectFields(intro)
 	children := renderProjectNodes(nodes)
 	var card string

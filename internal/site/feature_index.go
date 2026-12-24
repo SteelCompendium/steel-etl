@@ -302,27 +302,27 @@ func klassFromDir(dir, kind string) string {
 // browseItem is one preview card's data — shared by the build-time preview cards
 // and the Search & Filter JSON island. JSON keys match steel-feature-browser.js.
 type browseItem struct {
-	Kind     string   `json:"kind"`
-	Name     string   `json:"name"`
-	Klass         string `json:"klass,omitempty"`
-	Subclass      string `json:"subclass,omitempty"`
-	FeatureSource string `json:"feature_source,omitempty"` // summoner | circle (Summoner book)
-	Source        string `json:"source,omitempty"`         // class | ancestry | kit | other
-	Level    int      `json:"level"`
-	Action   string   `json:"action,omitempty"`
-	Cost     string   `json:"cost,omitempty"`
-	Keywords []string `json:"keywords,omitempty"`
+	Kind          string   `json:"kind"`
+	Name          string   `json:"name"`
+	Klass         string   `json:"klass,omitempty"`
+	Subclass      string   `json:"subclass,omitempty"`
+	FeatureSource string   `json:"feature_source,omitempty"` // summoner | circle (Summoner book)
+	Source        string   `json:"source,omitempty"`         // class | ancestry | kit | other
+	Level         int      `json:"level"`
+	Action        string   `json:"action,omitempty"`
+	Cost          string   `json:"cost,omitempty"`
+	Keywords      []string `json:"keywords,omitempty"`
 	// Conditions is the SC-90 facet: the Draw Steel conditions this ability's
 	// MECHANICAL text mentions (inflicts, requires, or removes — v1 does not
 	// distinguish; flavor text is excluded). Derived in conditions.go.
 	Conditions []string `json:"conditions,omitempty"`
 	Distance   string   `json:"distance,omitempty"`
-	Targets  string   `json:"targets,omitempty"`
-	Flavor   string   `json:"flavor,omitempty"`
-	Grants   string   `json:"grants,omitempty"`  // single-ability grant phrase
-	Options  int      `json:"options,omitempty"` // count of sub-feature options
-	Tag      string   `json:"tag,omitempty"`
-	Href     string   `json:"href"`
+	Targets    string   `json:"targets,omitempty"`
+	Flavor     string   `json:"flavor,omitempty"`
+	Grants     string   `json:"grants,omitempty"`  // single-ability grant phrase
+	Options    int      `json:"options,omitempty"` // count of sub-feature options
+	Tag        string   `json:"tag,omitempty"`
+	Href       string   `json:"href"`
 
 	levelStr string // unexported: original frontmatter level, for the level pill
 }
@@ -342,7 +342,7 @@ func extractPreviewItem(fm, body, kind, klassFallback string) browseItem {
 		it.Kind = kind
 	}
 
-	it.Name = strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	it.Name = strings.TrimSpace(displayName(fm))
 	it.levelStr = strings.TrimSpace(parseFrontmatterField(fm, "level"))
 	if it.levelStr == "" {
 		if m := sccLevelRe.FindStringSubmatch(parseFrontmatterField(fm, "scc")); m != nil {

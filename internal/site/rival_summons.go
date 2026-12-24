@@ -23,7 +23,7 @@ func rivalSummonsCards(readDir, hrefBase string, files []string) string {
 	sb.WriteString(sbCardsOpen())
 	for _, f := range files {
 		fm, body := splitFrontmatter(readFile(filepath.Join(readDir, f)))
-		name := parseFrontmatterField(fm, "name")
+		name := displayName(fm)
 		if name == "" {
 			name = fileToTitle(f)
 		}
@@ -51,7 +51,7 @@ func findRivalSummonerPage(echelonDir string) (file, name string, ok bool) {
 		scc := strings.TrimSpace(parseFrontmatterField(fm, "scc"))
 		org := strings.TrimSpace(parseFrontmatterField(fm, "organization"))
 		if strings.HasPrefix(scc, "mcdm.summoner.") && org != "Minion" {
-			return e.Name(), strings.TrimSpace(parseFrontmatterField(fm, "name")), true
+			return e.Name(), strings.TrimSpace(displayName(fm)), true
 		}
 	}
 	return "", "", false

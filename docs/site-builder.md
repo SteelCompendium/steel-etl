@@ -4,6 +4,21 @@ Deep reference for the v2 site builder (`internal/site/`). The command overview 
 config pointers live in `CLAUDE.md` → "Site builder"; this file holds the per-file
 detail and the relocation/link-rewriting mechanics.
 
+## How frontmatter values are read
+
+The site builder reads frontmatter line by line, not through a YAML document, with
+three readers that all pass each value through `scalarValue` (`build.go`):
+`parseFrontmatterField` (top-level scalar), `parseFrontmatterList` (`cards.go`,
+block or inline list) and `terrainStat` (`bestiary_cards.go`, `stats[]`).
+
+- A value in double or single quotes is decoded as YAML, so quote marks that belong
+  to the text stay (`'… meaning "ice."'`), `''` is one apostrophe and `\U0001D160`
+  is the character. An unquoted value is returned as written. Do not trim quote
+  marks off a value after reading it; it is already the value.
+- Read a page's `name` for display with `displayName`, not `parseFrontmatterField`:
+  the book prints a few ability names in quote marks ("Strike Now!"), the data keeps
+  them and the site shows the name without.
+
 ## Per-file map
 
 ### `internal/site/build.go`

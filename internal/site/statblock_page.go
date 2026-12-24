@@ -275,7 +275,7 @@ func sbDefense(label, value string) sbLV {
 }
 
 func buildStatblockIsland(fm, body string) sbIsland {
-	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	name := strings.TrimSpace(displayName(fm))
 	org := strings.TrimSpace(parseFrontmatterField(fm, "organization"))
 	role := strings.TrimSpace(parseFrontmatterField(fm, "role"))
 

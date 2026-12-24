@@ -48,7 +48,7 @@ func augmentSummonerRetainerPages(sectionDir string) (int, []string) {
 			continue // only the summoner-book conjurer
 		}
 		base := strings.TrimSuffix(e.Name(), ".md")
-		name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+		name := strings.TrimSpace(displayName(fm))
 		if name == "" {
 			name = fileToTitle(e.Name())
 		}

@@ -543,7 +543,7 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 				continue
 			}
 			fm, body := splitFrontmatter(readFile(filepath.Join(bookDir, e.Name())))
-			name := parseFrontmatterField(fm, "name")
+			name := displayName(fm)
 			if name == "" {
 				name = fileToTitle(e.Name())
 			}
@@ -653,7 +653,7 @@ func readFile(path string) string {
 // yamlScalar quotes a YAML scalar if it contains characters that need quoting.
 func yamlScalar(s string) string {
 	if strings.ContainsAny(s, ":#\"'{}[],&*?|<>=!%@`") {
-		return "\"" + strings.ReplaceAll(s, "\"", "\\\"") + "\""
+		return "\"" + strings.NewReplacer(`\`, `\\`, `"`, `\"`).Replace(s) + "\""
 	}
 	return s
 }
@@ -735,7 +735,7 @@ func combineFrontmatterName(data []byte, parentSlug string) []byte {
 	}
 
 	fm, body := splitFrontmatter(content)
-	original := parseFrontmatterField(fm, "name")
+	original := displayName(fm)
 	if original == "" {
 		return data
 	}
@@ -877,7 +877,7 @@ func embedSiblingAdvancement(data []byte) []byte {
 	default:
 		return data
 	}
-	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	name := strings.TrimSpace(displayName(fm))
 	marker := fmt.Sprintf("\n\n## %s Advancement Features {data-scc=\"%s\"}\n", name, advCode)
 	return append(data, []byte(marker)...)
 }
@@ -950,7 +950,7 @@ func injectH1(data []byte) []byte {
 	}
 
 	fm, body := splitFrontmatter(content)
-	name := parseFrontmatterField(fm, "name")
+	name := displayName(fm)
 	if name == "" {
 		return data
 	}
@@ -1366,13 +1366,48 @@ func splitFrontmatter(content string) (frontmatter, body string) {
 	return content[4 : 4+end], content[4+end+4:]
 }
 
-// parseFrontmatterField extracts a simple string value from YAML frontmatter.
-// parseFrontmatterField returns a top-level scalar frontmatter field. Only
+// parseFrontmatterField returns the value of a top-level scalar frontmatter
+// field (see scalarValue), or "" when the key is absent. For the page's `name`
+// as the site shows it, use displayName.
+func parseFrontmatterField(fm, key string) string {
+	return scalarValue(rawFrontmatterField(fm, key))
+}
+
+// scalarValue turns a raw frontmatter scalar (the text after "key:" or "- ")
+// into its value. A quoted value is decoded as YAML; anything else is returned
+// as written, so `10`, `null` and `[a, b]` stay text. A quoted value that does
+// not decode is returned as written too.
+func scalarValue(raw string) string {
+	v := strings.TrimSpace(raw)
+	if len(v) < 2 || (v[0] != '"' && v[0] != '\'') {
+		return v
+	}
+	var s string
+	if err := yaml.Unmarshal([]byte(v), &s); err != nil {
+		return v
+	}
+	return s
+}
+
+// displayName returns the page's `name` as the site shows it. The book prints a
+// few ability names wholly in quote marks ("Strike Now!"); the data keeps them
+// and the site shows the name without.
+func displayName(fm string) string {
+	name := parseFrontmatterField(fm, "name")
+	if inner, ok := strings.CutPrefix(name, `"`); ok {
+		if inner, ok = strings.CutSuffix(inner, `"`); ok && !strings.Contains(inner, `"`) {
+			return inner
+		}
+	}
+	return name
+}
+
+// rawFrontmatterField returns the undecoded text of a top-level field. Only
 // document-level (column-0, unindented) keys match: nested keys inside list
 // items or mappings (e.g. a feature's `name:` under `features:`) are skipped, so
 // an alphabetically-earlier `features[].name` never shadows the top-level `name`
 // (which would mistitle featureblock/terrain pages — see TestInjectH1).
-func parseFrontmatterField(fm, key string) string {
+func rawFrontmatterField(fm, key string) string {
 	prefix := key + ":"
 	for _, line := range strings.Split(fm, "\n") {
 		// Skip indented lines: top-level YAML keys start at column 0.
@@ -1380,9 +1415,7 @@ func parseFrontmatterField(fm, key string) string {
 			continue
 		}
 		if strings.HasPrefix(line, prefix) {
-			val := strings.TrimSpace(line[len(prefix):])
-			val = strings.Trim(val, "\"'")
-			return val
+			return strings.TrimSpace(line[len(prefix):])
 		}
 	}
 	return ""
@@ -1685,7 +1718,7 @@ func readFrontmatterName(path string) string {
 	if fm == "" {
 		return ""
 	}
-	return parseFrontmatterField(fm, "name")
+	return displayName(fm)
 }
 
 // listDirChildren returns the sorted .md files and subdirectories

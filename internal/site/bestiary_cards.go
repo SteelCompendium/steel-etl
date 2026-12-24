@@ -55,10 +55,10 @@ func terrainStat(fm, statName string) string {
 		item := strings.TrimPrefix(strings.TrimSpace(line), "- ")
 		switch {
 		case strings.HasPrefix(item, "name:"):
-			curName = strings.Trim(strings.TrimSpace(strings.TrimPrefix(item, "name:")), "\"'")
+			curName = scalarValue(strings.TrimPrefix(item, "name:"))
 		case strings.HasPrefix(item, "value:"):
 			if curName == statName {
-				return strings.Trim(strings.TrimSpace(strings.TrimPrefix(item, "value:")), "\"'")
+				return scalarValue(strings.TrimPrefix(item, "value:"))
 			}
 		}
 	}
@@ -353,7 +353,7 @@ func featureblockCards(dir, relPrefix string, files []string) string {
 	sb.WriteString("<div class=\"sc-cards\">\n")
 	for _, f := range files {
 		fm, _ := splitFrontmatter(readFile(filepath.Join(dir, relPrefix, f)))
-		name := parseFrontmatterField(fm, "name")
+		name := displayName(fm)
 		if name == "" {
 			name = fileToTitle(f)
 		}
@@ -392,7 +392,7 @@ func statblockCards(dir, relPrefix string, files []string) string {
 	sb.WriteString(sbCardsOpen())
 	for _, f := range files {
 		fm, body := splitFrontmatter(readFile(filepath.Join(dir, relPrefix, f)))
-		name := parseFrontmatterField(fm, "name")
+		name := displayName(fm)
 		if name == "" {
 			name = fileToTitle(f)
 		}

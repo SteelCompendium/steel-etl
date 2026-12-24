@@ -88,7 +88,7 @@ func collectBestiaryItems(browseDir string) []bestiaryItem {
 		if kind == "" {
 			return nil
 		}
-		lvl, _ := strconv.Atoi(unquote(parseFrontmatterField(fm, "level")))
+		lvl, _ := strconv.Atoi(strings.TrimSpace(parseFrontmatterField(fm, "level")))
 		var kw []string
 		for _, k := range parseFrontmatterList(fm, "keywords") {
 			kw = append(kw, stripMD(k))
@@ -96,9 +96,9 @@ func collectBestiaryItems(browseDir string) []bestiaryItem {
 		items = append(items, bestiaryItem{
 			Type:         kind,
 			Source:       bestiarySource(fm),
-			Name:         stripMD(parseFrontmatterField(fm, "name")),
+			Name:         stripMD(displayName(fm)),
 			Level:        lvl,
-			EV:           unquote(statField(fm, "ev", "EV")),
+			EV:           strings.TrimSpace(statField(fm, "ev", "EV")),
 			Role:         stripMD(parseFrontmatterField(fm, "role")),
 			Organization: stripMD(parseFrontmatterField(fm, "organization")),
 			Keywords:     kw,
@@ -128,19 +128,6 @@ func sizeFacet(kind, size string) string {
 		return "Area"
 	}
 	return "Special"
-}
-
-// unquote strips a single layer of surrounding double/single quotes and trims
-// (frontmatter scalars like `ev: "3"` or `ev: '-'` keep their quotes through
-// parseFrontmatterField).
-func unquote(s string) string {
-	s = strings.TrimSpace(s)
-	if len(s) >= 2 {
-		if (s[0] == '"' && s[len(s)-1] == '"') || (s[0] == '\'' && s[len(s)-1] == '\'') {
-			return s[1 : len(s)-1]
-		}
-	}
-	return s
 }
 
 // buildBestiarySearchPage writes docs/Bestiary/index.md: the Search & Filter

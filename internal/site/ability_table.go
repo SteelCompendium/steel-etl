@@ -50,18 +50,18 @@ func abilityTable(dir string, subdirs []string) string {
 			if strings.TrimSpace(parseFrontmatterField(fm, "type")) != "ability" {
 				continue
 			}
-			cost := stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "cost"))))
+			cost := stripMD(strings.TrimSpace(parseFrontmatterField(fm, "cost")))
 			if cost == "" && strings.TrimSpace(parseFrontmatterField(fm, "subtype")) == "signature" {
 				cost = "Signature"
 			}
 			rows = append(rows, abilityRow{
-				name:     stripMD(parseFrontmatterField(fm, "name")),
+				name:     stripMD(displayName(fm)),
 				href:     sub + "/" + strings.TrimSuffix(e.Name(), ".md") + "/",
-				level:    unquote(strings.TrimSpace(parseFrontmatterField(fm, "level"))),
+				level:    strings.TrimSpace(parseFrontmatterField(fm, "level")),
 				cost:     cost,
-				action:   stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "action_type")))),
-				distance: stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "distance")))),
-				target:   stripMD(unquote(strings.TrimSpace(parseFrontmatterField(fm, "target")))),
+				action:   stripMD(strings.TrimSpace(parseFrontmatterField(fm, "action_type"))),
+				distance: stripMD(strings.TrimSpace(parseFrontmatterField(fm, "distance"))),
+				target:   stripMD(strings.TrimSpace(parseFrontmatterField(fm, "target"))),
 			})
 		}
 	}

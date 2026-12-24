@@ -84,7 +84,7 @@ func traitCrest() string {
 // renderTraitCard builds the contiguous (no blank-line) `.sc-trait` HTML for a
 // `type: trait` page so md_in_html passes it through verbatim.
 func renderTraitCard(fm, body string) string {
-	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	name := strings.TrimSpace(displayName(fm))
 	if name == "" {
 		name = "Trait"
 	}

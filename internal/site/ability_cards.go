@@ -164,7 +164,7 @@ func splitKitAbilityName(name string) (kit, ability string, ok bool) {
 // abilityOrigin (the standalone-page path).
 func renderAbilityCard(fm, body, originOverride string) string {
 	ctype := parseFrontmatterField(fm, "type")
-	name := strings.TrimSpace(parseFrontmatterField(fm, "name"))
+	name := strings.TrimSpace(displayName(fm))
 	if name == "" {
 		name = "Ability"
 	}
