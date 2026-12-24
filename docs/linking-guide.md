@@ -161,6 +161,14 @@ cross-book links to Heroes always use the table in `docs/linking-reference.md`.
 - The term appears in its own section heading (`## Fury` does not link to itself)
 - The text is inside an annotation comment (`<!-- @type: ... -->`)
 
+### Features that several classes share by name
+
+When several classes have a feature of the same name, link the one that belongs to
+the class whose section you are in (in the Conduit section, "Blessing of Life" is
+`feature.conduit.level-4/blessing-of-life`, not the Censor's, whose rules differ).
+A corpus test (`internal/content/class_feature_link_lint_test.go`) fails on a link
+to another class's copy (SC-418).
+
 ### ⚠️ Footgun: linking a keyword can break body-text parsers
 
 Wrapping a keyword as `[term](scc:…)` changes the raw markdown a body-text parser
