@@ -270,17 +270,27 @@ func TestUnifiedSharedPaths_Errors(t *testing.T) {
 	cases := []struct {
 		name  string
 		codes []string
+		noDir string   // a secondary book whose config entry has no output.dir
 		want  []string // substrings of the error
 	}{
 		{
 			"clash left after the book folder",
 			[]string{"mcdm.heroes.v1/chapter.extra/x", "mcdm.heroes.v1/chapter/extra.x"},
+			"",
 			[]string{"mcdm.heroes.v1/chapter.extra/x", "mcdm.heroes.v1/chapter/extra.x", "chapter/extra/heroes/x"},
 		},
 		{
 			"shared path, book not in the config",
 			[]string{"mcdm.heroes.v1/chapter/perks", "mcdm.other.v1/chapter/perks"},
+			"",
 			[]string{"mcdm.other.v1/chapter/perks", "chapter/perks", "output.dir"},
+		},
+		{
+			// It must not borrow the primary book's folder name.
+			"shared path, secondary book without output.dir",
+			[]string{"mcdm.beastheart.v1/chapter/rewards", "mcdm.summoner.v1/chapter/rewards"},
+			"mcdm.summoner.v1",
+			[]string{"mcdm.beastheart.v1/chapter/rewards", "mcdm.summoner.v1/chapter/rewards", `output.dir for book "mcdm.summoner.v1"`},
 		},
 	}
 	for _, tc := range cases {
@@ -290,6 +300,11 @@ func TestUnifiedSharedPaths_Errors(t *testing.T) {
 				items = append(items, chapterItem(code, "body"))
 			}
 			cfg := unifiedConfig(t, items)
+			for i := range cfg.Books {
+				if cfg.Books[i].Book == tc.noDir {
+					cfg.Books[i].Output.Dir = ""
+				}
+			}
 			previous := filepath.Join(cfg.ConfigDir, "data", "en", "unified", "md", "previous.md")
 			if err := os.MkdirAll(filepath.Dir(previous), 0755); err != nil {
 				t.Fatal(err)

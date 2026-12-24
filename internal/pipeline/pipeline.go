@@ -406,11 +406,13 @@ func localeOf(cfg *Config) string {
 	return cfg.Locale
 }
 
-// bookDirs maps each configured book to its folder under <locale>/books/.
+// bookDirs maps each configured book to the output.dir its own entry names. A
+// secondary book without one gets no folder here, though its per-book output
+// inherits the primary's: the unified tree must not file it under another book.
 func bookDirs(cfg *Config) map[string]string {
 	dirs := map[string]string{cfg.Book: cfg.Output.Dir}
 	for _, b := range cfg.Books {
-		dirs[b.Book] = cfg.EffectiveBookConfig(b).Output.Dir
+		dirs[b.Book] = b.Output.Dir
 	}
 	return dirs
 }
