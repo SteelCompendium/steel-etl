@@ -96,7 +96,7 @@ For us, fantasy includes magic, like wizards casting spells, and psionics, the n
 
 We know that many folks are coming to this game having only experienced d20 fantasy RPGs. This section details a few key distinctions between this game and typical d20 fantasy that you'll notice right away. These aren't the only distinctions, but they're the most obvious.
 
-- **Character options are different.** We strongly recommend you start exploring *Draw Steel* by looking through the character creation section before you decide what you want to play. You can't just assume the [conduit](scc.v1:mcdm.heroes.v1/class/conduit) is "basically a cleric." In some ways, it is! But in other ways, it's quite different. You might have some cool character archetype you love to play in d20 fantasy, and you're [dying](scc.v1:mcdm.heroes.v1/rule.health/dying) to see how that might work in *Draw Steel*. But you'll have a lot more fun if you start by browsing the [Ancestries](scc.v1:mcdm.heroes.v1/chapter/ancestries) and [Classes](scc.v1:mcdm.heroes.v1/chapter/classes) sections and getting inspired. Once you know a bit more about how the game works, you'll have a better handle on how to build your favorite character the *Draw Steel* way.
+- **Character options are different.** We strongly recommend you start exploring *Draw Steel* by looking through the character creation section before you decide what you want to play. You can't just assume the [conduit](scc.v1:mcdm.heroes.v1/class/conduit) is "basically a cleric." In some ways, it is! But in other ways, it's quite different. You might have some cool character archetype you love to play in d20 fantasy, and you're dying to see how that might work in *Draw Steel*. But you'll have a lot more fun if you start by browsing the [Ancestries](scc.v1:mcdm.heroes.v1/chapter/ancestries) and [Classes](scc.v1:mcdm.heroes.v1/chapter/classes) sections and getting inspired. Once you know a bit more about how the game works, you'll have a better handle on how to build your favorite character the *Draw Steel* way.
 - **Smaller [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) and [penalties](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties).** *Draw Steel* is built around the roll of two ten-sided dice to produce three possible outcomes—tier 1, tier 2, or tier 3. On the surface, this might not seem that different from rolling a twenty-sided die and having two outcomes—success or failure. But we've run the math. A lot. A [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of +1 or [penalty](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) of −2 is significant in *Draw Steel*, much more so than in a typical d20 fantasy game. That means you should feel pretty good attempting most [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll)—the rolls you make to determine success both in and out of combat—if you have a decent [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to add to those rolls. And if you have a specific skill that applies to a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) made as a [test](scc.v1:mcdm.heroes.v1/rule.test/test) outside of combat, you'll do even better.
 - **Abilities automatically deal damage.** When you use an ability—one of the unique combat features that defines your character—you can still have a bad [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn)! A tier 1 outcome with minimal damage and effects is the worst outcome you can obtain with an ability. It's not awesome. But you're still always making progress. The question is: Who's making progress faster? You or the monsters? Since there's no, "I miss, who's next?" in this game, fights typically last 3 or fewer rounds. A fight that lasts 5 rounds is a *long* fight. Because everyone's always doing damage!
 - **You don't need to rest all the time.** Most d20 fantasy games are games of attrition. Your spell slots and other features dwindle as the adventuring day goes on. In *Draw Steel*, you need to rest to regain your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries)—the stats that determine how robust you are in combat. But all characters earn the capability to use their magic and other awesome abilities as they adventure, encouraging you to press on heroically.
@@ -132,7 +132,7 @@ Whenever you see a rule or game term in the glossary index underlined in cross-r
 
 **[Artifact](scc.v1:mcdm.heroes.v1/chapter/rewards):** A powerful treasure that can unbalance the game.
 
-**[Artisan](scc.v1:mcdm.heroes.v1/career/artisan):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [crafting projects](scc.v1:mcdm.heroes.v1/rule.downtime/crafting-project) for a hero.
+**[Artisan](scc.v1:mcdm.heroes.v1/rule.general/follower-types):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [crafting projects](scc.v1:mcdm.heroes.v1/rule.downtime/crafting-project) for a hero.
 
 **[Aura](scc.v1:mcdm.heroes.v1/rule.combat/aura):** When an ability or other effect creates an aura, that area is expressed as "X aura." The number X is the radius of the aura, which always originates from the creature or object who created it, extends from the outside of the creator's space, and moves with them.
 
@@ -470,7 +470,7 @@ Whenever you see a rule or game term in the glossary index underlined in cross-r
 
 **[Rolled Damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage):** Variable damage determined by the outcome of an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll). Effects that grant [bonuses](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to rolled damage have no effect on damage that is dealt without an [ability roll](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll).
 
-**[Sage](scc.v1:mcdm.heroes.v1/career/sage):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [research projects](scc.v1:mcdm.heroes.v1/rule.downtime/research-project) for a hero.
+**[Sage](scc.v1:mcdm.heroes.v1/rule.general/follower-types):** A [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) who undertakes [research projects](scc.v1:mcdm.heroes.v1/rule.downtime/research-project) for a hero.
 
 **[Saint](scc.v1:mcdm.heroes.v1/rule.world/saint):** A legendary disciple of a god who can grant divine power to creatures who venerate them.
 
@@ -968,9 +968,9 @@ Under Omund's rule, order thrived. Roads were safe. People could even walk into 
 
 Omund died 15 years ago and so died the rule of law. Now the forest claims the towns and roads once held safe. The woods are dangerous. Their only law... tooth and claw.
 
-Omund was betrayed and his castle fell to Ajax the Invincible, now called the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint). His wizard Mortum unlocked the secret of the ancient sky elf flying cities, and raised the Chrysopolis, Ajax's city-fortress in the sky.
+Omund was betrayed and his castle fell to Ajax the Invincible, now called the Iron Saint. His wizard Mortum unlocked the secret of the ancient sky elf flying cities, and raised the Chrysopolis, Ajax's city-fortress in the sky.
 
-It was Mortum who used the secrets of the synliroi body banks, granting immortality to those nobles who voluntarily submit to Ajax. Those same body banks produce Ajax's war dogs, his brutal, patchwork—soldiers who owe their new lives to the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint) and fight for him fanatically.
+It was Mortum who used the secrets of the synliroi body banks, granting immortality to those nobles who voluntarily submit to Ajax. Those same body banks produce Ajax's war dogs, his brutal, patchwork—soldiers who owe their new lives to the Iron Saint and fight for him fanatically.
 
 Ajax abolished all faiths and temples. He executed the dukes who organized and united the barons, leaving the far-flung baronies to try and hold [human](scc.v1:mcdm.heroes.v1/ancestry/human) civilization together. Once, these people were loose allies. There was trade between [humans](scc.v1:mcdm.heroes.v1/ancestry/human), elves, [dwarves](scc.v1:mcdm.heroes.v1/ancestry/dwarf) and [orcs](scc.v1:mcdm.heroes.v1/ancestry/orc).
 
@@ -1063,7 +1063,7 @@ Ultimately, while there are 10th-level characters out there, these are exceeding
 
 Finally, most information about [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) and the timescape is presented from the point of view of someone living in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden). They can tell you what they think they know, but even learned historians do not agree, and new information constantly comes to light challenging the accepted academic wisdom. Just like... you get it.
 
-This lack of [objective](scc.v1:mcdm.heroes.v1/rule.combat/objective) certainty not only makes it more fun for us to work on [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), it makes it easier for you to make [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) yours. This comes at the price of certainty. (Are the Dragon Phalanx *really* "incorruptible?" Well, a lot of people still say that! In spite of concrete evidence to the contrary!) But we think it helps relieve some of the anxiety Directors have when they want to run a game in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) but are afraid they don't know "enough" or "everything." Not to worry. No one knows everything!
+This lack of objective certainty not only makes it more fun for us to work on [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden), it makes it easier for you to make [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) yours. This comes at the price of certainty. (Are the Dragon Phalanx *really* "incorruptible?" Well, a lot of people still say that! In spite of concrete evidence to the contrary!) But we think it helps relieve some of the anxiety Directors have when they want to run a game in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) but are afraid they don't know "enough" or "everything." Not to worry. No one knows everything!
 
 P.S. We use the phrase "[Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) and the timescape" because [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) is, as it were, the star of the show. But [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) is very clearly only one world *in* the timescape. It's like those astronomy maps hanging on the wall in your grade school science class that said, "Earth and the solar system." Like that map, any map of the timescape will be an artist's interpretation, not drawn to scale, and never wholly accurate depending on what information you're looking for.
 
@@ -1254,7 +1254,7 @@ Some Directors prefer that heroes gain new levels faster or slower to suit the p
 
 ##### Milestone Advancement
 
-Rather than tracking [XP](scc.v1:mcdm.heroes.v1/rule.resource/experience), some games have the heroes advance in level when they achieve a particular story milestone. For example, when a party defeats the main villain of an adventure and foils their dastardly plot, each hero gains a level for achieving this [objective](scc.v1:mcdm.heroes.v1/rule.combat/objective), no matter how many obstacles they faced along the way.
+Rather than tracking [XP](scc.v1:mcdm.heroes.v1/rule.resource/experience), some games have the heroes advance in level when they achieve a particular story milestone. For example, when a party defeats the main villain of an adventure and foils their dastardly plot, each hero gains a level for achieving this objective, no matter how many obstacles they faced along the way.
 
 For many Directors using milestone advancement, the end of each adventure within a campaign serves as a milestone for gaining a new level. The Director can share these milestones with the players to encourage them to work toward particular goals, and to engage with the story and world the Director has prepared. For example, in a campaign where the heroes have to face nine evil mages, it makes sense that each time the heroes defeat a mage, they gain a level. The Director should keep milestone goals flexible, though. Defeating a mage could mean stopping them with violence, using negotiation to make them stand down, or anything else that thwarts their evil plans.
 
@@ -2201,7 +2201,7 @@ The king tapped the scroll against his lap, seeming to have reached a decision.
 
 Llyander nodded deferentially, silently congratulating the king on his insight.
 
-"Alas, your escort's efforts are for naught." Then the king's face became softer. He held up the heavy scroll. "But this is not nothing," he said. "We made a treaty with Ajax to deliver unto him any artifacts our search teams discover from the ruins of this city. He benefits from this bargain more than we. But this, methinks, will stay with us. It was written by my grandmother's grandmother in the youth of the world, and there are some things which must be denied the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint), even should they violate the treaty."
+"Alas, your escort's efforts are for naught." Then the king's face became softer. He held up the heavy scroll. "But this is not nothing," he said. "We made a treaty with Ajax to deliver unto him any artifacts our search teams discover from the ruins of this city. He benefits from this bargain more than we. But this, methinks, will stay with us. It was written by my grandmother's grandmother in the youth of the world, and there are some things which must be denied the Iron Saint, even should they violate the treaty."
 
 Llyander turned to the children and smiled brilliantly, eyebrows waggling in a show of glee. Wenna and Credan couldn't help but smile. "Well, you see children?" Llyander said. "We only have *more* to do, not everything to do."
 
@@ -2665,7 +2665,7 @@ Each [orc](scc.v1:mcdm.heroes.v1/ancestry/orc) has within them a fire that cause
 
 ### On Orcs
 
-The [orc](scc.v1:mcdm.heroes.v1/ancestry/orc) pulled her greataxe from the split skull of the newly dead ogre. Prone heroes scrambled to their feet. Dazar healed the wounded.
+The [orc](scc.v1:mcdm.heroes.v1/ancestry/orc) pulled her greataxe from the split skull of the newly dead ogre. [Prone](scc.v1:mcdm.heroes.v1/condition/prone) heroes scrambled to their feet. Dazar healed the wounded.
 
 The [orc](scc.v1:mcdm.heroes.v1/ancestry/orc) hopped down from the corpse of the defeated. "Elg was a ruin ogre," she said. "Infected with a troll disease. An inconvenience for troll-kin but to an ogre..." She indicated the mutated ogre. "You weren't to know."
 
@@ -2769,9 +2769,9 @@ Khorva shook her head. "[Orcs](scc.v1:mcdm.heroes.v1/ancestry/orc) have no great
 
 "It's about living with yourself. Sleeping at night."
 
-"Battles do not bring restful sleep," Khorva said. "The opposite, I find." "Battles bring glory! Battles make heroes!" Dazar insisted, and John felt like he learned something about the [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) in that moment. He could hear that Dazar believed this to be true, and knew it was a lie. It was a [test](scc.v1:mcdm.heroes.v1/rule.test/test).
+"Battles do not bring restful sleep," Khorva said. "The opposite, I find." "Battles bring glory! Battles make heroes!" Dazar insisted, and John felt like he learned something about the [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) in that moment. He could hear that Dazar believed this to be true, and knew it was a lie. It was a test.
 
-"War makes only one thing. Corpses." Khorva looked down at the high theochron, who nodded. [Test](scc.v1:mcdm.heroes.v1/rule.test/test) passed.
+"War makes only one thing. Corpses." Khorva looked down at the high theochron, who nodded. Test passed.
 
 "And veterans," Sir John said. "Who covet peace." Khorva nodded. Respect. "Aye," she said. She looked at each hero then at John again.
 
@@ -2879,7 +2879,7 @@ He looked at his drink, at the expensive clear glass the innkeep had given him b
 
 John took a deep breath and came back to reality. "Well. If we could be picky, we wouldn't need a hero," he said.
 
-The [polder](scc.v1:mcdm.heroes.v1/ancestry/polder) looked at the [high elf](scc.v1:mcdm.heroes.v1/ancestry/high-elf) and nodded, impressed. [Test](scc.v1:mcdm.heroes.v1/rule.test/test) passed. "Okay. Well, if you've already got a candidate, I could get things started. The other half is: We need a good story—short, punchy. Something that'll catch on, needs to be easy to relate to, but bigger than life. A tax. A toll! Bridge toll, classic. An ogre... no, three ogres. Yeah, three is better. Three ogres in Ajax's livery. A lone figure standing against them. See? Easy."
+The [polder](scc.v1:mcdm.heroes.v1/ancestry/polder) looked at the [high elf](scc.v1:mcdm.heroes.v1/ancestry/high-elf) and nodded, impressed. Test passed. "Okay. Well, if you've already got a candidate, I could get things started. The other half is: We need a good story—short, punchy. Something that'll catch on, needs to be easy to relate to, but bigger than life. A tax. A toll! Bridge toll, classic. An ogre... no, three ogres. Yeah, three is better. Three ogres in Ajax's livery. A lone figure standing against them. See? Easy."
 
 "Where are we going to find three ogres?" John asked.
 
@@ -5655,7 +5655,7 @@ As a 6th-level [censor](scc.v1:mcdm.heroes.v1/class/censor), you gain the follow
 <!-- @type: feature -->
 #### Implement of Wrath
 
-Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose one hero's weapon, including your own, to channel [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) power as an [implement](scc.v1:mcdm.heroes.v1/rule.treasure/implement) of your god's wrath. The weapon becomes magic and gains the following benefits until your next [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite):
+Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose one hero's weapon, including your own, to channel [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) power as an implement of your god's wrath. The weapon becomes magic and gains the following benefits until your next [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite):
 
 - Strikes with the weapon deal extra holy damage equal to the wielder's highest [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) score.
 - Any creature struck by the weapon who has holy weakness and has P < STRONG is [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) and [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends).
@@ -6467,7 +6467,7 @@ You have the following ability, which you can use once on your [turn](scc.v1:mcd
 > 
 > **Effect:** The target can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries).
 > 
-> **Spend 1+ Piety:** For each piety spent, choose one of the following [enhancements](scc.v1:mcdm.heroes.v1/rule.treasure/enhancement):
+> **Spend 1+ Piety:** For each piety spent, choose one of the following enhancements:
 > 
 > - You can target one additional ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance).
 > - You can end one effect on a target that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
@@ -12476,7 +12476,7 @@ As a 1st-level [shadow](scc.v1:mcdm.heroes.v1/class/shadow), you gain the follow
 <!-- @type: feature -->
 #### Shadow College
 
-[Shadow](scc.v1:mcdm.heroes.v1/class/shadow) colleges are secret institutions that turn ordinary folk into something else. Finding a college is the first step in a rigorous initiation process that [tests](scc.v1:mcdm.heroes.v1/rule.test/test) the mettle of an applicant. Even those who make the cut often wash out—or are kicked out—as the master [shadows](scc.v1:mcdm.heroes.v1/class/shadow) who teach stealth, magic, and assassination to their students are often less than gentle in their approach.
+[Shadow](scc.v1:mcdm.heroes.v1/class/shadow) colleges are secret institutions that turn ordinary folk into something else. Finding a college is the first step in a rigorous initiation process that tests the mettle of an applicant. Even those who make the cut often wash out—or are kicked out—as the master [shadows](scc.v1:mcdm.heroes.v1/class/shadow) who teach stealth, magic, and assassination to their students are often less than gentle in their approach.
 
 You graduated from a [shadow college](scc.v1:mcdm.heroes.v1/feature.shadow.level-1/shadow-college) chosen from the following options, each of which grants you a skill. (*Quick Build:* College of Black Ash.)
 
@@ -13333,7 +13333,7 @@ Choose one of the following abilities.
 > |------------------|-----------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10** | **🎯 Three creatures** |
 >
-> **Effect:** You ready, hand, or lob a potion to each target, who can immediately quaff the potion (no action required). If they don't drink the potion right away, they must use the [Use Consumable](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/use-consumable) maneuver to consume it later. The potion loses its [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) at the end of the encounter.
+> **Effect:** You ready, hand, or lob a potion to each target, who can immediately quaff the potion (no action required). If they don't drink the potion right away, they must use the [Use Consumable](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/use-consumable) maneuver to consume it later. The potion loses its potency at the end of the encounter.
 >
 > A creature who drinks the potion can spend up to 2 [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), and has acid immunity, fire immunity, or poison immunity (their choice) equal to your level until the end of the encounter.
 
@@ -13346,7 +13346,7 @@ Choose one of the following abilities.
 > |------------------|-----------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10** | **🎯 Three creatures** |
 >
-> **Effect:** You ready, hand, or lob a potion to each target, who can immediately quaff the potion (no action required). If they don't drink the potion right away, they must use the [Use Consumable](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/use-consumable) maneuver to consume it later. The potion loses its [potency](scc.v1:mcdm.heroes.v1/rule.character/potency) at the end of the encounter.
+> **Effect:** You ready, hand, or lob a potion to each target, who can immediately quaff the potion (no action required). If they don't drink the potion right away, they must use the [Use Consumable](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/use-consumable) maneuver to consume it later. The potion loses its potency at the end of the encounter.
 >
 > A creature who drinks the potion receives benefits based on your [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
 >
@@ -20078,7 +20078,7 @@ You were orphaned or lost in the wild, and a friendly animal pack (perhaps apes,
 <!-- @type: complication -->
 #### Refugee
 
-A hostile army—perhaps the forces of Ajax, the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint)—conquered your homeland. Your family escaped, but you can't return home until your oppressors are defeated once and for all.
+A hostile army—perhaps the forces of Ajax, the Iron Saint—conquered your homeland. Your family escaped, but you can't return home until your oppressors are defeated once and for all.
 
 **Benefit:** When your family fled your homeland, they left their most valuable asset behind. Work with the Director to determine whether this asset is a [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) or [leveled treasure](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure), several points of [Wealth](scc.v1:mcdm.heroes.v1/rule.resource/wealth), the [project source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source) to create a treasure, or the like. This asset is in the hands of the invaders but can be won back as the Director determines.
 
@@ -20449,7 +20449,7 @@ Though the Director can decide to call for [tests](scc.v1:mcdm.heroes.v1/rule.te
 
 ##### Might Tests
 
-You make a [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test) whenever a risky task calls for the use of physical strength. [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [tests](scc.v1:mcdm.heroes.v1/rule.test/test) are most often used for breaking down doors and other structures, hurling heavy objects, [pulling](scc.v1:mcdm.heroes.v1/movement/forced-movement) your body up a sheer wall, swimming against a mighty current, and other feats of physical power.
+You make a [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test) whenever a risky task calls for the use of physical strength. [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [tests](scc.v1:mcdm.heroes.v1/rule.test/test) are most often used for breaking down doors and other structures, hurling heavy objects, pulling your body up a sheer wall, swimming against a mighty current, and other feats of physical power.
 
 ##### Agility Tests
 
@@ -20553,7 +20553,7 @@ In lieu of other consequences, the Director also has the option to gain 2 additi
 
 If you fail a [test](scc.v1:mcdm.heroes.v1/rule.test/test) without incurring a consequence, you simply don't do what you set out to do. A hero attempting to climb a wall finds no purchase. A hero trying to recall lore can't remember the desired facts. If a hero attempts to bribe a guard, they don't take the bait.
 
-On a failed [test](scc.v1:mcdm.heroes.v1/rule.test/test), the Director can decide that there might still be a small [penalty](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) for failure, depending on the circumstances of the [test](scc.v1:mcdm.heroes.v1/rule.test/test). This [penalty](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) shouldn't be as harsh as rolling a failure with a consequence, though. For instance, a hero who gets this outcome on an [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) [test](scc.v1:mcdm.heroes.v1/rule.test/test) made to sneak by a group of cultists might draw the attention of one cultist with their failure. Now that cultist is coming to investigate, but they haven't raised the alarm... yet.
+On a failed [test](scc.v1:mcdm.heroes.v1/rule.test/test), the Director can decide that there might still be a small penalty for failure, depending on the circumstances of the [test](scc.v1:mcdm.heroes.v1/rule.test/test). This penalty shouldn't be as harsh as rolling a failure with a consequence, though. For instance, a hero who gets this outcome on an [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) [test](scc.v1:mcdm.heroes.v1/rule.test/test) made to sneak by a group of cultists might draw the attention of one cultist with their failure. Now that cultist is coming to investigate, but they haven't raised the alarm... yet.
 
 When a hero rolls a failure without a consequence, the Director can offer to let them succeed with a consequence instead. For instance, when a hero rolls a 10 on a medium [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test) to break down a locked door, that's a failure and the door stays closed. But the Director could suggest to the player that instead of not breaking down the door, they can break down the door and lose 1d6 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) from being injured in the effort.
 
@@ -22074,7 +22074,7 @@ If multiple damage weaknesses apply to a source of damage, only the weakness wit
 <!-- @type: rule | @group: health | @id: stamina -->
 ### Stamina
 
-Your hero's survivability is represented by your Stamina. Think of Stamina as a combination of a creature's physical vitality and their overall energy for dodging and resisting incoming blows, spells, and other violence. It's not that every instance of [damage](scc.v1:mcdm.heroes.v1/rule.damage/damage) deals a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) wound to you, but that each one chips away at your ability to fight effectively. One attack might make you sweat as you leap back to avoid an arrow, while another might graze your elbow with a dagger nick, leaving a dull, distracting pain. Eventually, this draining of energy leaves you open for bigger blows that can truly harm your body—or possibly kill you.
+Your hero's survivability is represented by your Stamina. Think of Stamina as a combination of a creature's physical vitality and their overall energy for dodging and resisting incoming blows, spells, and other violence. It's not that every instance of [damage](scc.v1:mcdm.heroes.v1/rule.damage/damage) deals a bleeding wound to you, but that each one chips away at your ability to fight effectively. One attack might make you sweat as you leap back to avoid an arrow, while another might graze your elbow with a dagger nick, leaving a dull, distracting pain. Eventually, this draining of energy leaves you open for bigger blows that can truly harm your body—or possibly kill you.
 
 After any [damage](scc.v1:mcdm.heroes.v1/rule.damage/damage) you take is reduced by [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) or other effects, your Stamina is reduced by an amount equal to the remaining [damage](scc.v1:mcdm.heroes.v1/rule.damage/damage). Some effects can also reduce your Stamina maximum, limiting the amount of Stamina you can regain.
 
@@ -22274,7 +22274,7 @@ In the real world, negotiations rarely come with a threat of immediate violence.
 
 The Director typically assumes that the underlying potential for events to turn violent is already factored into every negotiation. However, if the heroes decide to bring that threat to the forefront, then they've exited the realm of negotiation and have entered into a different type of relationship—and it's probably time to draw steel.
 
-Negotiation is about persuading someone to help you willingly because you've convinced them that meeting your [objectives](scc.v1:mcdm.heroes.v1/rule.combat/objective) is a good idea. Working with you is wise or logical, or might make them look good. A hero can absolutely threaten someone with violence and force them to do what they want, but this is an incredibly temporary state. A threatened [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) isn't willingly doing what they've been asked. They're doing it on threat of violence, and will comply only while that threat is evident—after which, they'll likely go back to their previous behavior as soon as they think they can get away with it.
+Negotiation is about persuading someone to help you willingly because you've convinced them that meeting your objectives is a good idea. Working with you is wise or logical, or might make them look good. A hero can absolutely threaten someone with violence and force them to do what they want, but this is an incredibly temporary state. A threatened [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) isn't willingly doing what they've been asked. They're doing it on threat of violence, and will comply only while that threat is evident—after which, they'll likely go back to their previous behavior as soon as they think they can get away with it.
 
 ### Negotiation Stats
 
@@ -22375,7 +22375,7 @@ An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) with the [higher authority](scc
 
 An [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) with the [higher authority](scc.v1:mcdm.heroes.v1/negotiation/higher-authority) [pitfall](scc.v1:mcdm.heroes.v1/rule.negotiation/pitfall) scoffs at the idea of serving another. The [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) might not believe that all people should be free, but they certainly believe that they personally shouldn't have to answer to anyone.
 
-Arguments that appeal to a higher authority [motivation](scc.v1:mcdm.heroes.v1/rule.negotiation/motivation) contend that it's in the [interest](scc.v1:mcdm.heroes.v1/rule.negotiation/interest) of the higher authority for the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) to strike a deal with the heroes. A hero might even tell the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) that if the higher authority were in the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)'s position, they would take the deal. Example arguments include the following:
+Arguments that appeal to a higher authority [motivation](scc.v1:mcdm.heroes.v1/rule.negotiation/motivation) contend that it's in the interest of the higher authority for the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) to strike a deal with the heroes. A hero might even tell the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) that if the higher authority were in the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)'s position, they would take the deal. Example arguments include the following:
 
 - "All great creations honor your god, Malus. If you teach me to forge the Hammer of Azdul, that will be a great honor to bestow upon your god."
 - "You know what Jarith the Bold would do? He'd guide us through the vast wasteland of the desert to reach the tower. Will you be our Jarith?"
@@ -24619,7 +24619,7 @@ Infinite Library detailing incomplete instructions for building a sun
 <!-- @type: rule | @group: treasure | @id: trinket -->
 ### Trinkets
 
-Trinkets are treasures that can be used at will without a reduction in their [potency](scc.v1:mcdm.heroes.v1/rule.character/potency). They generally provide a small benefit, such as allowing you to see farther or become a bit better at picking locks.
+Trinkets are treasures that can be used at will without a reduction in their potency. They generally provide a small benefit, such as allowing you to see farther or become a bit better at picking locks.
 
 Like [consumables](scc.v1:mcdm.heroes.v1/rule.treasure/consumable), trinket treasures are organized by [echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon). You can carry any number of trinkets.
 
@@ -25950,7 +25950,7 @@ Whether drawn from a stone, gifted by a lake spirit, forged by a god, or used to
 
 Though its size and make are often debated, the sword is consistently described as having a crossguard made from pure starlight. When wielded, a brilliant metal blade springs forth from that hilt, suiting the holder's taste in weapons. Those who touch the blade are filled with the vigor and power of the heroes who have held it before.
 
-**Suited for [Victory](scc.v1:mcdm.heroes.v1/rule.resource/victories):** This sword takes on the size, shape, and make that the wielder wills into it. It can be a light, medium, or heavy weapon, and you can change its weapon type and appearance as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using the Blade of a Thousand Years gains a +5 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), and that ability always deals holy damage. Any creature with weakness to holy damage who takes damage from this weapon is also [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) and [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+**Suited for Victory:** This sword takes on the size, shape, and make that the wielder wills into it. It can be a light, medium, or heavy weapon, and you can change its weapon type and appearance as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using the Blade of a Thousand Years gains a +5 damage [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties), and that ability always deals holy damage. Any creature with weakness to holy damage who takes damage from this weapon is also [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) and [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 **Rally the Righteous:** This blade fills all around it with hope and courage. Each ally within 1 mile of the weapon gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on weapon abilities and magic abilities, and has [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) 5. Additionally, each such creature's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) maximum increases by 15 and they gain a +15 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) when this ability first affects them.
 
@@ -27336,7 +27336,7 @@ Zarok the Law-Giver. Zarok the Teacher. Zarok who is Justice.
 
 The first, great hero of the [dwarves](scc.v1:mcdm.heroes.v1/ancestry/dwarf), Zarok was a noted general, diplomat, and poet. In his time each [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) city-state had its own laws which were mostly just lists of offenses with punishments listed next to them. There was no consistency from one city to another and no underlying theory of law. The strong ruled, the rest obeyed.
 
-It was after Zarok retired from his career as a warmaster and became the ambassador to the elves that he undertook a study of how different cultures express the idea of justice. He surveyed the various traditions of elves, [humans](scc.v1:mcdm.heroes.v1/ancestry/human), and [orcs](scc.v1:mcdm.heroes.v1/ancestry/orc) and wrote *The Conversations*-a series of fictional dialogues in which two characters, deliberately chosen from [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) theater so as to be familiar to his audience, debate the question: "What are the [characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic) of a just society?"
+It was after Zarok retired from his career as a warmaster and became the ambassador to the elves that he undertook a study of how different cultures express the idea of justice. He surveyed the various traditions of elves, [humans](scc.v1:mcdm.heroes.v1/ancestry/human), and [orcs](scc.v1:mcdm.heroes.v1/ancestry/orc) and wrote *The Conversations*-a series of fictional dialogues in which two characters, deliberately chosen from [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) theater so as to be familiar to his audience, debate the question: "What are the characteristics of a just society?"
 
 *The Conversations* marks the beginning of legal theory in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden). It sought not only to state what a just society was, but to prove it ethically through a series of logical statements. Most of the work concerns itself with the proper, ethical uses of political power. The adversarial system of legal representation is his.
 
@@ -27377,7 +27377,7 @@ Kul, Father of Flames, Lord of the Forge, the Cleansing Fire who put fire and ma
 
 He saw his sibling gods creating their own children and placing them within the world, and so followed suit, creating the [orcs](scc.v1:mcdm.heroes.v1/ancestry/orc), the last of the original five speaking peoples.
 
-Kul's fire is the fire that destroys, but it is also the fire that creates, the fire of the forge, the fire that makes meat safe to eat, the fire that cauterizes wounds. Kul teaches that action is the defining [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) of being. Kul's heroes are not philosophers or poets, but warriors and hunters.
+Kul's fire is the fire that destroys, but it is also the fire that creates, the fire of the forge, the fire that makes meat safe to eat, the fire that cauterizes wounds. Kul teaches that action is the defining characteristic of being. Kul's heroes are not philosophers or poets, but warriors and hunters.
 
 Uniquely among the Elder Creator Gods, Kul does not desire worship finds it distasteful. [Orcs](scc.v1:mcdm.heroes.v1/ancestry/orc) still call out to Kul in desperate times as "Kul Who Once Spoke." But in those moments, they do not call out for aid—only that Kul witness them, and that they might prove worthy of his attention.
 
@@ -27404,7 +27404,7 @@ Death Captain Voyrik's eyes went wide. "It's three thousand miles," he pointed o
 
 How long it took the bloodrunners of the Lightning to cross the desert is not well-attested. It took four or six months depending on which accounts you read, but even six months would make their march a legendary journey.
 
-Opposed at every [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) by the local noble houses and then eventually the desert clans who sought the bounty placed on Khorvath's head, the ten thousand grew in battle prowess as they demolished any enemy foolish enough to get in their way. Given the many tens of thousands of warriors the bloodrunners dispatched over the course of four (or six) months, it may well be that Khorvath's sobriquet was literal.
+Opposed at every turn by the local noble houses and then eventually the desert clans who sought the bounty placed on Khorvath's head, the ten thousand grew in battle prowess as they demolished any enemy foolish enough to get in their way. Given the many tens of thousands of warriors the bloodrunners dispatched over the course of four (or six) months, it may well be that Khorvath's sobriquet was literal.
 
 Success was a double edged sword. The more victories they earned in battle, the easier they were to follow. "Our enemies walk the red road," Voyrik once said, looking at the vast swath of blood they left in their wake.
 
@@ -28313,8 +28313,8 @@ Your outline should include the plans of the villains in your campaign. Review [
 
 - **1st [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** The heroes protect the village of Gravesford in the Barony of Bedegar from the forces of Lord Saxton, an usurper and tyrant loyal to Ajax. Eventually, they must bring the fight to Lord Saxton's keep in Bedegar City.
 - **2nd [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** After toppling Saxton's keep, the heroes find a letter from Ajax detailing plans to amass powerful treasures from throughout [Vasloria](scc.v1:mcdm.heroes.v1/rule.world/vasloria). The heroes can race to these locations to claim the treasures before Ajax's forces do.
-- **3rd [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** With some or all of the treasures secure, it's only a matter of time before Ajax's army seeks out the heroes. The characters can build a coalition of allies to face Ajax, but those allies first require help getting out from under the rule of the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint).
-- **4th [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** Ajax brings the fight to the heroes. If the Iron [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint) loses, he retreats to his sanctum, where the heroes can follow if they dare.
+- **3rd [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** With some or all of the treasures secure, it's only a matter of time before Ajax's army seeks out the heroes. The characters can build a coalition of allies to face Ajax, but those allies first require help getting out from under the rule of the Iron Saint.
+- **4th [Echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon):** Ajax brings the fight to the heroes. If the Iron Saint loses, he retreats to his sanctum, where the heroes can follow if they dare.
 
 #### Complications and Campaigns
 
@@ -28942,7 +28942,7 @@ The duke has the following possible motivations:
 
 - **Discovery:** My agents have brought me many whispers, but this is news to me. Who else knows of this?
 - **Higher Authority:** I must do as my liege commands. So tell me how you seek to serve them as well.
-- **Peace:** We must have [stability](scc.v1:mcdm.heroes.v1/rule.character/stability). I will sacrifice anything—and anyone—for this.
+- **Peace:** We must have stability. I will sacrifice anything—and anyone—for this.
 - **Vengeance:** There is one—I will not speak their name—who thinks I have forgotten what they did to me. Someday they will discover that I have a long memory.
 
 ###### Pitfalls
@@ -29107,7 +29107,7 @@ Fire blazes in several buildings whose occupants need to be rescued. Elsewhere, 
 The following challenges can be part of the [montage test](scc.v1:mcdm.heroes.v1/rule.test/montage-test):
 
 - **Bucket Brigades:** Characters can organize the would-be firefighters into disciplined bucket brigades, or can fight the fire directly in some other way. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills:* Architecture, Intimidate, Lead.
-- **Clearing a Firebreak:** Preventing the fire from spreading might involve clearing the ground of flammable materials, either by moving it or burning it away under controlled [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition). *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills and Abilities:* Endurance, Lift; abilities that deal fire damage. *Special:* A creature loses a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries) if they incur a consequence on the [test](scc.v1:mcdm.heroes.v1/rule.test/test) for this challenge.
+- **Clearing a Firebreak:** Preventing the fire from spreading might involve clearing the ground of flammable materials, either by moving it or burning it away under controlled conditions. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason). *Suggested Skills and Abilities:* Endurance, Lift; abilities that deal fire damage. *Special:* A creature loses a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries) if they incur a consequence on the [test](scc.v1:mcdm.heroes.v1/rule.test/test) for this challenge.
 - **Evacuating Buildings:** Characters must save people trapped in burning buildings. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Climb, Endurance, Persuade. *Special:* A creature who doesn't have fire immunity loses a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries) if they incur a consequence on the [test](scc.v1:mcdm.heroes.v1/rule.test/test) for this challenge. The heroes can attempt this challenge twice during the [montage test](scc.v1:mcdm.heroes.v1/rule.test/montage-test).
 - **Find More Firefighters:** By finding groups that aren't fighting the fire, such as fleeing civilians, characters can convince them to help. *Suggested [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Intimidate, Lead, Persuade.
 - **Free the Horses:** Characters can loose the stabled horses threatened by the fire and lead them to safety. *Suggested [Characteristics](scc.v1:mcdm.heroes.v1/rule.character/characteristic):* [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence). *Suggested Skills:* Handle Animals, Lift, Ride.
