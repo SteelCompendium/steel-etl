@@ -774,3 +774,30 @@ func TestSaintCard(t *testing.T) {
 		t.Errorf("saintCard missing Domains line:\n%s", out)
 	}
 }
+
+// A stormwight kit page carries feature headings beside the signature ability's
+// (SC-761): the tile takes the ability, and shows the linked equipment sentence
+// as plain text.
+func TestKitCardStormwightTile(t *testing.T) {
+	t.Cleanup(func() { kitSignatureCardIndex = nil })
+	kitSignatureCardIndex = map[string]cardEntry{
+		"mcdm.heroes.v1/feature.fury.vuken/aspect-benefits": {
+			html: `<div class="sc-trait">ASPECT-CARD</div>`, dir: "Browse/feature/fury/vuken/aspect-benefits",
+		},
+		"mcdm.heroes.v1/feature.ability.vuken/unbalancing-attack": {
+			html: `<article class="sc-ability">SIGNATURE-CARD</article>`, dir: "Browse/feature/ability/Kits/vuken-unbalancing-attack",
+		},
+	}
+	body := "<section class=\"sc-kit sc-fil\">plate</section>\n\n" +
+		"## Aspect Benefits {data-scc=\"mcdm.heroes.v1/feature.fury.vuken/aspect-benefits\"}\n\n" +
+		"### Unbalancing Attack {data-scc=\"mcdm.heroes.v1/feature.ability.vuken/unbalancing-attack\"}\n"
+	fm := "---\nname: Vuken\ntype: kit\nequipment_text: You wield only your unarmed [strikes](../rule/combat/strike.md).\n---"
+	out := kitCard(fm, body, "vuken.md", "Vuken", "Browse/kit")
+
+	if !strings.Contains(out, "SIGNATURE-CARD") || strings.Contains(out, "ASPECT-CARD") {
+		t.Errorf("tile must splice the signature ability card, got:\n%s", out)
+	}
+	if !strings.Contains(out, `<div class="sc-card__equip">You wield only your unarmed strikes.</div>`) {
+		t.Errorf("tile equipment must carry no markdown, got:\n%s", out)
+	}
+}

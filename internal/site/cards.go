@@ -392,7 +392,13 @@ func kitCard(fm, body, file, name, containerDir string) string {
 	// armor/weapon tokens lost nuance (e.g. "one or two light weapons"). The
 	// line is always emitted (a non-breaking space when a kit lacks equipment)
 	// so every card reserves the same vertical space and stays aligned.
-	equip := html.EscapeString(strings.TrimSpace(parseFrontmatterField(fm, "equipment_text")))
+	equip := strings.TrimSpace(parseFrontmatterField(fm, "equipment_text"))
+	if len(kitFeatureMarkers(body)) > 0 {
+		// Stormwight kits' shared sentence carries a link; the tile shows plain
+		// text, as it does for flavor.
+		equip = stripMD(equip)
+	}
+	equip = html.EscapeString(equip)
 	if equip == "" {
 		equip = "&nbsp;"
 	}

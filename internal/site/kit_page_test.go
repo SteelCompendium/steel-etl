@@ -201,3 +201,69 @@ func TestKitKind_MisBucketRegression(t *testing.T) {
 		t.Errorf("kitKind with kit_type frontmatter = %q, want %q (SC-116 regression)", got, "Psionic")
 	}
 }
+
+// stormwightTestBody is a stormwight kit page as the md-linked page carries it:
+// the kit's feature headings surround the signature ability (SC-761).
+const stormwightTestBody = `A wolf kit.
+
+## Aspect Benefits {data-scc="mcdm.heroes.v1/feature.fury.vuken/aspect-benefits"}
+
+Aspect prose.
+
+## Animal Form: Wolf {data-scc="mcdm.heroes.v1/feature.fury.vuken/animal-form-wolf"}
+
+Wolf prose.
+
+## Kit Bonuses {data-scc="mcdm.heroes.v1/feature.fury.vuken/kit-bonuses"}
+
+- **Speed Bonus:** +2
+
+## Signature Ability
+
+### Unbalancing Attack {data-scc="mcdm.heroes.v1/feature.ability.vuken/unbalancing-attack"}
+
+| **Melee, Strike, Weapon** | **Main action** |
+
+## Growing Ferocity {data-scc="mcdm.heroes.v1/feature.fury.vuken/growing-ferocity"}
+
+### Vuken Growing Ferocity Table
+`
+
+const stormwightTestFM = "equipment_text: You wield only your unarmed [strikes](../rule/combat/strike.md).\n" +
+	"name: Vuken\n" +
+	"type: kit"
+
+func TestBuildKitPage_SignatureFirstThenOtherFeatures(t *testing.T) {
+	out, ok := buildKitPage([]byte("---\n" + stormwightTestFM + "\n---\n\n" + stormwightTestBody))
+	if !ok {
+		t.Fatalf("expected ok=true")
+	}
+	_, after, found := strings.Cut(string(out), "</section>\n")
+	if !found {
+		t.Fatalf("no plate in output\n%s", out)
+	}
+	var headings []string
+	for _, line := range strings.Split(after, "\n") {
+		if line != "" {
+			headings = append(headings, line)
+		}
+	}
+	want := []string{
+		`### Unbalancing Attack {data-scc="mcdm.heroes.v1/feature.ability.vuken/unbalancing-attack"}`,
+		`## Aspect Benefits {data-scc="mcdm.heroes.v1/feature.fury.vuken/aspect-benefits"}`,
+		`## Animal Form: Wolf {data-scc="mcdm.heroes.v1/feature.fury.vuken/animal-form-wolf"}`,
+		`## Growing Ferocity {data-scc="mcdm.heroes.v1/feature.fury.vuken/growing-ferocity"}`,
+	}
+	if strings.Join(headings, "\n") != strings.Join(want, "\n") {
+		t.Errorf("headings after the plate:\n%s\nwant:\n%s", strings.Join(headings, "\n"), strings.Join(want, "\n"))
+	}
+}
+
+// The plate is raw HTML, so its hrefs resolve against the page URL
+// (kit/vuken/), one level below the file the markdown link was written in.
+func TestBuildKitPage_StormwightEquipmentLinkResolves(t *testing.T) {
+	out, _ := buildKitPage([]byte("---\n" + stormwightTestFM + "\n---\n\n" + stormwightTestBody))
+	if !strings.Contains(string(out), `<a href="../../rule/combat/strike/">strikes</a>`) {
+		t.Errorf("equipment link must resolve from kit/vuken/\n%s", out)
+	}
+}

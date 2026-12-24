@@ -9,6 +9,8 @@ import (
 // Steel `.sc-kit` plate. The signature-ability heading marker is preserved AFTER
 // the (closed) plate so the embedItemCards post-pass transcludes its standalone
 // `.sc-ability` card beneath it (steel-kit.css fuses the two into one card).
+// A kit with feature headings of its own (the stormwight kits) keeps those
+// markers below the signature ability, in book order.
 // Returns (newData, true) for kit pages; (data, false) otherwise. Frontmatter is
 // preserved verbatim; injectH1 (next in buildSection) prepends the hidden "# Name".
 //
@@ -20,7 +22,12 @@ func buildKitPage(data []byte) ([]byte, bool) {
 		return data, false
 	}
 	newBody := renderKitPlate(fm, body)
+	markers := kitFeatureMarkers(body)
 	if marker := kitSignatureMarker(body); marker != "" {
+		// The signature ability goes first, directly after the plate.
+		markers = append([]string{marker}, markers...)
+	}
+	for _, marker := range markers {
 		// Blank line BEFORE the marker so MkDocs ends the raw-HTML plate block and
 		// parses the heading; embed then splices the card here.
 		newBody += "\n\n" + marker + "\n"
@@ -64,16 +71,37 @@ func kitKind(fm, body string) string {
 }
 
 // kitSignatureMarker returns the kit body's signature-ability heading line — the
-// sole {data-scc} heading on a kit page — verbatim (trailing whitespace trimmed),
-// so it survives into the output for the embedItemCards post-pass to splice the
-// `.sc-ability` card beneath it. Returns "" when the kit has no signature ability.
+// first {data-scc} heading whose code is an ability (a stormwight kit page has
+// feature headings too) — verbatim (trailing whitespace trimmed), so it
+// survives into the output for the embedItemCards post-pass to splice the
+// `.sc-ability` card beneath it. Works on the md-linked body and on the rewritten
+// page body (the index tile). Returns "" when the kit has no signature ability.
 func kitSignatureMarker(body string) string {
 	for _, line := range strings.Split(body, "\n") {
-		if dataSCCHeadingRe.MatchString(line) {
+		if m := dataSCCHeadingRe.FindStringSubmatch(line); m != nil && isKitAbilityCode(m[2]) {
 			return strings.TrimRight(line, " \t")
 		}
 	}
 	return ""
+}
+
+// kitFeatureMarkers returns the kit body's other {data-scc} heading lines, in
+// order. Kit Bonuses is left out: the plate's grid already shows it. Empty for
+// every kit but the stormwight ones.
+func kitFeatureMarkers(body string) []string {
+	var markers []string
+	for _, line := range strings.Split(body, "\n") {
+		m := dataSCCHeadingRe.FindStringSubmatch(line)
+		if m == nil || isKitAbilityCode(m[2]) || strings.HasSuffix(m[2], "/kit-bonuses") {
+			continue
+		}
+		markers = append(markers, strings.TrimRight(line, " \t"))
+	}
+	return markers
+}
+
+func isKitAbilityCode(code string) bool {
+	return strings.Contains(code, "/feature.ability.")
 }
 
 // renderKitPlate builds the contiguous (no blank-line) raw-HTML `.sc-kit` plate
@@ -110,6 +138,12 @@ func renderKitPlate(fm, body string) string {
 		equip = "&nbsp;"
 	} else {
 		equip = inlineMD(equip)
+		if len(kitFeatureMarkers(body)) > 0 {
+			// Stormwight kits: MkDocs leaves raw-HTML hrefs alone, so they resolve
+			// against the page URL kit/<id>/, one level below the source file's
+			// directory the link was written against.
+			equip = rebaseLinks(equip, "kit", "kit/page")
+		}
 	}
 	sb.WriteString(`<div class="sc-kit__band"><div class="sc-kit__band-head">Equipment</div>` + "\n")
 	sb.WriteString(`<div class="sc-kit__equip">` + equip + `</div></div>` + "\n")
