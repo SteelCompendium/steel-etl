@@ -604,7 +604,7 @@ func TestRenderTraitCard_UntaggedBlockquoteBecomesAside(t *testing.T) {
 	}
 	want := "<p>Prose above.</p>\n" +
 		"<aside class=\"sc-callout\" data-action=\"callout\">\n" +
-		"<div class=\"sc-callout__title\"><span class=\"sc-callout__dia\"></span>Where&#39;s My Maneuver?</div>\n" +
+		"<div class=\"sc-callout__title\"><span class=\"sc-callout__dia\"></span><span>Where&#39;s My Maneuver?</span></div>\n" +
 		"<div class=\"sc-callout__body\">\n" +
 		"<p>First sidebar paragraph.</p>\n" +
 		"<p>Second sidebar paragraph.</p>\n" +
@@ -626,7 +626,7 @@ func TestRenderTraitCard_UntaggedBlockquoteLinkedTitle(t *testing.T) {
 		"> Body text.\n"
 	got := renderTraitCard(fm, body)
 
-	want := `<span class="sc-callout__dia"></span><a href="../tactician-abilities/">Tactician Abilities</a> Explained</div>`
+	want := `<span class="sc-callout__dia"></span><span><a href="../tactician-abilities/">Tactician Abilities</a> Explained</span></div>`
 	if !strings.Contains(got, want) {
 		t.Errorf("linked title missing %q\n%s", want, got)
 	}

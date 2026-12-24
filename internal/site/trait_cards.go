@@ -387,7 +387,9 @@ func renderTraitCallout(block string) string {
 	var b strings.Builder
 	b.WriteString("<aside class=\"sc-callout\" data-action=\"callout\">\n")
 	if title != "" {
-		b.WriteString("<div class=\"sc-callout__title\"><span class=\"sc-callout__dia\"></span>" + traitInline(title) + "</div>\n")
+		// The title is a flex row: the inner span keeps a linked title one item, so
+		// the row's gap falls only after the diamond.
+		b.WriteString("<div class=\"sc-callout__title\"><span class=\"sc-callout__dia\"></span><span>" + traitInline(title) + "</span></div>\n")
 	}
 	b.WriteString("<div class=\"sc-callout__body\">\n")
 	for _, blk := range rest {
