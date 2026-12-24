@@ -239,7 +239,9 @@ func collapseKeywords(kws []string) string {
 }
 
 // statblockKindNoun derives the card's kind-noun from its SCC type-path:
-// companion/retainer families and summoner summons read truer than "Monster".
+// companion/retainer families and summons read truer than "Monster". Rivals are
+// foes the Director runs, so they stay "Monster"; the Rival Summoner's minions,
+// under a summoner path, are summons.
 func statblockKindNoun(scc string) string {
 	_, rest, ok := strings.Cut(strings.TrimSpace(scc), "/")
 	if !ok {
@@ -249,10 +251,13 @@ func statblockKindNoun(scc string) string {
 	switch {
 	case strings.Contains(typePath, "companion"):
 		return "Companion"
+	// Before "retainer": the Devil Detective's summons are
+	// monster.retainer.summoner.minion, and are summons, not retainers.
+	// monster.summon. holds a class's own summon (the Elementalist's).
+	case strings.Contains(typePath, "summoner"), strings.Contains(typePath, "monster.summon."):
+		return "Summon"
 	case strings.Contains(typePath, "retainer"):
 		return "Retainer"
-	case strings.Contains(typePath, "summoner"), strings.Contains(typePath, "rival"):
-		return "Summon"
 	default:
 		return "Monster"
 	}

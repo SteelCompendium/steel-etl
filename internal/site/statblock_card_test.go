@@ -273,10 +273,16 @@ func TestRenderStatblockHead_SixSlot(t *testing.T) {
 
 func TestStatblockKindNoun(t *testing.T) {
 	cases := map[string]string{
-		"mcdm.monsters.v1/monster.goblin.statblock/cutter":               "Monster",
-		"mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf": "Companion",
-		"mcdm.monsters.v1/monster.retainer.statblock/squire":             "Retainer",
-		"mcdm.summoner.v1/monster.minion.summoner.fire.statblock/x":      "Summon",
+		"mcdm.monsters.v1/monster.rival.1st-echelon.statblock/rival-fury":               "Monster",
+		"mcdm.summoner.v1/monster.rival.1st-echelon.statblock/rival-summoner":           "Monster",
+		"mcdm.summoner.v1/monster.rival.1st-echelon.summoner.minion.statblock/skeleton": "Summon",
+		"mcdm.monsters.v1/monster.goblin.statblock/cutter":                              "Monster",
+		"mcdm.beastheart.v1/monster.companion.beastheart.statblock/wolf":                "Companion",
+		"mcdm.monsters.v1/monster.retainer.statblock/squire":                            "Retainer",
+		"mcdm.summoner.v1/monster.minion.summoner.fire.statblock/x":                     "Summon",
+		"mcdm.summoner.v1/monster.retainer.summoner.minion.statblock/gorrre":            "Summon",
+		"mcdm.summoner.v1/monster.retainer.statblock/devil-detective":                   "Retainer",
+		"mcdm.heroes.v1/monster.summon.elementalist.statblock/source-of-earth":          "Summon",
 	}
 	for scc, want := range cases {
 		if got := statblockKindNoun(scc); got != want {
