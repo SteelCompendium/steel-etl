@@ -269,6 +269,17 @@ Downtime projects (`project/*`) and deities (`god/*`) became linkable 2026-05-29
 - **Link:** "complete the Build Airship project", "a temple to Cavall", "blessed by Val"
 - **Don't link:** the project's/god's own section heading; short god names (Val, Ord, Kul) used as ordinary words
 
+#### Feature and ability names
+
+Many class features and abilities are named with plain English words. Link when the words name the feature:
+
+- **Link:** "your Judgment ability", "in your null field"
+- **Don't link:** "tooth and claw", "you parry", "a vessel for divine power" (plain English, also in the feature's own flavor line)
+
+Key test: could you add "feature" or "ability" after the words?
+
+The Fury's Growing Ferocity is `feature.fury.level-1/growing-ferocity`; a stormwight kit's own table is `feature.fury.<kit>/growing-ferocity`.
+
 ### Case and variants
 
 - Match case-insensitively: "fury", "Fury", and "FURY" all match
