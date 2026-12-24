@@ -28,7 +28,7 @@ def excluded(ln):
 rx = re.compile(PATTERN)
 LINKSPAN = re.compile(r"\[[^\]]*\]\(scc(?:\.v\d+)?:[^)]*\)")
 COMMENT = re.compile(r"<!--.*?-->")
-HEADING = re.compile(r"^\s*(>\s*)*#{1,6}\s")
+HEADING = re.compile(r"^\s*(>\s*)*#+\s")
 
 lines = open(DOC, encoding="utf-8").read().split("\n")
 changed = 0
