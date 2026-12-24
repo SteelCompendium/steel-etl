@@ -32,7 +32,7 @@ func buildProjectCardPage(data []byte) ([]byte, bool) {
 	typ := parseFrontmatterField(fm, "type")
 	intro, nodes := parseTraitTree(body)
 	if typ != "project" {
-		// The Imbue Armor/Implement rule leaves also contain enhancement projects.
+		// The Imbue Armor/Implement/Weapon rule leaves also contain enhancement projects.
 		// Other rule pages keep their normal transclusion path.
 		if typ != "rule" || !hasEnhancementProjects(nodes) {
 			return data, false

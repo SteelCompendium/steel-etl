@@ -672,9 +672,9 @@ with `cardHref`, like the names and ledger fields on the same cards: `fishing.md
 `../fishing/` and `../rule/x.md` is written `../../rule/x/`. External and `#anchor`-only
 links stay as they are. A card copied into another page is then re-pointed by `rebaseLinks`.
 
-`embed_cards.go` includes projects in Read/chapter transclusion. Imbue Armor and
-Imbue Implement rule leaves use the same renderer when they contain enhancement
-projects. Links, lists, tables, and non-project headings remain available. The site
+`embed_cards.go` includes projects in Read/chapter transclusion. The Imbue Armor,
+Imbue Implement and Imbue Weapon rule leaves use the same renderer because they
+contain enhancement projects. Links, lists, tables, and non-project headings remain available. The site
 stylesheet is `v2/docs/stylesheets/steel-project.css`.
 
 The parser only promotes a quoted H6+ heading to a section when it has an explicit

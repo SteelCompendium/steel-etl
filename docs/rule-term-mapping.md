@@ -77,7 +77,7 @@ separately (see "Collisions resolved" at the bottom).
 | Edge | edge, edges | new-rule | mcdm.heroes.v1/rule.dice/edge | `##### Edge` (727) | +2 bonus. |
 | EoT | EoT | new-rule | mcdm.heroes.v1/rule.combat/end-of-turn | `##### End of Next Turn (EoT)` (4540) | Abbreviation for end-of-turn effect duration. |
 | Enemy | enemy, enemies | new-rule | mcdm.heroes.v1/rule.combat/enemy | `##### Enemy` (4357) | Its own dedicated heading. |
-| Enhancement | enhancement, enhancements | new-rule | mcdm.heroes.v1/rule.treasure/enhancement | `##### Imbue Armor` (23002) | Crafting-applied treasure property; defined under Imbue Treasure (armor/implement/weapon enhancement subsections follow). |
+| Enhancement | enhancement, enhancements | reuse | mcdm.heroes.v1/project/imbue-treasure | (existing) | Crafting-applied treasure property; the Imbue Treasure project's text holds its general rules (SC-772). `rule.treasure/enhancement` is still the code of the Imbue Armor section and is not the target for the word. |
 | Experience (XP) | Experience, XP, experience points | new-rule | mcdm.heroes.v1/rule.resource/experience | `#### Experience` (854) | |
 | Falling | falling, fall, falls, fell | new-rule | mcdm.heroes.v1/rule.health/falling | `#### Falling` (21656) | Falling damage rule; defined in glossary, mechanics under Forced Into a Fall. Flag for a dedicated heading. |
 | Flanking | flanking, flank, flanked | new-rule | mcdm.heroes.v1/rule.combat/flanking | `### Flanking` (21915) | |
@@ -201,7 +201,7 @@ separately (see "Collisions resolved" at the bottom).
 ## Summary
 
 - **Total terms:** 170 (every glossary headword on lines 112–584).
-- **new-rule:** 123 · **reuse:** 46 · **skip:** 1 (`Malice`).
+- **new-rule:** 109 · **reuse:** 60 · **skip:** 1 (`Malice`).
 - **new-rule terms with NO suitable heading (flagged in Notes):** 14. Each carries a
   "NO HEADING — …" note with a best nearest-parent code, so links resolve even before a
   dedicated heading is authored. These want either a new headed section or acceptance of the

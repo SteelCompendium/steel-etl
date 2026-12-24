@@ -2,7 +2,7 @@
 
 Originally generated from `classification.json`; now **manually curated and canonical** (it carries skill subgroups, disambiguation notes, and the project/god sections). The former `scripts/gen_linking_reference.py` generator was retired because it could not reproduce this file — maintain it by hand. See `linking-guide.md` for rules.
 
-**Total linkable terms:** 582 (Heroes book, `mcdm.heroes.v1`).
+**Total linkable terms:** 583 (Heroes book, `mcdm.heroes.v1`).
 
 > **Other books.** This table is the Heroes-book term set, used for **cross-book**
 > links from any book. Each other book's own terms live in its own reference file:
@@ -641,7 +641,7 @@ Each class's Heroic Resource feature (`feature.<class>.level-1/<resource>`). Add
 
 ## Rules (`rule.<group>/<term>`)
 
-Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anchored to the rules section that defines the term; the Introduction glossary headwords link here. 108 terms across 12 groups. See `docs/rule-term-mapping.md` for the full term→anchor mapping and `docs/superpowers/plans/2026-06-07-rule-glossary-scc-linking.md`.
+Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anchored to the rules section that defines the term; the Introduction glossary headwords link here. 109 terms across 12 groups. See `docs/rule-term-mapping.md` for the full term→anchor mapping and `docs/superpowers/plans/2026-06-07-rule-glossary-scc-linking.md`.
 
 **Disambiguation required.** Many of these are common English words. Link ONLY the game-mechanic use, not ordinary prose:
 
@@ -780,15 +780,20 @@ Rules-glossary terms (added 2026-06-07). Each is a `rule.<group>/<id>` code anch
 | Patience | patience | `mcdm.heroes.v1/rule.negotiation/patience` |
 | Pitfall | pitfall, pitfalls | `mcdm.heroes.v1/rule.negotiation/pitfall` |
 
-### treasure (5)
+### treasure (6)
 
 | Display Name | Variants | SCC Code |
 |-------------|----------|----------|
 | Consumable | consumable, consumables | `mcdm.heroes.v1/rule.treasure/consumable` |
-| Enhancement | enhancement, enhancements | `mcdm.heroes.v1/rule.treasure/enhancement` |
+| Enhancement | enhancement, enhancements | `mcdm.heroes.v1/project/imbue-treasure` |
 | Implement | implement, implements | `mcdm.heroes.v1/rule.treasure/implement` |
+| Imbue Weapon | imbue weapon | `mcdm.heroes.v1/rule.treasure/imbue-weapon` |
 | Leveled Treasure | leveled treasure, leveled treasures | `mcdm.heroes.v1/rule.treasure/leveled-treasure` |
 | Trinket | trinket, trinkets | `mcdm.heroes.v1/rule.treasure/trinket` |
+
+"Enhancement" opens the Imbue Treasure project, which has the general rules on enhancements; inside
+that project's own text it is not linked. `mcdm.heroes.v1/rule.treasure/enhancement` is the code of the
+Imbue Armor section, so never link the word to it (SC-772; a corpus test fails on such a link).
 
 ### world (4)
 
