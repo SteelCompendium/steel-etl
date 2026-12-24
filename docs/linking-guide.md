@@ -3,8 +3,9 @@
 Instructions for adding scc.v1: cross-reference links to the input document
 (`input/heroes/Draw Steel Heroes.md`). Designed to be picked up by any AI
 session and followed step by step. The same rules apply to the other books'
-sources; the **Summoner book** and **Monsters book** each have their own term
-table (`docs/summoner-linking-reference.md`, `docs/monsters-linking-reference.md`);
+sources; the **Summoner**, **Monsters** and **Beastheart** books each have their own
+term table (`docs/summoner-linking-reference.md`, `docs/monsters-linking-reference.md`,
+`docs/beastheart-linking-reference.md`);
 cross-book links to Heroes always use the table in `docs/linking-reference.md`.
 
 > **2026-06-12 — Monsters book linked (done).** Full sweep of
@@ -199,6 +200,13 @@ the class whose section you are in (in the Conduit section, "Blessing of Life" i
 `feature.conduit.level-4/blessing-of-life`, not the Censor's, whose rules differ).
 A corpus test (`internal/content/class_feature_link_lint_test.go`) fails on a link
 to another class's copy (SC-418).
+
+### Companion stat blocks: ability tables stay plain
+
+In a Beastheart companion's stat block, never link a term in an ability table
+(keywords, action type, distance, target). The stat block page prints the keyword
+chips as they are in the data, so `[Melee](…)` shows as raw text. Effects, features
+and advancement features link as usual.
 
 ### ⚠️ Footgun: linking a keyword can break body-text parsers
 

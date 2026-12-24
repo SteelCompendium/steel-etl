@@ -17,6 +17,8 @@ archives) live in the workspace `docs/`.
   decision (new-rule / reuse-existing / skip) from the `rule.*` type introduction
 - [`summoner-linking-reference.md`](summoner-linking-reference.md) — Summoner-book
   linking reference
+- [`beastheart-linking-reference.md`](beastheart-linking-reference.md) — Beastheart-book
+  linking rules and own terms
 - [`card-data-parity.md`](card-data-parity.md) — checklist for promoting
   card-surfaced fields into frontmatter + both schema copies
 - [`superpowers/`](superpowers/) — per-effort plans/specs/prompts from skill-driven
