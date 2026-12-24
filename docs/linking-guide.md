@@ -313,6 +313,17 @@ word "enhancement" after it links to `project/imbue-treasure`, and "armor",
 A term with several equal pages and no single target stays unlinked: "Color
 Cloak (any color)" has a blue, a red and a yellow page.
 
+A treasure's project labels link in every book as they do in Heroes: "Item
+Prerequisite", "Project Source", and "Project Roll" and "Characteristic"
+separately, plus the characteristics named after them. "Project Goal" stays
+plain.
+
+#### Chapters and sections of another book
+
+In "See Perks in Draw Steel: Heroes" or "the Minions section of Draw Steel:
+Monsters", link the name only, to the chapter or rule page that explains it.
+"chapter", "section" and the book title stay plain.
+
 #### Feature and ability names
 
 Many class features and abilities are named with plain English words. Link when the words name the feature:

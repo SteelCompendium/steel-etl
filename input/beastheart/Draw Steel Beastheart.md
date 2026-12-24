@@ -1012,7 +1012,7 @@ While the wolf is rampaging, you and the wolf are surrounded by an aura of dread
 <!-- @type: feature | @id: adding-and-subtracting-actions | @level: 1 -->
 ### Adding and Subtracting Actions
 
-Although you and your companion share your action economy, you are treated as separate creatures for effects that grant or remove main actions, maneuvers, and move actions. For instance, the talent's Applied Chronometrics ability grants an extra maneuver. If both you and your companion are targeted by the ability, you both gain extra maneuvers.
+Although you and your companion share your action economy, you are treated as separate creatures for effects that grant or remove main actions, maneuvers, and move actions. For instance, the [talent's](scc.v1:mcdm.heroes.v1/class/talent) [Applied Chronometrics](scc.v1:mcdm.heroes.v1/feature.ability.talent.level-2/applied-chronometrics) ability grants an extra maneuver. If both you and your companion are targeted by the ability, you both gain extra maneuvers.
 
 Similarly, the [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) condition limits what a creature can do on their turn. Being [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) works the same on you and your companion as it does on other creatures; whoever is [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) can only do one thing on their turn (a move action, maneuver, or main action). You being [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) has no effect on your companion, and vice versa.
 
@@ -1244,7 +1244,7 @@ Your wild nature grants you a triggered action, as shown on the Wild Nature Trig
 <!-- @type: feature | @id: kit | @level: 1 -->
 ##### Kit
 
-You can use and gain the benefits of a kit. See the Kits chapter of Draw Steel: Heroes for more information.
+You can use and gain the benefits of a kit. See the [Kits](scc.v1:mcdm.heroes.v1/chapter/kits) chapter of Draw Steel: Heroes for more information.
 
 You and your companion both gain the benefits of the kit, with the following exceptions:
 
@@ -2473,7 +2473,7 @@ This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) 
 
 **Keywords:** Magic, Neck
 
-**Item Prerequisite:** One collar worn by a royal pet **Project Source:** Texts or lore in Vaslorian **Project Roll Characteristic:** Reason or Intuition
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** One collar worn by a royal pet **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Vaslorian **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 150
 
@@ -2486,11 +2486,11 @@ This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) 
 
 **Keywords:** Magic, Ring
 
-**Item Prerequisite:** A ruby retrieved from an ancient sky elf ruin
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A ruby retrieved from an ancient sky elf ruin
 
-**Project Source:** Texts or lore in Hyrallic
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Hyrallic
 
-**Project Roll Characteristic:** Reason, Intuition, or Presence
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 150
 
@@ -2503,11 +2503,11 @@ This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) 
 
 **Keywords:** Neck, Psionic
 
-**Item Prerequisite:** Jewelry worn by a voiceless talker
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Jewelry worn by a voiceless talker
 
-**Project Source:** Texts or lore in Variac
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Variac
 
-**Project Roll Characteristic:** Reason, Intuition, or Presence
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 150
 
@@ -2525,11 +2525,11 @@ This section presents a 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Keywords:** Magic, Neck
 
-**Item Prerequisite:** An incisor from a werewolf
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An incisor from a werewolf
 
-**Project Source:** Sagas in High Kuric
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Sagas in High Kuric
 
-**Project Roll Characteristic:** Might or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 300
 
@@ -2547,9 +2547,9 @@ This section presents a 3rd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Keywords:** Neck, Psionic 
 
-**Item Prerequisite:** Lightbender fur **Project Source:** Texts or lore in Hyrallic
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Lightbender fur **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Hyrallic
 
-**Project Roll Characteristic:** Reason, Intuition, or Presence
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 450
 
@@ -2567,9 +2567,9 @@ This section presents a 4th-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Keywords:** Magic, Neck
 
-**Item Prerequisite:** A creature's feather given as a gift by the creature
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A creature's feather given as a gift by the creature
 
-**Project Source:** Texts or lore in Khelt and Yllric **Project Roll Characteristic:** Agility or Intuition
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Khelt and Yllric **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 600
 
@@ -2591,9 +2591,9 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Keywords:** Heavy Armor, Magic
 
-**Item Prerequisite:** Melted-down dragon knight armor **Project Source:** Texts or lore in Vaslorian and Vastariax
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Melted-down dragon knight armor **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Vaslorian and Vastariax
 
-**Project Roll Characteristic:** Might or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2610,11 +2610,11 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Keywords:** Light Armor, Magic
 
-**Item Prerequisite:** A leash from an archfey's hunting pack
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A leash from an archfey's hunting pack
 
-**Project Source:** Texts or lore in Khelt
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Khelt
 
-**Project Roll Characteristic:** Agility or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2631,9 +2631,9 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Keywords:** Magic, Shield
 
-**Item Prerequisite:** Strands from the manes of nine lions
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Strands from the manes of nine lions
 
-**Project Source:** Texts or lore in Vaslorian **Project Roll Characteristic:** Might or Intuition
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Vaslorian **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2650,7 +2650,7 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Keywords:** Magic, Medium Armor
 
-**Item Prerequisite:** The scales of a slain thorn dragon **Project Source:** Texts or lore in the First Language **Project Roll Characteristic:** Agility or Intuition
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The scales of a slain thorn dragon **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in the First Language **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2672,11 +2672,11 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Keywords:** Bow, Magic
 
-**Item Prerequisite:** A bow used to shoot an apple from someone's head
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A bow used to shoot an apple from someone's head
 
-**Project Source:** Texts or lore in Yllric
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Yllric
 
-**Project Roll Characteristic:** Agility, Reason, or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2691,9 +2691,9 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 *This paired helmet and barding face shield are each set with a pair of curving metal horns.*
 
-**Keywords:** Heavy Weapon, Magic **Item Prerequisite:** The horns of a minotaur **Project Source:** Epic poem in High Kuric
+**Keywords:** Heavy Weapon, Magic **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The horns of a minotaur **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Epic poem in High Kuric
 
-**Project Roll Characteristic:** Might, Reason, or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2708,9 +2708,9 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 *The arm-length claws jutting from your armor are your only weapon.* 
 
-**Keywords:** Magic, Medium Weapon **Item Prerequisite:** The claws of a dragon
+**Keywords:** Magic, Medium Weapon **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The claws of a dragon
 
-**Project Source:** Texts or lore in the First Language **Project Roll Characteristic:** Might, Reason, or Intuition
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in the First Language **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -2727,11 +2727,11 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Keywords:** Light Weapon, Magic
 
-**Item Prerequisite:** The stinger from a manticore's tail
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The stinger from a manticore's tail
 
-**Project Source:** Texts or lore in Khemharic
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Khemharic
 
-**Project Roll Characteristic:** Agility, Reason, or Intuition
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 

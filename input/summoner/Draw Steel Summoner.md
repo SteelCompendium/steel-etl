@@ -1476,7 +1476,7 @@ As a 2nd-level [summoner](scc.v1:mcdm.summoner.v1/class/summoner), you gain the 
 <!-- @type: feature | @id: perk | @level: 2 -->
 #### Perk
 
-You gain an [intrigue](scc.v1:mcdm.heroes.v1/skill.group/intrigue), [lore](scc.v1:mcdm.heroes.v1/skill.group/lore), or supernatural [perk](scc.v1:mcdm.summoner.v1/feature.summoner.level-2/perk) of your choice. See Perks in Draw Steel: Heroes for more information.
+You gain an [intrigue](scc.v1:mcdm.heroes.v1/skill.group/intrigue), [lore](scc.v1:mcdm.heroes.v1/skill.group/lore), or supernatural [perk](scc.v1:mcdm.summoner.v1/feature.summoner.level-2/perk) of your choice. See [Perks](scc.v1:mcdm.heroes.v1/chapter/perks) in Draw Steel: Heroes for more information.
 
 <!-- @type: feature | @id: summoners-dominion | @level: 2 | @feature_source: circle -->
 #### Summoner's Dominion
@@ -2107,7 +2107,7 @@ The chain lasts until the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.c
 <!-- @type: feature | @id: perk | @level: 4 -->
 #### Perk
 
-You gain any one [perk](scc.v1:mcdm.summoner.v1/feature.summoner.level-4/perk) of your choice. See Perks in Draw Steel: Heroes for more information.
+You gain any one [perk](scc.v1:mcdm.summoner.v1/feature.summoner.level-4/perk) of your choice. See [Perks](scc.v1:mcdm.heroes.v1/chapter/perks) in Draw Steel: Heroes for more information.
 
 <!-- @type: feature | @id: skill | @level: 4 -->
 #### Skill
@@ -2521,7 +2521,7 @@ As a 6th-level [summoner](scc.v1:mcdm.summoner.v1/class/summoner), you gain the 
 <!-- @type: feature | @id: perk | @level: 6 -->
 #### Perk
 
-You gain an [interpersonal](scc.v1:mcdm.heroes.v1/skill.group/interpersonal), [lore](scc.v1:mcdm.heroes.v1/skill.group/lore), or supernatural perk of your choice. See Perks in Draw Steel: Heroes for more information.
+You gain an [interpersonal](scc.v1:mcdm.heroes.v1/skill.group/interpersonal), [lore](scc.v1:mcdm.heroes.v1/skill.group/lore), or supernatural perk of your choice. See [Perks](scc.v1:mcdm.heroes.v1/chapter/perks) in Draw Steel: Heroes for more information.
 
 <!-- @type: feature | @id: return-to-the-source | @level: 6 | @feature_source: circle -->
 #### Return to the Source
@@ -2546,7 +2546,7 @@ At the end of the [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you an
 
 Your maximum number of [followers](scc.v1:mcdm.heroes.v1/rule.general/follower) increases by 2.
 
-You can summon and recruit an artisan [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) and a sage [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) that share a keyword with a minion you can summon. These followers can be creatures from your portfolio or preexisting denizens of your circle's source manifold. See Follower Types under Attract Followers in Draw Steel: Heroes for information on constructing your followers' stats.
+You can summon and recruit an artisan [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) and a sage [follower](scc.v1:mcdm.heroes.v1/rule.general/follower) that share a keyword with a minion you can summon. These followers can be creatures from your portfolio or preexisting denizens of your circle's source manifold. See [Follower Types](scc.v1:mcdm.heroes.v1/rule.general/follower-types) under [Attract Followers](scc.v1:mcdm.heroes.v1/rule.general/follower) in Draw Steel: Heroes for information on constructing your followers' stats.
 
 <!-- @type: feature | @id: kit-improvement | @level: 6 -->
 #### Kit Improvement
@@ -2679,7 +2679,7 @@ As an 8th-level [summoner](scc.v1:mcdm.summoner.v1/class/summoner), you gain the
 <!-- @type: feature | @id: perk | @level: 8 -->
 #### Perk
 
-You gain any one perk of your choice. See Perks in Draw Steel: Heroes for more information.
+You gain any one perk of your choice. See [Perks](scc.v1:mcdm.heroes.v1/chapter/perks) in Draw Steel: Heroes for more information.
 
 <!-- @type: feature | @id: 8th-level-circle-feature | @level: 8 | @feature_source: circle -->
 #### 8th-Level Circle Feature
@@ -3156,7 +3156,7 @@ As a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity, you summon
 <!-- @type: feature | @id: perk | @level: 10 -->
 #### Perk
 
-You gain an [intrigue](scc.v1:mcdm.heroes.v1/skill.group/intrigue), [interpersonal](scc.v1:mcdm.heroes.v1/skill.group/interpersonal), or supernatural perk of your choice. See Perks in Draw Steel: Heroes for more information.
+You gain an [intrigue](scc.v1:mcdm.heroes.v1/skill.group/intrigue), [interpersonal](scc.v1:mcdm.heroes.v1/skill.group/interpersonal), or supernatural perk of your choice. See [Perks](scc.v1:mcdm.heroes.v1/chapter/perks) in Draw Steel: Heroes for more information.
 
 <!-- @type: feature | @id: skill | @level: 10 -->
 #### Skill
@@ -3184,11 +3184,11 @@ The following 1st-echelon [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket)
 
 **Keywords:** Arms, Magic
 
-**Item Prerequisite:** The tail of a [size](scc.v1:mcdm.heroes.v1/rule.character/size) 3 or larger rattlesnake
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The tail of a [size](scc.v1:mcdm.heroes.v1/rule.character/size) 3 or larger rattlesnake
 
-**Project Source:** Texts or lore in Anjali
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Anjali
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 150
 
@@ -3208,11 +3208,11 @@ The following 2nd-echelon [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket
 
 **Keywords:** Magic
 
-**Item Prerequisite:** A vial of pitling spit, and a jar of human blood
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A vial of pitling spit, and a jar of human blood
 
-**Project Source:** Texts or lore in Tholl
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Tholl
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 300
 
@@ -3225,11 +3225,11 @@ The following 2nd-echelon [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket
 
 **Keywords:** Arms, Magic
 
-**Item Prerequisite:** Blood-soaked chains that restrained a demon for at least 30 days
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Blood-soaked chains that restrained a demon for at least 30 days
 
-**Project Source:** Texts or lore in the Tholl
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in the Tholl
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 300
 
@@ -3244,11 +3244,11 @@ The following 2nd-echelon [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket
 
 **Keywords:** Magic
 
-**Item Prerequisite:** Twenty lightning bolts frozen in time
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Twenty lightning bolts frozen in time
 
-**Project Source:** Texts or lore in the First Language
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in the First Language
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 300
 
@@ -3268,11 +3268,11 @@ The following 3rd-echelon [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket
 
 **Keywords:** Magic, Psionic
 
-**Item Prerequisite:** A spool of silk, a plank of stage wood, and the soul of a famous performer
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A spool of silk, a plank of stage wood, and the soul of a famous performer
 
-**Project Source:** A record of a soulbinder ritual in Anjali
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** A record of a soulbinder ritual in Anjali
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -3291,13 +3291,13 @@ You can also pull the strings of your allies to keep them out of harm's way. Whe
 
 **Keywords:** Magic
 
-**Item Prerequisite:** The remains of an elemental
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The remains of an elemental
 
-**Project Source:** Records in Rhorvic
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Records in Rhorvic
 
 **Special:** The treasure must be crafted within a cave in Quintessence
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -3312,11 +3312,11 @@ Additionally, you can shatter and destroy the crystallized essence as a maneuver
 
 **Keywords:** Magic
 
-**Item Prerequisite:** A king's cape and a solid gold flagpole
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A king's cape and a solid gold flagpole
 
-**Project Source:** Texts or lore in Caelian
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -3336,11 +3336,11 @@ The following 4th-echelon [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket
 
 **Keywords:** Magic
 
-**Item Prerequisite:** A mundane broom, a hag's hut, and a hag's kiss
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A mundane broom, a hag's hut, and a hag's kiss
 
-**Project Source:** Texts or lore in Khelt
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Khelt
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 600
 
@@ -3357,11 +3357,11 @@ While riding in the hagbasket, [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/pow
 
 **Keywords:** Magic
 
-**Item Prerequisite:** A king's deathbed veil and a solid brass flagpole
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A king's deathbed veil and a solid brass flagpole
 
-**Project Source:** Texts or lore in Caelian
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 600
 
@@ -3385,11 +3385,11 @@ The following [implements](scc.v1:mcdm.heroes.v1/rule.treasure/implement) were d
 
 **Keywords:** Implement, Magic
 
-**Item Prerequisite:** A silver ingot and a written strategy from 33 warleaders
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A silver ingot and a written strategy from 33 warleaders
 
-**Project Source:** Texts or lore in Caelian
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
 
-**Project Roll Characteristic:** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 450
 
@@ -3408,11 +3408,11 @@ The following [implements](scc.v1:mcdm.heroes.v1/rule.treasure/implement) were d
 
 **Keywords:** Implement, Magic
 
-**Item Prerequisite:** A tree branch and fealty from three hundred or more sworn followers
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A tree branch and fealty from three hundred or more sworn followers
 
-**Project Source:** Texts or lore in Zaliac
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Zaliac
 
-**Project Roll Characteristic:** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence)
 
 **Project Goal:** 450
 
@@ -3429,11 +3429,11 @@ The following [implements](scc.v1:mcdm.heroes.v1/rule.treasure/implement) were d
 
 **Keywords:** Implement, Magic
 
-**Item Prerequisite:** The spiral shell of a fallen armory snail and whirlwinds captured from Quintessence
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** The spiral shell of a fallen armory snail and whirlwinds captured from Quintessence
 
-**Project Source:** Texts or lore in Kalliak
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Kalliak
 
-**Project Roll Characteristic:** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -3450,11 +3450,11 @@ The following [implements](scc.v1:mcdm.heroes.v1/rule.treasure/implement) were d
 
 **Keywords:** Implement, Magic
 
-**Item Prerequisite:** An iron ingot and a singing tree's wood found in Arcadia
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An iron ingot and a singing tree's wood found in Arcadia
 
-**Project Source:** Texts or lore in Khelt
+**[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Khelt
 
-**Project Roll Characteristic:** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
+**[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
@@ -4222,7 +4222,7 @@ The [summoner](scc.v1:mcdm.summoner.v1/class/summoner) is a specialized class th
 
 ## For Players
 
-You now have a piece of the Director's power in your hands! The [summoner](scc.v1:mcdm.summoner.v1/class/summoner)'s rules assume you're familiar with the Minions section of Draw Steel: Monsters; it's useful to understand how minions are usually deployed, even if your army of minions works a little differently.
+You now have a piece of the Director's power in your hands! The [summoner](scc.v1:mcdm.summoner.v1/class/summoner)'s rules assume you're familiar with the [Minions](scc.v1:mcdm.monsters.v1/rule.organization/minion) section of Draw Steel: Monsters; it's useful to understand how minions are usually deployed, even if your army of minions works a little differently.
 
 If you're familiar with and enjoy playing worker placement and real-time strategy games, you'll feel right at home with the [summoner](scc.v1:mcdm.summoner.v1/class/summoner). Their playstyle revolves around high-level planning and multitasking both in and out of combat, and most of our advice here revolves around giving you easy goals to focus on while learning the ropes of the class.
 
