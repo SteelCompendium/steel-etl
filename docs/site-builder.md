@@ -377,7 +377,7 @@ the card grid). There is **no phantom `group/` folder card** (the relocation mea
 `.sc-folder` group cards (`usesFolderIndex`) and each group dir a `.sc-card` skill grid
 (`buildCardsContent`).
 
-**Echelon prose** (SC-345). The demon, rival, undead and war-dog books' echelon sections
+**Echelon prose** (SC-345). The demon, rival, undead and war-dog groups' echelon sections
 are `@type: monster-group` containers with no page of their own, so `MonsterParser` puts
 their headings and prose in the group page body (`monsterGroupBody`, not their
 statblocks or featureblocks). `mergeGroupLanding` cuts that lore at the book's

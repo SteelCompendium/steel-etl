@@ -99,6 +99,8 @@ func TestMonsterParser_KeepsEchelonProse(t *testing.T) {
 	}
 	sec.Children = []*parser.Section{
 		newSection("Dark Places", 3, nil, "Dark lore."),
+		newSection("Undead Malice", 9, map[string]string{"type": "featureblock"}, "Group featureblock text."),
+		newSection("Zombie", 7, map[string]string{"type": "statblock"}, "Group statblock text."),
 		echelon,
 		lithgekh,
 	}

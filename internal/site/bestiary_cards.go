@@ -203,7 +203,8 @@ func echelonSectionHeading(echelonDir string) string {
 }
 
 // bookEchelonHeadingRe matches the book's heading over a group's echelon section
-// ("### War Dogs-1st Echelon"), capturing the ordinal.
+// ("### War Dogs-1st Echelon"), capturing the ordinal. It assumes every heading
+// ending in "-Nth Echelon" in a group's text is that group's echelon section.
 var bookEchelonHeadingRe = regexp.MustCompile(`(?m)^#{1,6}[ \t]+.+-(\d(?:st|nd|rd|th)) Echelon[ \t]*$`)
 
 // echelonLore is the book prose for one echelon of a monster group.

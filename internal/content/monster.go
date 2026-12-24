@@ -231,10 +231,10 @@ func (p *MonsterParser) Parse(ctx *context.ContextStack, section *parser.Section
 }
 
 // monsterGroupBody is the group page's body: FullBodySource plus the heading and
-// prose of each @type: monster-group child (a group's echelon sections), in
-// document order. Those containers have no page of their own, so without this
-// their prose is on no page (SC-345). Statblocks and featureblocks have their
-// own pages and stay out.
+// prose of each DIRECT @type: monster-group child (a group's echelon sections),
+// in document order; a monster-group nested deeper is not kept. Those containers
+// have no page of their own, so without this their prose is on no page (SC-345).
+// Statblocks and featureblocks have their own pages and stay out.
 func monsterGroupBody(section *parser.Section) string {
 	var parts []string
 	if section.BodySource != "" {
