@@ -1244,7 +1244,7 @@ Your wild nature grants you a triggered action, as shown on the Wild Nature Trig
 <!-- @type: feature | @id: kit | @level: 1 -->
 ##### Kit
 
-You can use and gain the benefits of a kit. See the <u>Kits</u> chapter of Draw Steel: Heroes for more information.
+You can use and gain the benefits of a kit. See the Kits chapter of Draw Steel: Heroes for more information.
 
 You and your companion both gain the benefits of the kit, with the following exceptions:
 
