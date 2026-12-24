@@ -280,6 +280,17 @@ Key test: could you add "feature" or "ability" after the words? A link also stay
 
 The Fury's Growing Ferocity is `feature.fury.level-1/growing-ferocity`; a stormwight kit's own table is `feature.fury.<kit>/growing-ferocity`.
 
+#### Rules, complications, titles, careers, kits and perks
+
+Rules, complications, titles, careers, kits and perks are often named with everyday words. Link when the words are used in that sense:
+
+- **Link:** "at the start of your turn", "your familiar", "the Monarch title"
+- **Don't link:** "turn invisible", "vines burst forth", "lightning speed", "no interest in", "followers of Cavall", "a bounty hunter"
+
+Key test: would the page the link opens explain the word as it is used in this sentence?
+
+"animal form" is `feature.elementalist.level-2/disciple-of-the-green` in the Elementalist's rules, `feature.fury.stormwight-kits/aspect-benefits-and-animal-form` in the Fury's, and the complication only in its own section.
+
 ### Case and variants
 
 - Match case-insensitively: "fury", "Fury", and "FURY" all match
