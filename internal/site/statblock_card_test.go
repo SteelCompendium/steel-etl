@@ -403,3 +403,21 @@ func TestStatblockCard_MultiRoll_Snackies(t *testing.T) {
 		t.Errorf("derived-label head should have no chars span:\n%s", secondHead)
 	}
 }
+
+// The scroll-in mini header is aria-hidden plain text: a linked meta value shows
+// its link text there, never raw markdown or an anchor.
+func TestRenderStatblockSticky_MetaLinksAsPlainText(t *testing.T) {
+	got := renderStatblockSticky(sbIsland{Meta: sbMeta{
+		Immunity: "Attuned 3 (see [Elementally Attuned](../ea.md))",
+		Weakness: "[Fire](../fire.md) 2",
+		Movement: "[Fly](../fly.md)",
+		Captain:  sbCaptain{Label: "Skills", Value: "[Sneak](../sneak.md), [Hide](../hide.md)"},
+	}})
+	want := `<div class="sb__sticky-row2"><span class="sm"><b>Movement</b>Fly</span>` +
+		`<span class="sm"><b>Skills</b>Sneak, Hide</span>` +
+		`<span class="sm"><b>Immunity</b>Attuned 3 (see Elementally Attuned)</span>` +
+		`<span class="sm"><b>Weakness</b>Fire 2</span></div>`
+	if !strings.Contains(got, want) {
+		t.Errorf("sticky row2 should carry link text only; got:\n%s", got)
+	}
+}

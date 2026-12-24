@@ -294,7 +294,8 @@ func renderStatblockSticky(d sbIsland) string {
 	)
 	var meta strings.Builder
 	for _, kv := range metaPairs {
-		meta.WriteString(`<span class="sm"><b>` + sbEsc(kv[0]) + `</b>` + sbEsc(kv[1]) + `</span>`)
+		// Link text only: the bar is aria-hidden, so it must hold no anchors.
+		meta.WriteString(`<span class="sm"><b>` + sbEsc(kv[0]) + `</b>` + sbEsc(linkText(kv[1])) + `</span>`)
 	}
 	return `<div class="sb__sticky" aria-hidden="true">` +
 		`<div class="sb__sticky-inner">` +
