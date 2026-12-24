@@ -91,6 +91,8 @@ The parser extracts most structured data from the **body text** of each section 
 | Action type | **Yes** — extracted from action line | `@action` (only if body parse fails) |
 | Cost | Partially — from heading or body | `@cost` (when not in heading text) |
 
+A cost in the heading is a trailing `(N Resource)` or `(N+ Resource)` parenthetical (`#### Call Forth (1+ Essence)`). It is removed from the name, and on `ability` and `feature` sections it fills `cost` unless a non-empty `@cost` is present, which wins.
+
 **Rule of thumb:** Don't annotate what the parser can extract from the content. Use annotation fields only as overrides for exceptional cases where the body structure is non-standard.
 
 ## Content Types

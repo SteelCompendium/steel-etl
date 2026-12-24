@@ -31,11 +31,16 @@ func (p *AbilityParser) Parse(ctx *context.ContextStack, section *parser.Section
 		"type": "ability",
 	}
 
+	// An explicit @cost annotation wins over the heading's trailing "(N Resource)"
+	// parenthetical, which CleanHeading strips from the name (mirrors feature.go).
+	if v := section.Annotation["cost"]; v != "" {
+		fm["cost"] = v
+	} else if cost := extractCostSuffix(section.Heading); cost != "" {
+		fm["cost"] = cost
+	}
+
 	// Extract from annotation (explicit overrides)
 	if ann := section.Annotation; ann != nil {
-		if v, ok := ann["cost"]; ok {
-			fm["cost"] = v
-		}
 		if v, ok := ann["subtype"]; ok {
 			fm["subtype"] = v
 		}

@@ -11,7 +11,7 @@ import (
 var (
 	nonAlphaNum   = regexp.MustCompile(`[^a-z0-9]+`)
 	leadTrail     = regexp.MustCompile(`^-+|-+$`)
-	costSuffixRe  = regexp.MustCompile(`\s*\((\d+\s+\w+)\)\s*$`)
+	costSuffixRe  = regexp.MustCompile(`\s*\((\d+\+?\s+\w+)\)\s*$`)
 	domainsLineRe = regexp.MustCompile(`(?m)^\*\*Domains:\*\*\s*(.+)$`)
 )
 
@@ -81,6 +81,12 @@ func extractCostSuffix(s string) string {
 		return strings.TrimSpace(m[1])
 	}
 	return ""
+}
+
+// SplitCostSuffix splits a heading into its bare name and the cost in its
+// trailing parenthetical ("" when the heading has none).
+func SplitCostSuffix(s string) (name, cost string) {
+	return CleanHeading(s), extractCostSuffix(s)
 }
 
 // extractDomains pulls the comma-separated domain list from a god/saint body's

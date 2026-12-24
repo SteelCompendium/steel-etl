@@ -593,18 +593,6 @@ func traitOrigin(fm string) string {
 
 var sccLevelRe = regexp.MustCompile(`level-(\d+)`)
 
-// traitCostSuffixRe matches a heading's trailing "(N Unit)" cost parenthetical
-// (mirrors content.costSuffixRe). splitCostSuffix strips it from a sub-trait
-// heading and returns the bare name plus the captured cost ("" when absent).
-var traitCostSuffixRe = regexp.MustCompile(`\s*\((\d+\s+\w+)\)\s*$`)
-
-func splitCostSuffix(s string) (name, cost string) {
-	if m := traitCostSuffixRe.FindStringSubmatch(s); m != nil {
-		return strings.TrimSpace(traitCostSuffixRe.ReplaceAllString(s, "")), strings.TrimSpace(m[1])
-	}
-	return s, ""
-}
-
 // parseTraitTree splits a trait page body into the leading intro markdown (before
 // the first heading) and the heading subtree rebuilt by level.
 func parseTraitTree(body string) (intro string, roots []*traitNode) {
@@ -618,7 +606,7 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 	var flat []*traitNode
 	for i, loc := range locs {
 		level := loc[3] - loc[2] // length of the leading '#' run
-		name, cost := splitCostSuffix(strings.TrimSpace(body[loc[4]:loc[5]]))
+		name, cost := content.SplitCostSuffix(strings.TrimSpace(body[loc[4]:loc[5]]))
 		scc := ""
 		sub := ""
 		if loc[6] >= 0 {

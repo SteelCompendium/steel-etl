@@ -538,6 +538,18 @@ b body`
 	}
 }
 
+// A sub-heading's "(N+ Resource)" cost leaves the name and fills the cost slot,
+// by the same rule the parsers use.
+func TestParseTraitTree_PlusCostSuffix(t *testing.T) {
+	_, roots := parseTraitTree("## Call Forth (1+ Essence)\n\nbody")
+	if len(roots) != 1 {
+		t.Fatalf("expected 1 root, got %d", len(roots))
+	}
+	if roots[0].name != "Call Forth" || roots[0].cost != "1+ Essence" {
+		t.Errorf("name, cost = %q, %q; want %q, %q", roots[0].name, roots[0].cost, "Call Forth", "1+ Essence")
+	}
+}
+
 // A callout block embedded in a feature body must render as a recessed
 // `.sc-callout` aside — never leak its `<!--` comment or `>` blockquote markers
 // as escaped text in a lead-in paragraph (the bug on the class/chapter pages).

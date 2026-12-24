@@ -47,12 +47,42 @@ func TestCleanHeading(t *testing.T) {
 		{"Driving Assault (3 Wrath)", "Driving Assault"},
 		{"Growing Ferocity", "Growing Ferocity"},
 		{"", ""},
+		{"Call Forth (1+ Essence)", "Call Forth"},
+		// Parentheticals that are not costs stay in the name.
+		{"Pillar Trap (Level 1+ Malice Features)", "Pillar Trap (Level 1+ Malice Features)"},
+		{"Goblins (Malice Features)", "Goblins (Malice Features)"},
+		{"Frozen Pond (Level 2 Hazard Hexer)", "Frozen Pond (Level 2 Hazard Hexer)"},
+		{"Cobra (Converted)", "Cobra (Converted)"},
+		{"Dragon (Blue)", "Dragon (Blue)"},
 	}
 
 	for _, tt := range tests {
 		got := CleanHeading(tt.input)
 		if got != tt.want {
 			t.Errorf("CleanHeading(%q) = %q, want %q", tt.input, got, tt.want)
+		}
+	}
+}
+
+func TestSplitCostSuffix(t *testing.T) {
+	tests := []struct {
+		input, name, cost string
+	}{
+		{"Call Forth (1+ Essence)", "Call Forth", "1+ Essence"},
+		{"Driving Assault (3 Wrath)", "Driving Assault", "3 Wrath"},
+		{"Barbed Tail (1 Point)", "Barbed Tail", "1 Point"},
+		{"Pillar Trap (Level 1+ Malice Features)", "Pillar Trap (Level 1+ Malice Features)", ""},
+		{"Goblins (Malice Features)", "Goblins (Malice Features)", ""},
+		{"Frozen Pond (Level 2 Hazard Hexer)", "Frozen Pond (Level 2 Hazard Hexer)", ""},
+		{"Cobra (Converted)", "Cobra (Converted)", ""},
+		{"Dragon (Blue)", "Dragon (Blue)", ""},
+		{"Brutal Slam", "Brutal Slam", ""},
+	}
+
+	for _, tt := range tests {
+		name, cost := SplitCostSuffix(tt.input)
+		if name != tt.name || cost != tt.cost {
+			t.Errorf("SplitCostSuffix(%q) = %q, %q; want %q, %q", tt.input, name, cost, tt.name, tt.cost)
 		}
 	}
 }
