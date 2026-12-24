@@ -66,7 +66,8 @@ func buildProjectCardPage(data []byte) ([]byte, bool) {
 
 // hasEnhancementProjects reports whether the page's own sections include an
 // enhancement project. A section with its own SCC code has its own page, so its
-// projects are that page's, not this one's.
+// projects are that page's, not this one's. An enhancement heading that has its
+// own code is skipped too, and none has one today.
 func hasEnhancementProjects(nodes []*traitNode) bool {
 	for _, n := range nodes {
 		if n.scc != "" {

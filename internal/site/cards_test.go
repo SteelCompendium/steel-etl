@@ -628,8 +628,8 @@ func TestGoalStat(t *testing.T) {
 	cases := []struct {
 		in, wantDisplay, wantTooltip string
 	}{
-		{"45", "45", ""},   // plain number → no tooltip
-		{"450", "450", ""}, // multi-digit plain
+		{"45", "45", ""},       // plain number → no tooltip
+		{"450", "450", ""},     // multi-digit plain
 		{"3,000", "3,000", ""}, // thousands separator is part of the number
 		{"1,500 (see below)", "1,500*", "1,500 (see below)"},
 		{"45 (yields 1d3 darts)", "45*", "45 (yields 1d3 darts)"}, // parenthetical → abbreviated + tooltip

@@ -651,14 +651,15 @@ func saintCard(fm, body, file, name string) string {
 // project-crafting, these are read from the bold "**Label:**" body lines, which
 // keep their links (the labels embed links too, so bodyLabeledLineLoose is used);
 // the flavor paragraph follows the stat lines, so firstUnlabeledProse skips them.
-// Only the lines above the first sub-heading are the project's own: Imbue
-// Treasure has none, and its sub-sections hold enhancement projects of their own.
+// Flavor and stat lines are read from above the first sub-heading only, which is
+// the project's own section: Imbue Treasure has no stat lines of its own, and its
+// sub-sections hold enhancement projects with theirs.
 func projectCard(fm, body, file, name string) string {
 	inner := ""
-	if f := firstUnlabeledProse(body); f != "" {
+	own, _ := parseTraitTree(body)
+	if f := firstUnlabeledProse(own); f != "" {
 		inner += flavorDiv(f, 200)
 	}
-	own, _ := parseTraitTree(body)
 	if v := bodyLabeledLineLoose(own, "Project Goal"); v != "" {
 		disp, tip := goalStat(stripMD(v))
 		inner += statsCells([]statCell{{val: disp, label: "Project Goal", title: tip}})

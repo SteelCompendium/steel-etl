@@ -289,6 +289,14 @@ func TestProjectIndexCardOwnFieldsOnly(t *testing.T) {
 	}
 }
 
+func TestProjectCardOwnTextOnly(t *testing.T) {
+	got := projectCard("name: Road\ntype: project\n", "**Project Goal:** 45\n\n## Results\n\nA sub-section's text.",
+		"road.md", "Road")
+	if strings.Contains(got, "sc-card__flavor") {
+		t.Errorf("card took a sub-section's text:\n%s", got)
+	}
+}
+
 func TestProjectCardRuleNestedEnhancements(t *testing.T) {
 	section := "## 1st-Level Armor Enhancement\n\n" + enhancementBody
 	nested := "---\nname: Crafting Projects\ntype: rule\n---\n\nIntro.\n\n" +
