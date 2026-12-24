@@ -1490,7 +1490,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 <!-- @type: feature-group | @level: 2 -->
 ### 2nd-Level Features
 
-As a 2nd-level beastheart, you gain the following features.
+As a 2nd-level [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you gain the following features.
 
 <!-- @type: feature | @id: perk | @level: 2 -->
 ##### Perk
@@ -1500,12 +1500,12 @@ You gain one exploration, interpersonal, or intrigue perk of your choice.
 <!-- @type: feature | @id: everyones-best-friend | @level: 2 -->
 ##### Everyone's Best Friend
 
-Your companion may not be much of a talker, but they've got a lifetime of experience surviving the dangers of the wild. They can offer aid in nearly any circumstance: helping exhausted travelers find their way, leading panicked villagers out of a burning building, or even providing a comforting nuzzle at just the right time. Once per round during a montage test, when you or another character makes a test, your companion can increase the tier outcome by one tier (to a maximum of tier 3).
+Your companion may not be much of a talker, but they've got a lifetime of experience surviving the dangers of the wild. They can offer aid in nearly any circumstance: helping exhausted travelers find their way, leading panicked villagers out of a burning building, or even providing a comforting nuzzle at just the right time. Once per round during a [montage test](scc.v1:mcdm.heroes.v1/rule.test/montage-test), when you or another character makes a [test](scc.v1:mcdm.heroes.v1/rule.test/test), your companion can increase the [tier outcome](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) by one tier (to a maximum of tier 3).
 
 <!-- @type: feature | @id: 2nd-level-wild-nature-feature | @level: 2 -->
 ##### 2nd-Level Wild Nature Feature
 
-Your wild nature grants you a feature, as shown on the 2nd-Level Wild Nature Features table.
+Your [wild nature](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/wild-nature) grants you a feature, as shown on the 2nd-Level Wild Nature Features table.
 
 ###### 2nd-Level Wild Nature Features
 
@@ -1519,38 +1519,38 @@ Your wild nature grants you a feature, as shown on the 2nd-Level Wild Nature Fea
 <!-- @type: feature | @id: stormheart | @level: 2 | @subclass: spark -->
 ##### Stormheart
 
-Whenever you or your companion deals cold, fire, lightning, sonic, or untyped damage, you can change the damage type to cold, fire, lightning, or sonic damage.
+Whenever you or your companion deals cold, fire, lightning, sonic, or untyped damage, you can change the [damage type](scc.v1:mcdm.heroes.v1/rule.damage/damage-type) to cold, fire, lightning, or sonic damage.
 
 <!-- @type: feature | @id: supersniffer | @level: 2 | @subclass: prowler -->
 ##### Supersniffer
 
-While a creature is adjacent to your companion, that creature can't be hidden or have concealment from your companion.
+While a creature is [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to your companion, that creature can't be hidden or have [concealment](scc.v1:mcdm.heroes.v1/rule.combat/concealment) from your companion.
 
 <!-- @type: feature | @id: this-ones-yours | @level: 2 | @subclass: punisher -->
 ##### This One's Yours
 
-Once per turn, you or your companion can use the following free triggered action.
+Once per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you or your companion can use the following [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
 
 <!-- @type: ability | @id: this-ones-yours | @level: 2 | @action: Triggered Action | @subclass: punisher -->
 ###### This One's Yours
 
 When someone is pushed into you, you reach out to steady an ally or send a foe careening off in another direction.
 
-**Trigger:** A creature [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) by another creature enters a space adjacent to you.
+**Trigger:** A creature [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) by another creature enters a space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you.
 
-**Effect:** You end the [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement). You can then push the creature up to a number of squares equal to 1 + your Might score. The creature takes 1 damage for each square they are force moved this way.
+**Effect:** You end the [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement). You can then [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) the creature up to a number of squares equal to 1 + your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. The creature takes 1 damage for each square they are [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) this way.
 
-**Spend 1 Ferocity:** You and your companions can each use this free triggered action on the same turn.
+**Spend 1 Ferocity:** You and your companions can each use this [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) on the same [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: watchdog | @level: 2 | @subclass: guardian -->
 ##### Watchdog
 
-You and your companion can't be surprised.
+You and your companion can't be [surprised](scc.v1:mcdm.heroes.v1/rule.combat/surprised).
 
 <!-- @type: feature | @id: 2nd-level-wild-nature-ability | @level: 2 -->
 ### 2nd-Level Wild Nature Ability
 
-Your wild nature grants your choice of one of two heroic abilities.
+Your [wild nature](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/wild-nature) grants your choice of one of two [heroic abilities](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability).
 
 ##### 2nd-Level Guardian Abilities
 
@@ -1561,40 +1561,40 @@ Choose one of the following abilities.
 
 *Your companion blinks out of existence, returning with a visitor you were particularly hoping to meet.*
 
-| **Companion, Magic, Melee, Strike, Weapon** | **Main action** |
+| **Companion, Magic, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------------------------------------|----------------:|
-| **📏 Melee 1**                              | **🎯 One creature or object** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                              | **🎯 One creature or object** |
 
-**Effect:** Your companion can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares before and after making the power roll. Instead of grabbing the target, your companion can pick up a target object that is smaller than they are. You can forgo dealing damage with this ability.
+**Effect:** Your companion can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) up to 5 squares before and after making the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll). Instead of grabbing the target, your companion can pick up a target object that is smaller than they are. You can forgo dealing damage with this ability.
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 6 + M damage; M < WEAK [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 - **12-16:** 8 + M damage; M < AVERAGE [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 - **17+:** 12 + M damage; M < STRONG [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed)
 
-After making the power roll, your companion can teleport with a [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature or held object, provided the creature or object can fit in the destination. You choose which squares adjacent to your companion the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature or held object is teleported to.
+After making the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), your companion can [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) with a [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature or held object, provided the creature or object can fit in the destination. You choose which squares [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to your companion the [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) creature or held object is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to.
 
 <!-- @type: ability | @id: omnomnom | @level: 2 | @cost: 5 Ferocity | @subclass: guardian -->
 ##### Omnomnom
 
 *What do you have in your mouth? No! Bad boy!*
 
-| **Companion, Melee, Strike, Weapon** | **Main action** |
+| **Companion, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |--------------------------------------|----------------:|
-| **📏 Melee 1**                       | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                       | **🎯 One creature** |
 
-**Special:** This ability targets only creatures who are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and are your companion's size or smaller.
+**Special:** This ability targets only creatures who are [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and are your companion's [size](scc.v1:mcdm.heroes.v1/rule.character/size) or smaller.
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 6 + M damage; M < WEAK the target is swallowed
 - **12-16:** 10 + M damage; M < AVERAGE the target is swallowed
 - **17+:** 14 + M damage; M < STRONG the target is swallowed
 
-**Effect:** A swallowed creature shares your companion's space, is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [restrained](scc.v1:mcdm.heroes.v1/condition/restrained), and has line of effect only to your companion. Nothing has line of effect to the swallowed creature.
+**Effect:** A swallowed creature shares your companion's space, is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [restrained](scc.v1:mcdm.heroes.v1/condition/restrained), and has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) only to your companion. Nothing has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the swallowed creature.
 
-Once per round at the start of your turn, the swallowed creature takes acid damage equal to 1 + your companion's Might score. If the swallowed creature escapes the grab, your companion immediately regurgitates the creature, who lands [prone](scc.v1:mcdm.heroes.v1/condition/prone) in an unoccupied square adjacent to your companion. Your companion can also regurgitate a swallowed creature as a free maneuver. Your companion can have only one creature swallowed at a time.
+Once per round at the start of your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), the swallowed creature takes acid damage equal to 1 + your companion's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. If the swallowed creature escapes the grab, your companion immediately regurgitates the creature, who lands [prone](scc.v1:mcdm.heroes.v1/condition/prone) in an unoccupied square [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to your companion. Your companion can also regurgitate a swallowed creature as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Your companion can have only one creature swallowed at a time.
 
 ##### 2nd-Level Prowler Abilities
 
@@ -1605,15 +1605,15 @@ Choose one of the following abilities.
 
 *Surprised to see me?*
 
-| **Area, Companion, Magic** | **Main action** |
+| **Area, Companion, Magic** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |----------------------------|----------------:|
-| **📏 2 burst**             | **🎯 Each enemy in the area** |
+| **📏 2 [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst)**             | **🎯 Each enemy in the area** |
 
-**Special:** This ability targets only enemies with line of effect to your companion.
+**Special:** This ability targets only enemies with [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to your companion.
 
-**Effect:** Your companion [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to their Intuition score. During this movement, they are invisible. They then make a power roll.
+**Effect:** Your companion [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score. During this movement, they are invisible. They then make a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
 
-**Power Roll + Intuition:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 
 - **≤11:** 4 damage; P < WEAK [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends)
 - **12-16:** 6 damage; P < AVERAGE [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends)
@@ -1624,17 +1624,17 @@ Choose one of the following abilities.
 
 *Your companion darts around their target, staying out of reach and using them as a shield.*
 
-| **Charge, Companion, Melee, Strike, Weapon** | **Main action** |
+| **Charge, Companion, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |----------------------------------------------|----------------:|
-| **📏 Melee 1**                               | **🎯 One creature or object** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                               | **🎯 One creature or object** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 5 + M damage
 - **12-16:** 8 + M damage
 - **17+:** 12 + M damage
 
-**Effect:** Your companion enters the target's space. Until your companion is no longer in the target's space, they can end their turn in that space, strikes against them also affect the target, and your strikes against the target gain an edge.
+**Effect:** Your companion enters the target's space. Until your companion is no longer in the target's space, they can end their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) in that space, [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) against them also affect the target, and your [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike) against the target gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge).
 
 ##### 2nd-Level Punisher Abilities
 
@@ -1645,28 +1645,28 @@ Choose one of the following abilities.
 
 *Your companion sends one enemy tumbling into another, taking them both out.*
 
-| **Charge, Companion, Melee, Strike, Weapon** | **Main action** |
+| **Charge, Companion, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |----------------------------------------------|----------------:|
-| **📏 Melee 1**                               | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                               | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
-- **≤11:** 3 + M damage; push 2; M < WEAK [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **12-16:** 5 + M damage; push 3; M < AVERAGE [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **17+:** 8 + M damage; push 4; M < STRONG [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **≤11:** 3 + M damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 2; M < WEAK [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **12-16:** 5 + M damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 3; M < AVERAGE [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **17+:** 8 + M damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 4; M < STRONG [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
-**Effect:** If the target is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) at least 1 square, an enemy adjacent to the target at the end of this forced movement is also targeted by this ability's power roll, but they don't trigger this effect.
+**Effect:** If the target is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) at least 1 square, an enemy [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target at the end of this [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) is also targeted by this ability's [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), but they don't trigger this effect.
 
 <!-- @type: ability | @id: one-roar-and-were-back-in-the-fight | @level: 2 | @cost: 5 Ferocity | @subclass: punisher -->
 ##### One Roar and We're Back In the Fight
 
 *Your companion builds up courage with a roar, growl, or aggressive display.*
 
-| **Companion** |     **Maneuver** |
+| **Companion** |     **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------|-----------------:|
-| **📏 Ranged 5** | **🎯 One ally** |
+| **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 5** | **🎯 One ally** |
 
-**Effect:** Your companion and the target can each gain 2 surges, spend up to 2 Recoveries, and end one condition or effect on them that is ended by a saving throw or that ends at the end of their turn.
+**Effect:** Your companion and the target can each gain 2 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge), spend up to 2 [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), and end one [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) or effect on them that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 ##### 2nd-Level Spark Abilities
 
@@ -1677,39 +1677,39 @@ Choose one of the following abilities.
 
 *A blazing tongue of energy entangles a foe.*
 
-| **Companion, Magic, Melee, Strike, Weapon** | **Main action** |
+| **Companion, Magic, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------------------------------------|----------------:|
-| **📏 Melee 2**                              | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 2**                              | **🎯 One creature** |
 
-**Power Roll + Intuition:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 
 - **≤11:** 6 + I fire or lightning damage; M < WEAK [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 - **12-16:** 9 + I fire or lightning damage; M < AVERAGE [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **17+:** 14 + I fire or lightning damage; M < STRONG [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (EoT)
+- **17+:** 14 + I fire or lightning damage; M < STRONG [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn))
 
-**Spend 1 Ferocity:** If you are within distance of the target, you can use a free maneuver to wield a second whip, dealing extra fire or lightning damage equal to your Intuition score.
+**Spend 1 Ferocity:** If you are within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of the target, you can use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to wield a second whip, dealing extra fire or lightning damage equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 <!-- @type: ability | @id: howling-gale | @level: 2 | @cost: 5 Ferocity | @subclass: spark -->
 ##### Howling Gale
 
 *A blizzard or thunderstorm sends foes flying and lifts you like a feather.*
 
-| **Area, Companion, Magic** | **Main action** |
+| **Area, Companion, Magic** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |----------------------------|----------------:|
-| **📏 3 cube within 5**     | **🎯 Each enemy in the area** |
+| **📏 3 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) within 5**     | **🎯 Each enemy in the area** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
-- **≤11:** 6 cold or sonic damage; slide 1
-- **12-16:** 9 cold or sonic damage; slide 2
-- **17+:** 13 cold or sonic damage; slide 4
+- **≤11:** 6 cold or sonic damage; [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) 1
+- **12-16:** 9 cold or sonic damage; [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) 2
+- **17+:** 13 cold or sonic damage; [slide](scc.v1:mcdm.heroes.v1/movement/forced-movement) 4
 
-**Effect:** Until the end of your next turn, you and your companion can [fly](scc.v1:mcdm.heroes.v1/movement/fly) and gain a +3 bonus to speed.
+**Effect:** Until the end of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you and your companion can [fly](scc.v1:mcdm.heroes.v1/movement/fly) and gain a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).
 
 <!-- @type: feature-group | @level: 3 -->
 ### 3rd-Level Features
 
-As a 3rd-level beastheart, you gain the following features.
+As a 3rd-level [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you gain the following features.
 
 <!-- @type: feature | @id: companion-advancement-feature | @level: 3 -->
 ##### Companion Advancement Feature
@@ -1719,22 +1719,22 @@ Your companion gains the level 3 advancement feature granted by their stat block
 <!-- @type: feature | @id: 7-ferocity-ability | @level: 3 -->
 #### 7-Ferocity Ability
 
-Choose one heroic ability from the following options, each of which costs 7 ferocity to use.
+Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) from the following options, each of which costs 7 ferocity to use.
 
 <!-- @type: ability | @id: death-and-violence | @level: 3 | @cost: 7 Ferocity | @action: Triggered Action -->
 ##### Death and Violence
 
 *You leap from your foe's corpse.*
 
-| **Beastheart, Magic, Ranged** | **Triggered Action** |
+| **Beastheart, Magic, [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged)** | **[Triggered Action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action)** |
 |-------------------------------|---------------------:|
-| **📏 Ranged 10**              | **🎯 One creature**  |
+| **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**              | **🎯 One creature**  |
 
-**Trigger:** Your companion uses an ability that reduces the target to 0 Stamina.
+**Trigger:** Your companion uses an ability that reduces the target to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina).
 
-**Effect:** The target dies. You [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to the target's space, [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to your Might score, and can then make a melee free strike. You then make the following power roll, targeting each enemy within 5 squares of the target:
+**Effect:** The target dies. You [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) to the target's space, [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and can then make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike). You then make the following [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), targeting each enemy within 5 squares of the target:
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** P < WEAK [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends)
 - **12-16:** 4 psychic damage; P < AVERAGE [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends)
@@ -1745,61 +1745,61 @@ Choose one heroic ability from the following options, each of which costs 7 fero
 
 *Your bloody-forehead smash drives your companion into a frenzy.*
 
-| **Beastheart, Melee, Strike** | **Main action** |
+| **Beastheart, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |-------------------------------|----------------:|
-| **📏 Melee 1**                | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 13 + M damage; P < WEAK [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) (save ends)
 - **12-16:** 19 + M damage; P < AVERAGE [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) (save ends)
 - **17+:** 25 + M damage; P < STRONG [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) (save ends)
 
-**Effect:** You are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends). Until the end of your next turn, your companion gains an edge on power rolls.
+**Effect:** You are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends). Until the end of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), your companion gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
 
 <!-- @type: ability | @id: jaws-of-death | @level: 3 | @cost: 7 Ferocity -->
 ##### Jaws of Death
 
 *Spectral teeth clamp on a foe, chaining them to you and draining their life essence.*
 
-| **Beastheart, Magic, Melee, Ranged** | **Main action** |
+| **Beastheart, Magic, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged)** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |--------------------------------------|----------------:|
-| **📏 Melee 1 or ranged 5**           | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1 or [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 5**           | **🎯 One creature** |
 
-**Power Roll + Intuition:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 
 - **≤11:** 7 + I damage; P < WEAK [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 - **12-16:** 10 + I damage; P < AVERAGE [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 - **17+:** 14 + I damage; P < STRONG [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 
-**Effect:** Whenever a target more than 3 squares away from you fails the saving throw while [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) this way, you can pull the target up to a number of squares equal to your Intuition score as a free triggered action.
+**Effect:** Whenever a target more than 3 squares away from you fails the [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) while [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) this way, you can [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target up to a number of squares equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score as a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
 
 <!-- @type: ability | @id: shieldbreaker | @level: 3 | @cost: 7 Ferocity -->
 ##### Shieldbreaker
 
 *You smash through their guard and shatter their armor, leaving them wide open.*
 
-| **Beastheart, Melee, Ranged, Strike, Weapon** | **Main action** |
+| **Beastheart, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |-----------------------------------------------|----------------:|
-| **📏 Melee 1 or ranged 5**                    | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1 or [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 5**                    | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 9 + M damage
 - **12-16:** 14 + M damage
 - **17+:** 19 + M damage
 
-**Effect:** The next creature who damages the target before the start of your next turn gains 3 surges, which they can use on the triggering damage.
+**Effect:** The next creature who damages the target before the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) gains 3 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge), which they can use on the triggering damage.
 
 <!-- @type: feature-group | @level: 4 -->
 ### 4th-Level Features
 
-As a 4th-level beastheart, you gain the following features.
+As a 4th-level [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you gain the following features.
 
 <!-- @type: feature | @id: characteristic-increase | @level: 4 -->
 ##### Characteristic Increase
 
-Your and your companion's Might and Intuition scores increase to 3.
+Your and your companion's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) and [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) scores increase to 3.
 
 <!-- @type: feature | @id: perk | @level: 4 -->
 ##### Perk
@@ -1809,7 +1809,7 @@ You gain one perk of your choice.
 <!-- @type: feature | @id: rampage-improvement | @level: 4 -->
 ##### Rampage Improvement
 
-Your [Rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) feature provides additional effects when your companion has 16 or more rampage.
+Your [Rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage) feature provides additional effects when your companion has 16 or more [rampage](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/rampage).
 
 <!-- @type: feature | @id: skill | @level: 4 -->
 ##### Skill
@@ -1819,17 +1819,17 @@ You gain one skill of your choice.
 <!-- @type: feature | @id: unleash-the-beast | @level: 4 -->
 ##### Unleash the Beast
 
-The first time each combat round that a creature adjacent to your companion takes damage, you gain 3 ferocity instead of 2 ferocity.
+The first time each [combat round](scc.v1:mcdm.heroes.v1/rule.combat/combat-round) that a creature [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to your companion takes damage, you gain 3 ferocity instead of 2 ferocity.
 
 <!-- @type: feature-group | @level: 5 -->
 ### 5th-Level Features
 
-As a 5th-level beastheart, you gain the following features.
+As a 5th-level [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart), you gain the following features.
 
 <!-- @type: feature | @id: 5th-level-wild-nature-feature | @level: 5 -->
 ##### 5th-Level Wild Nature Feature
 
-Your wild nature grants you a feature, as shown on the 5th-Level Wild Nature Features table.
+Your [wild nature](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/wild-nature) grants you a feature, as shown on the 5th-Level Wild Nature Features table.
 
 | ♦ 5th-Level Wild Nature Features ♦ |                                                                                                      |
 |------------------------------------|------------------------------------------------------------------------------------------------------|
@@ -1852,85 +1852,85 @@ You or your companion can use your [Shadow in the Mist](scc.v1:mcdm.beastheart.v
 <!-- @type: feature | @id: there-for-each-other | @level: 5 | @subclass: guardian -->
 ##### There For Each Other
 
-When you or your companion uses your [The Pack Defends](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/the-pack-defends) ability to spend a Recovery, you and the target both regain Stamina.
+When you or your companion uses your [The Pack Defends](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/the-pack-defends) ability to spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), you and the target both regain [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina).
 
 <!-- @type: feature | @id: wildfire-pyre | @level: 5 | @subclass: spark -->
 ##### Wildfire Pyre
 
-When you or your companion deals damage with your [Pyre](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/pyre) ability, each enemy adjacent to either of you takes the damage.
+When you or your companion deals damage with your [Pyre](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/pyre) ability, each enemy [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to either of you takes the damage.
 
 <!-- @type: feature | @id: 9-ferocity-ability | @level: 5 -->
 #### 9-Ferocity Ability
 
-Choose one heroic ability from the following options, each of which costs 9 ferocity to use.
+Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) from the following options, each of which costs 9 ferocity to use.
 
 <!-- @type: ability | @id: deadshot | @level: 5 | @cost: 9 Ferocity -->
 ##### Deadshot
 
 *You channel your companion's feral senses to take the perfect shot.*
 
-| **Beastheart, Ranged, Strike, Weapon** |               **Main action** |
+| **Beastheart, [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** |               **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |----------------------------------------|------------------------------:|
-| **📏 Ranged 15**                       | **🎯 One creature or object** |
+| **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 15**                       | **🎯 One creature or object** |
 
-**Power Roll + Intuition:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 
 - **≤11:** 12 + I damage
 - **12-16:** 18 + I damage
 - **17+:** 30 + I damage
 
-**Effect:** If you are hidden, you remain hidden after the strike.
+**Effect:** If you are hidden, you remain hidden after the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike).
 
 <!-- @type: ability | @id: dogpile | @level: 5 | @cost: 9 Ferocity -->
 ##### Dogpile
 
 *You and your allies surround your enemy like a pack of wolves, mobbing them and pulling them down.*
 
-| **Beastheart, Melee, Strike, Weapon** |     **Main action** |
+| **Beastheart, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** |     **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------------------------------|--------------------:|
-| **📏 Melee 1**                        | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                        | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 10 + M damage; M < WEAK [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 - **12-16:** 15 + M damage; M < AVERAGE [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 - **17+:** 20 + M damage; M < STRONG [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
-**Effect:** Each ally adjacent to the target can use a free triggered action to deal damage to the target equal to their highest characteristic score.
+**Effect:** Each ally [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target can use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to deal damage to the target equal to their highest [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) score.
 
 <!-- @type: ability | @id: one-two-three-heave | @level: 5 | @cost: 9 Ferocity -->
 ##### One, Two, Three, Heave
 
 *Harnessing your companion's strength, you send your foe flying.*
 
-| **Beastheart, Melee, Strike, Weapon** | **Main action** |
+| **Beastheart, [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------------------------------|----------------:|
-| **📏 Melee 1**                        | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**                        | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
-- **≤11:** 10 + M damage; vertical push 4; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **12-16:** 15 + M damage; vertical push 6; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-- **17+:** 20 + M damage; vertical push 8; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **≤11:** 10 + M damage; vertical [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 4; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **12-16:** 15 + M damage; vertical [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 6; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+- **17+:** 20 + M damage; vertical [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 8; [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
-**Effect:** If your companion is adjacent to the target, this [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) can ignore the target's stability.
+**Effect:** If your companion is [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target, this [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) can ignore the target's [stability](scc.v1:mcdm.heroes.v1/rule.character/stability).
 
 <!-- @type: ability | @id: rip-them-apart | @level: 5 | @cost: 9 Ferocity -->
 ##### Rip Them Apart!
 
 *In a gruesome display, you and your companion rip off a pinned enemy's limb or other body part and toss it away.*
 
-| **Melee, Strike, Weapon** | **Main action** |
+| **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** | **[Main action](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 |---------------------------|----------------:|
-| **📏 Melee 1**            | **🎯 One creature** |
+| **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**            | **🎯 One creature** |
 
-**Power Roll + Might:**
+**[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might):**
 
 - **≤11:** 11 + M damage; M < WEAK [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends)
 - **12-16:** 17 + M damage; M < AVERAGE [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends)
 - **17+:** 22 + M damage; M < STRONG [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends)
 
-**Effect:** If the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by your partner, the target takes extra damage equal to your Might score plus your partner's Might score. If the target is reduced to 0 Stamina by this ability, each enemy within 2 squares who has P < AVERAGE is [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends).
+**Effect:** If the target is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by your partner, the target takes extra damage equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score plus your partner's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. If the target is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) by this ability, each enemy within 2 squares who has P < AVERAGE is [frightened](scc.v1:mcdm.heroes.v1/condition/frightened) (save ends).
 
 <!-- @type: feature-group | @level: 6 -->
 ### 6th-Level Features
