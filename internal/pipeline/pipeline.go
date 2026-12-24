@@ -63,6 +63,12 @@ func RunWithConfig(cfg *Config, inputPath, mdOutputDir, registryPath string) (*R
 		return nil, fmt.Errorf("parse document: %w", err)
 	}
 
+	// SC-748: a broken pipe-table row publishes as a wrong ability and nothing else
+	// notices. Warned here as well as in validate because a deploy runs only gen.
+	for _, pt := range content.ScanBrokenPipeTables(string(source)) {
+		fmt.Fprintf(os.Stderr, "WARN: %s:%d: %s\n", filepath.Base(inputPath), pt.Line, pt.Problem)
+	}
+
 	bookSource := ""
 	if book, ok := doc.Frontmatter["book"]; ok {
 		if bookStr, ok := book.(string); ok {

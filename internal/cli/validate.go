@@ -174,6 +174,15 @@ func runValidate(cmd *cobra.Command, args []string) error {
 		})
 	}
 
+	// SC-748: a pipe-table row that is missing an outer `|` publishes as a split or
+	// flattened ability.
+	for _, pt := range content.ScanBrokenPipeTables(string(source)) {
+		issues = append(issues, validationIssue{
+			level: "warn",
+			msg:   fmt.Sprintf("line %d: %s", pt.Line, pt.Problem),
+		})
+	}
+
 	// --- 3. Run the pipeline to check SCC stability ---
 	if sccStable {
 		registryPath := ""

@@ -112,6 +112,17 @@ Power rolls come in **two forms**: the Monsters labeled form (`**Power Roll + N:
 the title into `roll` and cleans `name`, and the bare lines map to `tier1/2/3` by
 position.
 
+### Broken pipe-table rows (source lint, SC-748)
+
+The parsers recognise an ability's spec table by the `|` each row starts with, so one
+missing outer pipe publishes silently as a split or flattened ability.
+`content.ScanBrokenPipeTables` (`internal/content/pipe_table_lint.go`, examples in its
+header comment) reports table rows that lack an opening or closing `|` or whose cell count
+differs from the separator row. It never fails a run: `gen` prints `WARN: <file>:<line>:`
+on stderr for each book it generates, `validate` lists a warning for the one file it
+checks, and a corpus test keeps the four book sources clean. Fix the source row; the
+parsers deliberately do not accept it.
+
 ### The `effects[]` list is the authoritative body order (SC-308 round 3b, folds SC-309)
 
 A feature's body is an **ordered list of entries** — the SDK `feature.schema.json`
