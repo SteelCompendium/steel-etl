@@ -109,8 +109,6 @@ var (
 	// "Name Nd10 + <char>" — summoner signatures encode the roll in the title.
 	sbTitleDiceRe = regexp.MustCompile(`^(.*?)\s+(\d+d\d+\s*\+\s*\S.*?)$`)
 	sbBareTierRe  = regexp.MustCompile(`^\d`)
-	// a labeled paragraph whose label is a cost ("2 Malice", "5+ Malice", "Spend …").
-	sbCostLabelRe = regexp.MustCompile(`(?i)^(?:\d+\+?\s+\S+.*|spend\b.*)$`)
 	// captain / free-strike-bonus line that lives in the body, not frontmatter.
 	sbCaptainRe = regexp.MustCompile(`(?im)^\s*with captain:\s*(.+?)\s*$`)
 )
@@ -522,7 +520,7 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 			// Classify on the link-stripped label ("2 [Malice](url)" → "2 Malice")
 			// but keep the raw link on the stored cost/label for display (richSb
 			// resolves it at render).
-			if sbCostLabelRe.MatchString(linkText(label)) {
+			if content.IsCostLabel(label) {
 				f.Effects = append(f.Effects, sbEffect{Cost: label, Effect: text})
 			} else {
 				f.Effects = append(f.Effects, sbEffect{Name: label, Effect: text})

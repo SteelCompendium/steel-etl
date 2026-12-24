@@ -411,7 +411,7 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 				continue
 			}
 			text := strings.TrimSpace(m[2])
-			if strings.HasPrefix(label, "Spend ") {
+			if IsCostLabel(label) {
 				newEntry("", label, text)
 			} else {
 				newEntry(label, "", text)

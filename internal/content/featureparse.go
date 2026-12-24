@@ -124,6 +124,14 @@ var (
 	fbCollapseRe   = regexp.MustCompile(`\s*\n\s*`)
 )
 
+// IsCostLabel reports whether a labeled paragraph's bold label is a cost
+// ("1 Essence", "2+ Malice", "Spend …") and not a section title ("Effect"). It is
+// tested on the link-stripped label. Statblocks, featureblocks, ability effects
+// and the site cards all classify by this rule.
+func IsCostLabel(label string) bool {
+	return fbCostLabelRe.MatchString(linkDisplay(label))
+}
+
 // fbCollapse joins a multi-line paragraph into one line.
 func fbCollapse(s string) string {
 	return strings.TrimSpace(fbCollapseRe.ReplaceAllString(s, " "))

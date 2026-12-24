@@ -1,6 +1,7 @@
 package content
 
 import (
+	"os"
 	"testing"
 
 	"github.com/SteelCompendium/steel-etl/internal/context"
@@ -254,5 +255,86 @@ func TestAbilityParser_TriggerNotInEffects(t *testing.T) {
 	}
 	if effects[0]["name"] != "Effect" {
 		t.Errorf("effects[0] name: got %v", effects[0]["name"])
+	}
+}
+
+// A label that is a cost ("1 Essence", like "Spend 1 Essence") fills `cost` and
+// no `name`, by the rule statblocks and featureblocks use (SC-753).
+func TestAbilityParser_CostLabels(t *testing.T) {
+	tests := []struct {
+		label  string
+		isCost bool
+	}{
+		{"1 Essence", true},
+		{"Spend 1 Essence", true},
+		{"2+ [Malice](scc.v1:x/y/z)", true},
+		{"Effect", false},
+		{"Special", false},
+		{"Persistent 1", false},
+		{"Strained", false},
+	}
+
+	for _, tt := range tests {
+		effects := effectsList(t, parseAbility(t, "**"+tt.label+":** Text."))
+		if len(effects) != 1 {
+			t.Fatalf("%s: effects = %v, want 1 entry", tt.label, effects)
+		}
+		want, other := "name", "cost"
+		if tt.isCost {
+			want, other = "cost", "name"
+		}
+		if effects[0][want] != tt.label {
+			t.Errorf("%s: %s = %v, want the label", tt.label, want, effects[0][want])
+		}
+		if v, ok := effects[0][other]; ok {
+			t.Errorf("%s: unexpected %s = %v", tt.label, other, v)
+		}
+	}
+}
+
+// The real Minion Bridge publishes its "1 Essence" enhancement as a cost, in the
+// standalone record and in the copy embedded in its feature.
+func TestBookSources_MinionBridgeEssenceCost(t *testing.T) {
+	data, err := os.ReadFile("../../input/summoner/Draw Steel Summoner.md")
+	if err != nil {
+		t.Skipf("skipping corpus guard: %v", err)
+	}
+	doc, err := parser.ParseDocument(data)
+	if err != nil {
+		t.Fatalf("ParseDocument failed: %v", err)
+	}
+	var feature *parser.Section
+	var walk func(sections []*parser.Section)
+	walk = func(sections []*parser.Section) {
+		for _, s := range sections {
+			if s.Type() == "feature" && s.Heading == "Minion Bridge" {
+				feature = s
+			}
+			walk(s.Children)
+		}
+	}
+	walk(doc.Sections)
+	if feature == nil || len(feature.Children) != 1 {
+		t.Fatal("Minion Bridge feature with its one ability not found")
+	}
+	ctx := context.NewContextStack(context.Metadata{"book": "mcdm.summoner.v1"})
+
+	embedding, err := (&FeatureParser{}).Parse(ctx, feature)
+	if err != nil {
+		t.Fatalf("FeatureParser.Parse failed: %v", err)
+	}
+	standalone, err := (&AbilityParser{}).Parse(ctx, feature.Children[0])
+	if err != nil {
+		t.Fatalf("AbilityParser.Parse failed: %v", err)
+	}
+	for label, parsed := range map[string]*ParsedContent{"standalone": standalone, "embedded": embedding.Children["ability"]} {
+		if parsed == nil {
+			t.Fatalf("%s: no ability", label)
+		}
+		effects := effectsList(t, parsed.Frontmatter)
+		last := effects[len(effects)-1]
+		if _, named := last["name"]; named || last["cost"] != "1 Essence" {
+			t.Errorf("%s: last effect = %v, want cost 1 Essence and no name", label, last)
+		}
 	}
 }

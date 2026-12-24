@@ -264,10 +264,10 @@ func renderAbilityCard(fm, body, originOverride string) string {
 			continue
 		}
 
-		// labeled paragraph → Effect / Trigger / Special… or a Spend enhancement
+		// labeled paragraph → Effect / Trigger / Special… or a cost enhancement
 		if m := labelRe.FindStringSubmatch(tp); m != nil {
 			label := strings.TrimSpace(m[1])
-			if strings.HasPrefix(strings.ToLower(label), "spend") {
+			if content.IsCostLabel(label) {
 				items = append(items, cardItem{Cost: label, Blocks: []string{collapseLines(m[2])}})
 				cur = -1
 			} else {

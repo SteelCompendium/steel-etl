@@ -1,8 +1,12 @@
 package site
 
 import (
+	"os"
 	"strings"
 	"testing"
+
+	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/parser"
 )
 
 func TestBuildAbilityCardPage_NonAbilityUnchanged(t *testing.T) {
@@ -480,5 +484,44 @@ func TestAbilityCard_KitSignatureNameSplit(t *testing.T) {
 	}
 	if strings.Contains(got, "Battlemind (Unmooring)") {
 		t.Errorf("combined name should be split, not shown verbatim:\n%s", got)
+	}
+}
+
+// The real Minion Bridge card shows "1 Essence" as a cost enhancement, the same
+// block "Spend 1 Essence" gets, not as a titled section (SC-753).
+func TestRenderAbilityCard_MinionBridgeEssenceCost(t *testing.T) {
+	raw, err := os.ReadFile("../../input/summoner/Draw Steel Summoner.md")
+	if err != nil {
+		t.Skipf("skipping corpus guard: %v", err)
+	}
+	doc, err := parser.ParseDocument(raw)
+	if err != nil {
+		t.Fatalf("ParseDocument failed: %v", err)
+	}
+	var ability *parser.Section
+	var walk func(sections []*parser.Section)
+	walk = func(sections []*parser.Section) {
+		for _, s := range sections {
+			if s.Type() == "ability" && s.Heading == "Minion Bridge" {
+				ability = s
+			}
+			walk(s.Children)
+		}
+	}
+	walk(doc.Sections)
+	if ability == nil {
+		t.Fatal("Minion Bridge ability not found")
+	}
+	body := content.RenderSubtree(ability, nil)
+
+	for _, label := range []string{"1 Essence", "Spend 1 Essence"} {
+		in := strings.Replace(body, "**1 Essence:**", "**"+label+":**", 1)
+		got := renderAbilityCard("name: Minion Bridge\ntype: ability", in, "")
+		if !strings.Contains(got, `<div class="sc-ability__enh"><span class="cost">`+label+`</span>`) {
+			t.Errorf("%s: want a cost enhancement:\n%s", label, got)
+		}
+		if strings.Contains(got, `<span class="tag">`+label+`</span>`) {
+			t.Errorf("%s: must not be a titled section:\n%s", label, got)
+		}
 	}
 }
