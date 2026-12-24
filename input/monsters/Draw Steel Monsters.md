@@ -6970,7 +6970,7 @@ Eerie myths surround the gloom dragons, for they wield languages they do not the
 > ☠️ **Absence of All Light ([Villain Action](scc.v1:mcdm.monsters.v1/rule.monster/villain-action) 3)**
 >
 > | **-**          |          **-** |
-> |----------------|---------------:
+> |----------------|---------------:|
 > | **📏 Special** | **🎯 Special** | 
 >
 > **Effect:** The dragon disappears from the encounter map. The dragon and three hallucinatory illusions of themself then immediately reappear in unoccupied spaces on the encounter map, and the dragon and each illusion uses Breath of Brume. Each illusion is indistinguishable from the dragon except by supernatural means, has 1 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), and has the dragon's speed. An illusion acts on the dragon's turns but can take only move actions. Once per round before or after using an ability, the dragon can trade places with any duplicate.
@@ -11200,7 +11200,7 @@ At the start of any gnoll's turn, you can spend [Malice](scc.v1:mcdm.monsters.v1
 >
 > | **Area, Ranged, Weapon** |   **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |--------------------------|---------------:|
-> | **📏 1 cube within 3**   | **🎯 Special** 
+> | **📏 1 cube within 3**   | **🎯 Special** |
 >
 > **Effect:** A gnoll acting this turn drops an iron-jawed snare into the area. The first time any enemy moves into the area, they make an **Agility test**. If they were unaware of the snare, the test takes a bane.
 >
@@ -14781,7 +14781,7 @@ At the start of any lizardfolk's turn, you can spend [Malice](scc.v1:mcdm.monste
 
 > 🔳 **Net Trap (3 [Malice](scc.v1:mcdm.monsters.v1/rule.monster/malice))**
 >
->  **Area, Ranged, Weapon** |   **Maneuver** |
+> | **Area, Ranged, Weapon** |   **Maneuver** |
 > |--------------------------|---------------:|
 > | **📏 1 cube within 3**   | **🎯 Special** |
 >
