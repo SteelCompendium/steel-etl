@@ -4972,7 +4972,7 @@ You have the following ability.
 <!-- @type: feature | @subclass: sun -->
 ##### Inner Light
 
-Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose yourself or one ally who is also finishing a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) to gain the benefit of a divine ritual. You place a ray of [morning light](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-2/morning-light) into the chosen character's soul, granting them a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [saving throws](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) that lasts until you finish another [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
+Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose yourself or one ally who is also finishing a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) to gain the benefit of a divine ritual. You place a ray of morning light into the chosen character's soul, granting them a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [saving throws](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) that lasts until you finish another [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
 
 <!-- @type: feature | @subclass: trickery -->
 ##### Inspired Deception
@@ -5464,7 +5464,7 @@ You gain a domain feature from your domain, as shown on the 4th-Level [Censor](s
 | Creation                         | [Improved Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.censor.level-4/improved-hands-of-the-maker) |
 | Death                            | [Seance](scc.v1:mcdm.heroes.v1/feature.censor.level-4/seance)                      |
 | Fate                             | [Oracular Warning](scc.v1:mcdm.heroes.v1/feature.censor.level-4/oracular-warning)            |
-| Knowledge                        | [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint)'s Epiphany            |
+| Knowledge                        | [Saint's Epiphany](scc.v1:mcdm.heroes.v1/feature.censor.level-4/saints-epiphany)            |
 | Life                             | [Blessing of Life](scc.v1:mcdm.heroes.v1/feature.censor.level-4/blessing-of-life)            |
 | Love                             | [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.censor.level-4/invocation-of-the-heart)     |
 | Nature                           | [Wode Road](scc.v1:mcdm.heroes.v1/feature.censor.level-4/wode-road)                   |
@@ -5790,10 +5790,10 @@ You gain a domain feature from your domain, as shown on the 7th-Level [Censor](s
 | Creation   | [Divine Quartermaster](scc.v1:mcdm.heroes.v1/feature.censor.level-7/divine-quartermaster)         |
 | Death      | [Word of Death Deferred](scc.v1:mcdm.heroes.v1/feature.censor.level-7/word-of-death-deferred)       |
 | Fate       | [Word of Fate Denied](scc.v1:mcdm.heroes.v1/feature.censor.level-7/word-of-fate-denied)          |
-| Knowledge  | Gods' Library                |
+| Knowledge  | [Gods' Library](scc.v1:mcdm.heroes.v1/feature.censor.level-7/gods-library)                |
 | Life       | [Font of Grace](scc.v1:mcdm.heroes.v1/feature.censor.level-7/font-of-grace)                |
 | Love       | [Covenant of the Heart](scc.v1:mcdm.heroes.v1/feature.censor.level-7/covenant-of-the-heart)        |
-| Nature     | Nature's Bounty              |
+| Nature     | [Nature's Bounty](scc.v1:mcdm.heroes.v1/feature.censor.level-7/natures-bounty)              |
 | Protection | [Blessing of Iron](scc.v1:mcdm.heroes.v1/feature.censor.level-7/blessing-of-iron)             |
 | Storm      | [Ride the Lightning](scc.v1:mcdm.heroes.v1/feature.censor.level-7/ride-the-lightning)           |
 | Sun        | [Light of the Burning Sun](scc.v1:mcdm.heroes.v1/feature.censor.level-7/light-of-the-burning-sun)     |
@@ -6329,24 +6329,24 @@ Additionally, whenever you activate a domain effect by praying for piety, you ca
 <!-- @type: feature -->
 #### 1st-Level Domain Feature
 
-Choose one of your domains. You gain a domain feature for that domain, as shown on the 1st-Level [Conduit](scc.v1:mcdm.heroes.v1/class/conduit) Domain Features table. Additionally, you gain a skill from the chosen domain, selected from the skill group indicated on the table. (*Quick Build:* [Revitalizing Ritual](scc.v1:mcdm.heroes.v1/feature.censor.level-1/revitalizing-ritual) and the [Heal](scc.v1:mcdm.heroes.v1/skill.exploration/heal) skill from the Life domain.)
+Choose one of your domains. You gain a domain feature for that domain, as shown on the 1st-Level [Conduit](scc.v1:mcdm.heroes.v1/class/conduit) Domain Features table. Additionally, you gain a skill from the chosen domain, selected from the skill group indicated on the table. (*Quick Build:* [Revitalizing Ritual](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/revitalizing-ritual) and the [Heal](scc.v1:mcdm.heroes.v1/skill.exploration/heal) skill from the Life domain.)
 
 ###### 1st-Level Conduit Domain Features Table
 
 | Domain     | Feature                       | Skill Group   |
 |------------|-------------------------------|---------------|
-| Creation   | [Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/hands-of-the-maker)            | Crafting      |
-| Death      | [Grave Speech](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/grave-speech)                  | Lore          |
-| Fate       | [Oracular Visions](scc.v1:mcdm.heroes.v1/feature.censor.level-1/oracular-visions)              | Lore          |
-| Knowledge  | [Blessing of Comprehension](scc.v1:mcdm.heroes.v1/feature.censor.level-1/blessing-of-comprehension)     | Lore          |
-| Life       | [Revitalizing Ritual](scc.v1:mcdm.heroes.v1/feature.censor.level-1/revitalizing-ritual)           | Exploration   |
-| Love       | [Blessing of Compassion](scc.v1:mcdm.heroes.v1/feature.censor.level-1/blessing-of-compassion)        | Interpersonal |
-| Nature     | [Faithful Friend](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/faithful-friend)               | Exploration   |
-| Protection | [Protective Circle](scc.v1:mcdm.heroes.v1/feature.censor.level-1/protective-circle)             | Exploration   |
-| Storm      | [Blessing of Fortunate Weather](scc.v1:mcdm.heroes.v1/feature.censor.level-1/blessing-of-fortunate-weather) | Exploration   |
-| Sun        | [Inner Light](scc.v1:mcdm.heroes.v1/feature.censor.level-1/inner-light)                   | Lore          |
-| Trickery   | [Inspired Deception](scc.v1:mcdm.heroes.v1/feature.censor.level-1/inspired-deception)            | Intrigue      |
-| War        | [Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.censor.level-1/sanctified-weapon)             | Exploration   |
+| Creation   | [Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/hands-of-the-maker)            | Crafting      |
+| Death      | [Grave Speech](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/grave-speech)                  | Lore          |
+| Fate       | [Oracular Visions](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/oracular-visions)              | Lore          |
+| Knowledge  | [Blessing of Comprehension](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/blessing-of-comprehension)     | Lore          |
+| Life       | [Revitalizing Ritual](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/revitalizing-ritual)           | Exploration   |
+| Love       | [Blessing of Compassion](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/blessing-of-compassion)        | Interpersonal |
+| Nature     | [Faithful Friend](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/faithful-friend)               | Exploration   |
+| Protection | [Protective Circle](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/protective-circle)             | Exploration   |
+| Storm      | [Blessing of Fortunate Weather](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/blessing-of-fortunate-weather) | Exploration   |
+| Sun        | [Inner Light](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/inner-light)                   | Lore          |
+| Trickery   | [Inspired Deception](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/inspired-deception)            | Intrigue      |
+| War        | [Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/sanctified-weapon)             | Exploration   |
 
 <!-- @type: feature | @subclass: love -->
 ##### Blessing of Compassion
@@ -6424,7 +6424,7 @@ You have the following ability.
 <!-- @type: feature | @subclass: sun -->
 ##### Inner Light
 
-Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose yourself or one ally who is also finishing a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) to gain the benefit of a divine ritual. You place a ray of [morning light](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-2/morning-light) into the chosen character's soul, granting them a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [saving throws](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) that lasts until you finish another [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
+Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can choose yourself or one ally who is also finishing a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) to gain the benefit of a divine ritual. You place a ray of morning light into the chosen character's soul, granting them a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [saving throws](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) that lasts until you finish another [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
 
 <!-- @type: feature | @subclass: trickery -->
 ##### Inspired Deception
@@ -6439,7 +6439,7 @@ Your deity rewards you with hazy visions of things to come. Each time you earn 1
 <!-- @type: feature | @subclass: protection -->
 ##### Protective Circle
 
-You can spend 10 uninterrupted minutes to create a [protective circle](scc.v1:mcdm.heroes.v1/feature.censor.level-1/protective-circle) on the ground large enough to hold one [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1 creature. The circle lasts for 24 hours, until you create another, or until you dismiss it (no action required). Only creatures you designate at the time of drawing the circle can enter and exit the area. While in the [protective circle](scc.v1:mcdm.heroes.v1/feature.censor.level-1/protective-circle), a creature can't be targeted by strikes.
+You can spend 10 uninterrupted minutes to create a [protective circle](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/protective-circle) on the ground large enough to hold one [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1 creature. The circle lasts for 24 hours, until you create another, or until you dismiss it (no action required). Only creatures you designate at the time of drawing the circle can enter and exit the area. While in the [protective circle](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/protective-circle), a creature can't be targeted by strikes.
 
 <!-- @type: feature | @subclass: life -->
 ##### Revitalizing Ritual
@@ -6855,7 +6855,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |-----------------|-----------------------------:|
 > | **📏 4 [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst)**  | **🎯 Each ally in the area** |
 > 
-> **Effect:** Each target can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). Additionally, each target can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to end one effect on them that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or to stand up if [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+> **Effect:** Each target can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). Additionally, each target can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to end one effect on them that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or to stand up if [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: feature-group | @level: 2 -->
 ### 2nd-Level Features
@@ -7013,7 +7013,7 @@ Choose one of your domains. You gain a [heroic ability](scc.v1:mcdm.heroes.v1/ru
 > |--------------------|-------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Self and one ally** |
 > 
-> **Effect:** Until the end of the encounter, whenever one target takes damage, the other target can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to take the damage instead. The original target suffers any effects associated with the damage. Additionally, whenever one target spends a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), the other target can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries).
+> **Effect:** Until the end of the encounter, whenever one target takes damage, the other target can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to take the damage instead. The original target suffers any effects associated with the damage. Additionally, whenever one target spends a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), the other target can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries).
 
 <!-- @type: ability | @cost: 5 Piety | @subclass: storm -->
 > ###### Saint's Tempest (5 Piety)
@@ -7165,24 +7165,26 @@ Choose one of your domains. You gain a domain feature for that domain, as shown 
 
 | Domain     | Feature                     |
 |------------|-----------------------------|
-| Creation   | Improved [Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/hands-of-the-maker) |
-| Death      | Seance                      |
-| Fate       | [Oracular Warning](scc.v1:mcdm.heroes.v1/feature.censor.level-4/oracular-warning)            |
-| Knowledge  | [Saint](scc.v1:mcdm.heroes.v1/rule.world/saint)'s Epiphany            |
-| Life       | [Blessing of Life](scc.v1:mcdm.heroes.v1/feature.censor.level-4/blessing-of-life)            |
-| Love       | Invocation of the Heart     |
-| Nature     | [Wode Road](scc.v1:mcdm.heroes.v1/feature.censor.level-4/wode-road)                   |
-| Protection | [Impervious Touch](scc.v1:mcdm.heroes.v1/feature.censor.level-4/impervious-touch)            |
-| Storm      | Windwalk                    |
-| Sun        | [Light of Revelation](scc.v1:mcdm.heroes.v1/feature.censor.level-4/light-of-revelation)         |
+| Creation   | [Improved Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/improved-hands-of-the-maker) |
+| Death      | [Seance](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/seance)                      |
+| Fate       | [Oracular Warning](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/oracular-warning)            |
+| Knowledge  | [Saint's Epiphany](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/saints-epiphany)            |
+| Life       | [Blessing of Life](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/blessing-of-life)            |
+| Love       | [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/invocation-of-the-heart)     |
+| Nature     | [Wode Road](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/wode-road)                   |
+| Protection | [Impervious Touch](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/impervious-touch)            |
+| Storm      | [Windwalk](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/windwalk)                    |
+| Sun        | [Light of Revelation](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/light-of-revelation)         |
 | Trickery   | [Blessing of Secrets](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-4/blessing-of-secrets)         |
-| War        | [Improved Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.censor.level-4/improved-sanctified-weapon)  |
+| War        | [Improved Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/improved-sanctified-weapon)  |
 
-###### Blessing of Life
+<!-- @type: feature | @subclass: life -->
+##### Blessing of Life
 
 Your divine presence causes those you deem worthy to recover quickly from a fight. Whenever an ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [Healing Grace](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/healing-grace) ability regains [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), they regain additional [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
-###### Blessing of Secrets
+<!-- @type: feature | @subclass: trickery -->
+##### Blessing of Secrets
 
 You have the following ability.
 
@@ -7197,45 +7199,55 @@ You have the following ability.
 > 
 > **Effect:** Each creature in the area has a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to [hide](scc.v1:mcdm.heroes.v1/skill.intrigue/hide) or [sneak](scc.v1:mcdm.heroes.v1/skill.intrigue/sneak). The [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) lasts until you end it (no action required) or until a target harms or deals damage to a creature or object.
 
-###### Impervious Touch
+<!-- @type: feature | @subclass: protection -->
+##### Impervious Touch
 
 As a maneuver, you can touch an object with a [size](scc.v1:mcdm.heroes.v1/rule.character/size) equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score or smaller and place a protective spell on it. The object has immunity all to untyped damage. You can maintain this spell on a number of objects equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score, and you can end the spell on any object at any time (no action required).
 
 Additionally, you can place this spell on a building or vehicle (or a similar structure with the Director's approval) that is of a [size](scc.v1:mcdm.heroes.v1/rule.character/size) larger than your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score. You can place the spell on only one such target at a time, and you can maintain the spell on a larger target and a number of objects equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score simultaneously.
 
-###### Improved Hands of the Maker
+<!-- @type: feature | @subclass: creation -->
+##### Improved Hands of the Maker
 
-When you use your [Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/hands-of-the-maker) ability, you can create a mundane object that is [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or smaller.
+When you use your [Hands of the Maker](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/hands-of-the-maker) ability, you can create a mundane object that is [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or smaller.
 
-###### Improved Sanctified Weapon
+<!-- @type: feature | @subclass: war -->
+##### Improved Sanctified Weapon
 
-The weapon improved by your [Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.censor.level-1/sanctified-weapon) feature grants a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) instead of +1.
+The weapon improved by your [Sanctified Weapon](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/sanctified-weapon) feature grants a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) instead of +1.
 
-###### Invocation of the Heart
+<!-- @type: feature | @subclass: love -->
+##### Invocation of the Heart
 
 As a main action, you forge a bond of love and friendship with a willing creature you touch. While this bond is active, you can telepathically speak with the creature over any [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance), including across different worlds. Additionally, while this bond is active, you can attempt to assist the creature with any [test](scc.v1:mcdm.heroes.v1/rule.test/test) they make regardless of their proximity to you. You can maintain only one bond at a time, and you can end a bond at any time (no action required).
 
-###### Light of Revelation
+<!-- @type: feature | @subclass: sun -->
+##### Light of Revelation
 
 As a maneuver, you make your body shine brightly, illuminating your space and each square within 5 squares. This light shines through any darkness. Hidden creatures in the area are automatically revealed, and creatures in the light, including you, can't hide. While this feature is active, you gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to notice hidden objects and entrances and to detect [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) illusions.
 
-###### Oracular Warning
+<!-- @type: feature | @subclass: fate -->
+##### Oracular Warning
 
 Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can share the vague dreams of the future granted to you by the gods with allies who finished the [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) with you. These premonitions help you and your allies stay alive, granting each of you [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina) equal to 10 + your level that lasts until you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).
 
-###### Seance
+<!-- @type: feature | @subclass: death -->
+##### Seance
 
 You can commune with a network of spirits. As a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity, you speak the name of a creature who died and isn't undead. If the creature's spirit is free and willing to speak with you, they appear and you can have a conversation with them. During this time, the creature responds to you as they would have in life. If the creature isn't free or willing to appear, you can speak another name or choose another [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity.
 
-###### Saint's Epiphany
+<!-- @type: feature | @subclass: knowledge -->
+##### Saint's Epiphany
 
 At the start of a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), you can inspire yourself or another creature taking the same [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) with divine knowledge. If the target makes a [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) during this [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), they can add 1d10 plus your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score to the roll.
 
-###### Windwalk
+<!-- @type: feature | @subclass: storm -->
+##### Windwalk
 
 While you have 5 or more [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories), you can [fly](scc.v1:mcdm.heroes.v1/movement/fly). If you can already [fly](scc.v1:mcdm.heroes.v1/movement/fly), you have a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) while [flying](scc.v1:mcdm.heroes.v1/movement/fly) instead.
 
-###### Wode Road
+<!-- @type: feature | @subclass: nature -->
+##### Wode Road
 
 As a main action, you touch a living tree and make it part of a divine transportation network. You can maintain a number of trees in your network equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score. Whenever you touch any tree in your network, you can use a main action to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) yourself and any willing creatures within 10 squares of you to a tree in your network on the same world. If a tree in your network dies, it is no longer part of the network. You can remove a tree from your network no matter your [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) from it, including across different worlds (no action required).
 
@@ -7269,7 +7281,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > - **12-16:** 13 + I holy damage
 > - **17+:** 17 + I holy damage
 > 
-> **Effect:** Until the end of the encounter, whenever you or any ally damages the target using an ability, that creature can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). If the target is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) before the end of the encounter, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to move this effect to another creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance).
+> **Effect:** Until the end of the encounter, whenever you or any ally damages the target using an ability, that creature can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries). If the target is reduced to 0 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) before the end of the encounter, you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to move this effect to another creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance).
 
 <!-- @type: ability | @cost: 9 Piety -->
 > ###### Penance (9 Piety)
@@ -7545,18 +7557,18 @@ Choose one of your domains. You gain a domain feature for that domain, as shown 
 
 | Domain     | Feature                      |
 |------------|------------------------------|
-| Creation   | [Divine Quartermaster](scc.v1:mcdm.heroes.v1/feature.censor.level-7/divine-quartermaster)         |
-| Death      | [Word of Death Deferred](scc.v1:mcdm.heroes.v1/feature.censor.level-7/word-of-death-deferred)       |
-| Fate       | [Word of Fate Denied](scc.v1:mcdm.heroes.v1/feature.censor.level-7/word-of-fate-denied)          |
-| Knowledge  | Gods' Library                |
-| Life       | [Font of Grace](scc.v1:mcdm.heroes.v1/feature.censor.level-7/font-of-grace)                |
-| Love       | [Covenant of the Heart](scc.v1:mcdm.heroes.v1/feature.censor.level-7/covenant-of-the-heart)        |
-| Nature     | Nature's Bounty              |
-| Protection | [Blessing of Iron](scc.v1:mcdm.heroes.v1/feature.censor.level-7/blessing-of-iron)             |
+| Creation   | [Divine Quartermaster](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/divine-quartermaster)         |
+| Death      | [Word of Death Deferred](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/word-of-death-deferred)       |
+| Fate       | [Word of Fate Denied](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/word-of-fate-denied)          |
+| Knowledge  | [Gods' Library](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/gods-library)                |
+| Life       | [Font of Grace](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/font-of-grace)                |
+| Love       | [Covenant of the Heart](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/covenant-of-the-heart)        |
+| Nature     | [Nature's Bounty](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/natures-bounty)              |
+| Protection | [Blessing of Iron](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/blessing-of-iron)             |
 | Storm      | [Thunderstruck](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/thunderstruck)                |
-| Sun        | [Light of the Burning Sun](scc.v1:mcdm.heroes.v1/feature.censor.level-7/light-of-the-burning-sun)     |
-| Trickery   | [Trinity of Trickery](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-7/trinity-of-trickery)          |
-| War        | [Your Triumphs Are Remembered](scc.v1:mcdm.heroes.v1/feature.censor.level-7/your-triumphs-are-remembered) |
+| Sun        | [Light of the Burning Sun](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/light-of-the-burning-sun)     |
+| Trickery   | [Trinity of Trickery](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-7/trinity-of-trickery)          |
+| War        | [Your Triumphs Are Remembered](scc.v1:mcdm.heroes.v1/feature.conduit.level-7/your-triumphs-are-remembered) |
 
 <!-- @type: feature | @subclass: protection -->
 ##### Blessing of Iron
@@ -7566,7 +7578,7 @@ The gods send divine favor to you and your allies. While you are not [dying](scc
 <!-- @type: feature | @subclass: love -->
 ##### Covenant of the Heart
 
-You can maintain bonds with up to three willing creatures using your Invocation of the Heart feature. Additionally, you have the following ability.
+You can maintain bonds with up to three willing creatures using your [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/invocation-of-the-heart) feature. Additionally, you have the following ability.
 
 <!-- @type: ability | @subclass: love -->
 > ###### Guided to Your Side
@@ -7577,7 +7589,7 @@ You can maintain bonds with up to three willing creatures using your Invocation 
 > |--------------------|--------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Self and each ally** |
 > 
-> **Effect:** Each target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your Invocation of the Heart feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
+> **Effect:** Each target is [teleported](scc.v1:mcdm.heroes.v1/movement/teleport) to unoccupied spaces within 5 squares of a willing creature who you are bonded to with your [Invocation of the Heart](scc.v1:mcdm.heroes.v1/feature.conduit.level-4/invocation-of-the-heart) feature. You don't need [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the bonded creature but you must be on the same world.
 
 <!-- @type: feature | @subclass: creation -->
 ##### Divine Quartermaster
@@ -7631,19 +7643,19 @@ You have the following ability.
 > |--------------------|------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Self or one ally** |
 > 
-> **Effect:** You create two illusory duplicates of the target, which appear anywhere within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). These duplicates last until the end of the encounter. On each of their [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), the target can move each duplicate up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed). If the target is targeted by an ability, they can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to switch places with a duplicate within their [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect), making the duplicate the target of the ability instead. When either duplicate takes damage, it is destroyed.
+> **Effect:** You create two illusory duplicates of the target, which appear anywhere within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). These duplicates last until the end of the encounter. On each of their [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), the target can move each duplicate up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed). If the target is targeted by an ability, they can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to switch places with a duplicate within their [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect), making the duplicate the target of the ability instead. When either duplicate takes damage, it is destroyed.
 
 <!-- @type: feature | @subclass: death -->
 ##### Word of Death Deferred
 
-You can stop death from taking your allies. When an ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [Healing Grace](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/healing-grace) ability dies and you are not [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to instead have that ally fall unconscious until they regain [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina).
+You can stop death from taking your allies. When an ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [Healing Grace](scc.v1:mcdm.heroes.v1/feature.ability.conduit.level-1/healing-grace) ability dies and you are not [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to instead have that ally fall unconscious until they regain [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina).
 
 Additionally, your abilities deal an extra 5 damage to [winded](scc.v1:mcdm.heroes.v1/rule.health/winded) creatures.
 
 <!-- @type: feature | @subclass: fate -->
 ##### Word of Fate Denied
 
-When an ally within 10 squares takes damage that would leave them [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you can use a free [triggered action](scc.v1:mcdm.heroes.v1/feature.conduit.level-1/triggered-action) to make yourself or another willing creature within 10 squares of you the target of the triggering damage instead. The creature you choose takes the damage and suffers any effects associated with it, and that damage can't be reduced in any way.
+When an ally within 10 squares takes damage that would leave them [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to make yourself or another willing creature within 10 squares of you the target of the triggering damage instead. The creature you choose takes the damage and suffers any effects associated with it, and that damage can't be reduced in any way.
 
 <!-- @type: feature | @subclass: war -->
 ##### Your Triumphs Are Remembered
@@ -14892,12 +14904,12 @@ A rare few people are born with the potential to harness psionic power, but only
 
 | Level | Features                                                                                                                                     | Abilities                     | Tradition Abilities |
 |-------|----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|---------------------|
-| 1st   | [Talent Tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition), [Clarity and Strain](scc.v1:mcdm.heroes.v1/feature.talent.level-1/clarity-and-strain), [Mind Spike](scc.v1:mcdm.heroes.v1/feature.ability.talent.level-1/mind-spike), [Psionic Augmentation](scc.v1:mcdm.heroes.v1/feature.null.level-1/psionic-augmentation), [Talent Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-ward), [Telepathic Speech](scc.v1:mcdm.heroes.v1/feature.talent.level-1/telepathic-speech), [Tradition Features](scc.v1:mcdm.heroes.v1/feature.talent.level-1/1st-level-tradition-features), [Talent Abilities](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-abilities) | Two signature, 3, 5           | -                   |
+| 1st   | [Talent Tradition](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-tradition), [Clarity and Strain](scc.v1:mcdm.heroes.v1/feature.talent.level-1/clarity-and-strain), [Mind Spike](scc.v1:mcdm.heroes.v1/feature.ability.talent.level-1/mind-spike), [Psionic Augmentation](scc.v1:mcdm.heroes.v1/feature.talent.level-1/psionic-augmentation), [Talent Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-ward), [Telepathic Speech](scc.v1:mcdm.heroes.v1/feature.talent.level-1/telepathic-speech), [Tradition Features](scc.v1:mcdm.heroes.v1/feature.talent.level-1/1st-level-tradition-features), [Talent Abilities](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-abilities) | Two signature, 3, 5           | -                   |
 | 2nd   | [Perk](scc.v1:mcdm.heroes.v1/feature.talent.level-2/perk), [Tradition Feature](scc.v1:mcdm.heroes.v1/feature.talent.level-2/2nd-level-tradition-feature), [Tradition Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-2/2nd-level-tradition-ability)                                                                                                   | Two signature, 3, 5           | 5                   |
 | 3rd   | [Scan](scc.v1:mcdm.heroes.v1/feature.talent.level-3/scan), [7-Clarity Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-3/7-clarity-ability)                                                                                                                      | Two signature, 3, 5, 7        | 5                   |
 | 4th   | [Characteristic Increase](scc.v1:mcdm.heroes.v1/feature.talent.level-4/characteristic-increase), [Mind Projection](scc.v1:mcdm.heroes.v1/feature.talent.level-4/mind-projection), [Mind Recovery](scc.v1:mcdm.heroes.v1/feature.talent.level-4/mind-recovery), [Perk](scc.v1:mcdm.heroes.v1/feature.talent.level-4/perk), [Skill](scc.v1:mcdm.heroes.v1/feature.talent.level-4/skill), [Suspensor Field](scc.v1:mcdm.heroes.v1/feature.talent.level-4/suspensor-field)                                                         | Two signature, 3, 5, 7        | 5                   |
 | 5th   | [Tradition Feature](scc.v1:mcdm.heroes.v1/feature.talent.level-5/5th-level-tradition-features), [9-Clarity Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-5/9-clarity-ability)                                                                                                         | Two signature, 3, 5, 7, 9     | 5                   |
-| 6th   | [Perk](scc.v1:mcdm.heroes.v1/feature.talent.level-6/perk), [Psi Boost](scc.v1:mcdm.heroes.v1/feature.null.level-7/psi-boost), [Tradition Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-6/6th-level-tradition-ability)                                                                                                           | Two signature, 3, 5, 7, 9     | 5, 9                |
+| 6th   | [Perk](scc.v1:mcdm.heroes.v1/feature.talent.level-6/perk), [Psi Boost](scc.v1:mcdm.heroes.v1/feature.talent.level-6/psi-boost), [Tradition Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-6/6th-level-tradition-ability)                                                                                                           | Two signature, 3, 5, 7, 9     | 5, 9                |
 | 7th   | [Ancestral Memory](scc.v1:mcdm.heroes.v1/feature.talent.level-7/ancestral-memory), [Cascading Strain](scc.v1:mcdm.heroes.v1/feature.talent.level-7/cascading-strain), [Characteristic Increase](scc.v1:mcdm.heroes.v1/feature.talent.level-7/characteristic-increase), [Lucid Mind](scc.v1:mcdm.heroes.v1/feature.talent.level-7/lucid-mind), [Skill](scc.v1:mcdm.heroes.v1/feature.talent.level-7/skill)                                                               | Two signature, 3, 5, 7, 9     | 5, 9                |
 | 8th   | [Perk](scc.v1:mcdm.heroes.v1/feature.talent.level-8/perk), [Tradition Feature](scc.v1:mcdm.heroes.v1/feature.talent.level-8/8th-level-tradition-features), [11-Clarity Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-8/11-clarity-ability)                                                                                                  | Two signature, 3, 5, 7, 9, 11 | 5, 9                |
 | 9th   | [Fortress of Perfect Thought](scc.v1:mcdm.heroes.v1/feature.talent.level-9/fortress-of-perfect-thought), [Tradition Ability](scc.v1:mcdm.heroes.v1/feature.talent.level-9/9th-level-tradition-ability)                                                                                               | Two signature, 3, 5, 7, 9, 11 | 5, 9, 11            |
@@ -14974,7 +14986,7 @@ You have the following ability, which can be used as a [ranged](scc.v1:mcdm.hero
 <!-- @type: feature -->
 #### Psionic Augmentation
 
-Through meditation, you create pathways in your mind that enhance your statistics. Choose one of the following augmentations. You can change your augmentation and ward (see [Talent Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-ward) below) by undergoing a psionic meditation as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. (*Quick Build:*  [Force Augmentation](scc.v1:mcdm.heroes.v1/feature.null.level-1/force-augmentation).)
+Through meditation, you create pathways in your mind that enhance your statistics. Choose one of the following augmentations. You can change your augmentation and ward (see [Talent Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/talent-ward) below) by undergoing a psionic meditation as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. (*Quick Build:*  [Force Augmentation](scc.v1:mcdm.heroes.v1/feature.talent.level-1/force-augmentation).)
 
 <!-- @type: feature -->
 ##### Battle Augmentation
@@ -15006,7 +15018,7 @@ You gain a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to 
 <!-- @type: feature -->
 #### Talent Ward
 
-Through meditation, you create a ward that protects you. Choose one of the following wards. You can change your ward and [psionic augmentation](scc.v1:mcdm.heroes.v1/feature.null.level-1/psionic-augmentation) (see above) by undergoing a psionic meditation as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. (*Quick Build:* [Repulsive Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/repulsive-ward).)
+Through meditation, you create a ward that protects you. Choose one of the following wards. You can change your ward and [psionic augmentation](scc.v1:mcdm.heroes.v1/feature.talent.level-1/psionic-augmentation) (see above) by undergoing a psionic meditation as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. (*Quick Build:* [Repulsive Ward](scc.v1:mcdm.heroes.v1/feature.talent.level-1/repulsive-ward).)
 
 <!-- @type: feature -->
 ##### Entropy Ward
