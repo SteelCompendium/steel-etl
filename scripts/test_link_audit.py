@@ -166,10 +166,10 @@ class LinkAuditTest(unittest.TestCase):
         self.assertIn("Not searched (under 4 characters): Kit; use --term", out)
 
     def test_data_without_a_linked_name_is_an_error(self):
-        self.write(self.book, BOOK + "[g](scc.v1:mcdm.heroes.v1/condition/gone#md)\n")
+        self.write(self.book, BOOK + "[g](scc.v1:mcdm.heroes.v1/chapter/gone#md)\n")
         message = self.error()
         self.assertIn("1 linked heroes codes have no name", message)
-        self.assertIn("mcdm.heroes.v1/condition/gone", message)
+        self.assertIn("mcdm.heroes.v1/chapter/gone", message)
 
     def test_a_terms_book_with_incomplete_data_is_an_error(self):
         other = os.path.join(os.path.dirname(self.book), "other.md")
