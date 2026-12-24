@@ -264,6 +264,11 @@ func Build(cfg *Config) (*BuildResult, error) {
 		result.CopiedFiles += count
 	}
 
+	// Same-folder links become "./name.md" so the mkdocs roamlinks plugin cannot
+	// redirect them to another page of the same name (bare_links.go). Runs after
+	// every pass that writes page bodies, static overrides included.
+	result.Errors = append(result.Errors, applyDotSlashLinks(cfg.DocsDir)...)
+
 	// Generate SCC permalink stubs. Runs last so it sees the final, post-static
 	// frontmatter (static_content overrides may inject scc values too).
 	stubCount, stubErrs := generateSCCStubs(cfg.DocsDir)

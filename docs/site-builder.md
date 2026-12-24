@@ -36,6 +36,8 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   `feature/ability/Kits/<kit>-<ability>.md`, and statblock links drop the `statblock/`
   segment. Fixed the 2026-06-11 mkdocs-warning sweep (workspace
   `docs/followups-archive/2026-06-11-completed.md`, was FOLLOWUPS #4/#14).
+- **Same-folder links are written `./name.md`** (`applyDotSlashLinks`, `bare_links.go`;
+  see its section below), never bare `name.md`.
 - **Group remapping**: nests kit abilities under a "Kits" subdirectory by
   cross-referencing the `kit/` source directory.
 - **Per-book Read grouping**: when a section sets `group_by_book: true`, pages are
@@ -358,6 +360,23 @@ attributes (two failed attempts before this shape). Consumed by v2 `sc-export.js
 ("Copy as Markdown" via `getAttribute("data-src")`). `dropSourceTemplate` strips the
 island from transcluded cards in `embed_cards.go` `leafCard` — otherwise a class page
 would accumulate ~70 hidden source copies.
+
+### `internal/site/bare_links.go`
+
+**Same-folder links are written `./name.md`** (anchor kept: `./name.md#part`). The v2
+`mkdocs.yml` runs the `roamlinks` plugin (0.3.2), which takes any link whose target is a
+bare `.md`, `.png` or `.jpg` filename to mean "a file of that name anywhere in `docs/`",
+and points it at the last one in its directory walk. Names like `index.md` repeat, and the
+walk order depends on the machine, so `[demons](index.md)` on the demons page opened
+`Read/heroes/`. The plugin skips a target containing a slash, and MkDocs reads `./x.md`
+as `x.md`.
+
+`applyDotSlashLinks` is one pass over every `.md` under `docs_dir`, after the last pass
+that writes page bodies (static overrides included), so no generator has to remember the
+rule. Keep it last: the card renderers turn `.md` targets into URLs and expect the bare
+form (`cardHref` would turn `./x.md` into `.././x/`). It leaves alone frontmatter, raw
+HTML `href`s, and the `data-src` copy text (its `[` is entity-encoded). The data repos are
+untouched.
 
 ### `internal/site/cards_book.go`
 

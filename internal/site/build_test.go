@@ -1228,8 +1228,8 @@ func TestBuildGroupByBookRewritesIntraBookLinks(t *testing.T) {
 	if strings.Contains(string(data), "chapter/downtime-projects.md") {
 		t.Errorf("link still points to old chapter/ path:\n%s", data)
 	}
-	if !strings.Contains(string(data), "(downtime-projects.md)") {
-		t.Errorf("expected sibling link (downtime-projects.md), got:\n%s", data)
+	if !strings.Contains(string(data), "(./downtime-projects.md)") {
+		t.Errorf("expected sibling link (./downtime-projects.md), got:\n%s", data)
 	}
 }
 
