@@ -17,11 +17,17 @@ treasure.*. It leaves out the types whose names are ordinary words: chapter,
 condition, culture, movement, negotiation, rule.*, skill.*. Use --type for
 those.
 
-Matching: longest term first, whole words, any case, with plural, possessive
-and hyphen/space variants. Headings, comments and existing links are skipped.
+Matching: longest term first, whole words, any case, with plural (-s, -es,
+-ies, -ves), possessive and hyphen/space variants; a name written "Elves, High"
+is also matched as "High Elves". The frontmatter, headings, comments and
+existing links are skipped.
 Short names: the default report matches any form of 4 characters or more
-("Orcs", not "Orc"); --type leaves out names under 4 characters altogether, so
-use --term for those.
+("Orcs", not "Orc"); --type leaves out names under 4 characters altogether. The
+report lists the names concerned; use --term for those.
+
+It stops with an error, instead of reporting, when it cannot tell what is
+linked: no data, no terms, a book with no scc link or with one it cannot read,
+or data that lacks the name of a code the book links.
 
 A section (--by-section, --skip-section) is named by the @id of a class
 annotation or, outside a class, of a chapter annotation.
@@ -60,10 +66,13 @@ COMMON_WORDS = {
 }
 MIN_TERM = 4
 
-# The link and heading rules of link_apply.py. Headings go past H6 here: the
+# The link and heading rules of link_apply.py. Headings go past H6: the
 # Monsters book uses H7 and H9, and abilities are blockquoted H8s.
 LINKSPAN = re.compile(r"\[[^\]]*\]\(scc(?:\.v\d+)?:[^)]*\)")
 LINK = re.compile(r"\[([^\]]+)\]\(scc(?:\.v\d+)?:([^)]+)\)")
+# The chapters of the books overwrite each other in the unified data, so some
+# have no entry there (SC-759 fixes the cause).
+UNNAMED_TYPES = {"chapter"}
 COMMENT = re.compile(r"<!--.*?-->")
 HEADING = re.compile(r"^\s*(>\s*)*#+\s")
 
@@ -121,13 +130,23 @@ def top_type(code):
 
 
 def variants(name):
-    found = {name, name + "s", name + "'s", name + "’s"}
-    if name.endswith("y"):
-        found.add(name[:-1] + "ies")
-    if "-" in name:
-        found.add(name.replace("-", " "))
-    if " " in name:
-        found.add(name.replace(" ", "-"))
+    forms = [name]
+    inverted = re.fullmatch(r"([^,]+), ([^,]+)", name)  # "Elves, High"
+    if inverted:
+        forms.append(f"{inverted[2]} {inverted[1]}")
+    found = set()
+    for form in forms:
+        found |= {form, form + "s", form + "'s", form + "’s"}
+        if form.endswith("y"):
+            found.add(form[:-1] + "ies")
+        if form.endswith("f"):
+            found.add(form[:-1] + "ves")
+        if form.endswith(("s", "x", "sh", "ch")):
+            found.add(form + "es")
+        if "-" in form:
+            found.add(form.replace("-", " "))
+        if " " in form:
+            found.add(form.replace(" ", "-"))
     return found
 
 
@@ -240,6 +259,37 @@ def truncated(lines, names):
                     break
 
 
+def check_links(lines, source):
+    """Stop unless the book has scc links and every one of them is read."""
+    links, unread = 0, []
+    for number, line in enumerate(lines, 1):
+        rest, found = LINKSPAN.subn("", COMMENT.sub("", line))
+        links += found
+        unread += [number] * rest.count("](scc")
+    if unread:
+        die(f"{len(unread)} scc links in {source} are not recognised (first on "
+            f"line {unread[0]}), so linked terms would count as unlinked")
+    if not links:
+        die(f"no scc links recognised in {source}, so linked terms cannot be "
+            "told from unlinked ones")
+    return links
+
+
+def check_names(lines, names, books, data_dir):
+    """Stop if the book links a code of these books that has no name."""
+    prefixes = tuple(f"mcdm.{book}." for book in books)
+    linked = {link.group(2).split("#")[0]
+              for line in lines
+              for link in LINK.finditer(COMMENT.sub("", line))}
+    missing = sorted(code for code in linked - names.keys()
+                     if code.startswith(prefixes)
+                     and top_type(code) not in UNNAMED_TYPES)
+    if missing:
+        die(f"{len(missing)} linked codes have no name under {data_dir}, e.g. "
+            f"{', '.join(missing[:3])}: the data is incomplete or out of date "
+            f"({GEN}), or the link's code is wrong")
+
+
 # ---- report ----------------------------------------------------------------
 
 def by_section_of(rows, section_of):
@@ -302,16 +352,18 @@ def main(argv=None):
         parser.error("--term reads no codes: drop --terms-from and --data")
     if args.term and not all(word.strip() for word in args.term):
         parser.error("--term needs a word")
+    if args.type and not all(want.strip() for want in args.type):
+        parser.error("--type needs a category")
 
     source = os.path.join(ROOT, BOOKS[args.book])
     if not os.path.isfile(source):
         die(f"no book: {source} is not a file")
     with open(source, encoding="utf-8") as f:
         lines = f.read().split("\n")
-    links = sum(len(LINKSPAN.findall(COMMENT.sub("", line))) for line in lines)
-    if not links:
-        die(f"no scc links recognised in {source}, so linked terms cannot be "
-            "told from unlinked ones")
+    if lines[0] == "---" and "---" in lines[1:]:
+        end = lines.index("---", 1) + 1
+        lines[:end] = [""] * end  # frontmatter; line numbers stay
+    links = check_links(lines, source)
     section_of = sections(lines)
     skip = set(args.skip_section or [])
     ids = sorted(set(filter(None, section_of)))
@@ -327,6 +379,7 @@ def main(argv=None):
     groups = []   # (heading, rows)
     found = []    # every unlinked match, for the totals
     limit = None
+    short = []    # names too short to be searched for as written
 
     if args.term:
         for word in args.term:
@@ -339,6 +392,7 @@ def main(argv=None):
         books = list(BOOKS) if "all" in books else list(dict.fromkeys(books))
         data_dir = os.path.abspath(args.data) if args.data else DEFAULT_DATA
         names = harvest(data_dir, books)
+        check_names(lines, names, books, data_dir)
         header += f" Terms from: {', '.join(books)} ({len(names)} codes)."
 
         if args.type:
@@ -347,15 +401,18 @@ def main(argv=None):
                     die(f"unknown category '{want}': no code of "
                         f"{', '.join(books)} contains it")
             chosen = {code: name for code, name in names.items()
-                      if len(name) >= MIN_TERM
-                      and any(want in code_body(code) for want in args.type)}
+                      if any(want in code_body(code) for want in args.type)}
         else:
             chosen = {code: name for code, name in names.items()
                       if top_type(code) in DEFAULT_TYPES}
+        short = sorted({n for n in chosen.values() if len(n) < MIN_TERM})
+        if args.type:
+            chosen = {code: name for code, name in chosen.items()
+                      if len(name) >= MIN_TERM}
         table = term_table(chosen)
         if not table:
             die("no terms: no name of the chosen types has "
-                f"{MIN_TERM} characters or more")
+                f"{MIN_TERM} characters or more; use --term")
 
         matches = {}
         for row in unlinked(lines, pattern(term for term, _ in table.values())):
@@ -397,6 +454,9 @@ def main(argv=None):
         header += (f" Left out: {len(found) - total} in "
                    f"{', '.join(sorted(skip))}.")
     print(header)
+    if short:
+        print(f"Not searched (under {MIN_TERM} characters): "
+              f"{', '.join(short)}; use --term")
 
     if not args.term and not args.type:
         print()
@@ -411,4 +471,10 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # the reader (`| head`) went away; keep the flush at exit quiet
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(1)
