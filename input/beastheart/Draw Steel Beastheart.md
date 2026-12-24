@@ -2754,7 +2754,7 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 <!-- @type: chapter | @id: perks -->
 # Perks
 
-The following perks can be taken only by beastheart characters.
+The following perks can be taken only by [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) characters.
 
 ## Exploration Perks
 
@@ -2763,12 +2763,12 @@ This section presents exploration perks in alphabetical order.
 <!-- @type: perk | @id: born-tracker | @perk-group: Exploration -->
 ### Born Tracker
 
-You and your companion gain an edge on tests made to track creatures, find your way, or search for hidden creatures.
+You and your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to track creatures, find your way, or search for hidden creatures.
 
 <!-- @type: perk | @id: ride-along | @perk-group: Exploration -->
 ### Ride Along
 
-Your bond with your companion has permeated your very soul; you are just as much beast as you are beastheart. You can leave behind your mortal body and join your consciousness to that of your companion. You have the following ability.
+Your bond with your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) has permeated your very soul; you are just as much beast as you are [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart). You can leave behind your mortal body and join your consciousness to that of your companion. You have the following ability.
 
 > ###### Ride Along
 >
@@ -2776,15 +2776,15 @@ Your bond with your companion has permeated your very soul; you are just as much
 >
 > | **Beastheart, Magic** |     **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-----------------------|-----------------:|
-> | **📏 Melee 1**        | **🎯 Companion** |
+> | **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 1**        | **🎯 Companion** |
 >
-> **Effect:** Your body disappears, and your consciousness rides along in your companion's body. While you are riding along, you can sense what your companion senses and communicate with them telepathically, but you can't control them. You can't be detected, targeted, or affected by any effect. Any condition or effect on you is temporarily negated until you regain your body.
+> **Effect:** Your body disappears, and your consciousness rides along in your companion's body. While you are riding along, you can sense what your companion senses and communicate with them telepathically, but you can't control them. You can't be detected, targeted, or affected by any effect. Any [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition) or effect on you is temporarily negated until you regain your body.
 >
 > Whenever your companion takes damage while you are riding along, you take the same amount of damage, which can't be reduced in any way. You are unaffected by any effects that don't deal damage that affect your companion.
 >
 > While you are riding along, your companion continues to benefit from any magic treasure you are wearing.
 >
-> While you are riding along, you can't act except to spend a free maneuver to regain your body. You also regain your body if your companion dies or chooses to eject you. When you regain your body, you reappear in a space adjacent to your companion.
+> While you are riding along, you can't act except to spend a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to regain your body. You also regain your body if your companion dies or chooses to eject you. When you regain your body, you reappear in a space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to your companion.
 
 <!-- @type: perk | @id: wild-rumpus | @perk-group: Exploration -->
 ### Wild Rumpus
@@ -2799,12 +2799,12 @@ You have the following ability.
 > |-----------------------|----------------:|
 > | **📏 Self**           |     **🎯 Self** |
 >
-> **Effect:** For one minute or until you or your companion takes damage, you and your companion gain each other's movement types in addition to your own. You and your companion both use your speed or your companion's speed, whichever is higher. Each additional time you use this ability after the first, you take damage equal to your level until you finish a respite or gain 1 or more Victories. This damage can't be reduced in any way and doesn't end this ability's effect.
+> **Effect:** For one minute or until you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) takes damage, you and your companion gain each other's movement types in addition to your own. You and your companion both use your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) or your companion's [speed](scc.v1:mcdm.heroes.v1/rule.character/speed), whichever is higher. Each additional time you use this ability after the first, you take damage equal to your level until you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) or gain 1 or more [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories). This damage can't be reduced in any way and doesn't end this ability's effect.
 
 <!-- @type: perk | @id: wilds-explorer | @perk-group: Exploration -->
 ### Wilds Explorer
 
-You and your companion gain an edge on tests made to overcome environmental cold, heat, weather, unsteady ground, or challenging terrain. During your turn, you and your companion can ignore the first square of [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) you each enter.
+You and your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to overcome environmental cold, heat, weather, unsteady ground, or challenging terrain. During your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you and your companion can ignore the first square of [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) you each enter.
 
 ## Intrigue Perks
 
@@ -2813,7 +2813,7 @@ This section presents an intrigue perk.
 <!-- @type: perk | @id: trained-thief | @perk-group: Intrigue -->
 ### Trained Thief
 
-You have the Conceal Object or Pick Pocket skill. Your companion can make a test using that skill as a maneuver.
+You have the [Conceal Object](scc.v1:mcdm.heroes.v1/skill.intrigue/conceal-object) or [Pick Pocket](scc.v1:mcdm.heroes.v1/skill.intrigue/pick-pocket) skill. Your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) can make a [test](scc.v1:mcdm.heroes.v1/rule.test/test) using that skill as a maneuver.
 
 ## Interpersonal Perks
 
@@ -2822,15 +2822,15 @@ This section presents interpersonal perks in alphabetical order.
 <!-- @type: perk | @id: people-sense | @perk-group: Interpersonal -->
 ### People Sense
 
-Whenever you or your companion makes a test to determine a creature's motives, emotions, or body language while within 5 squares of each other, your partner can make the same test as a free triggered action. You both use the higher result.
+Whenever you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) makes a [test](scc.v1:mcdm.heroes.v1/rule.test/test) to determine a creature's motives, emotions, or body language while within 5 squares of each other, your partner can make the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) as a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action). You both use the higher result.
 
 <!-- @type: perk | @id: voice-of-the-wild | @perk-group: Interpersonal -->
 ### Voice of the Wild
 
-Your companion can speak any language you can speak.
+Your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) can speak any language you can speak.
 
 <!-- @type: perk | @id: you-can-pet-them-theyre-friendly | @perk-group: Interpersonal -->
 ### You Can Pet Them, They're Friendly
 
-Whenever you make a Presence test to interact with a creature while you are within 5 squares of your companion, you can use your companion's Presence instead of your own.
+Whenever you make a [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) [test](scc.v1:mcdm.heroes.v1/rule.test/test) to interact with a creature while you are within 5 squares of your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion), you can use your companion's [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) instead of your own.
 
