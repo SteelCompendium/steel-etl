@@ -143,6 +143,49 @@ func TestCultureCardSkillOptions(t *testing.T) {
 	}
 }
 
+// treasureCard's Prerequisite and Source lines come from frontmatter, then from
+// the body, where the labels are cross-reference links (SC-775).
+func TestTreasureCardPrerequisiteAndSource(t *testing.T) {
+	const pre, src = "[Item Prerequisite](../../../rule/downtime/item-prerequisite.md)",
+		"[Project Source](../../../rule/downtime/project-source.md)"
+	line := func(label, value string) string {
+		return `<div class="sc-card__line"><b>` + label + "</b> " + value + "</div>"
+	}
+	tests := []struct {
+		name, fm, body string
+		want           []string // nil: the card has neither line
+	}{
+		{
+			name: "body fallback with linked labels",
+			body: "**" + pre + ":** A [size](../../../rule/character/size.md) 3 snake\n\n**" + src + ":** Texts in Anjali\n",
+			want: []string{
+				line("Prerequisite", `A <a href="../../../rule/character/size/">size</a> 3 snake`),
+				line("Source", "Texts in Anjali"),
+			},
+		},
+		{
+			name: "frontmatter wins over a run-together body line",
+			fm:   "item_prerequisite: One collar\nproject_source: Texts in Vaslorian\n",
+			body: "**" + pre + ":** One collar **" + src + ":** Texts in Vaslorian\n",
+			want: []string{line("Prerequisite", "One collar"), line("Source", "Texts in Vaslorian")},
+		},
+		{name: "neither has a value", body: "A blade.\n\n**Keywords:** Magic\n"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			out := treasureCard("---\n"+tc.fm+"type: treasure\n---", tc.body, "x.md", "X")
+			for _, w := range tc.want {
+				if !strings.Contains(out, w) {
+					t.Errorf("missing %q in:\n%s", w, out)
+				}
+			}
+			if tc.want == nil && (strings.Contains(out, ">Prerequisite<") || strings.Contains(out, ">Source<")) {
+				t.Errorf("expected no Prerequisite or Source line, got:\n%s", out)
+			}
+		})
+	}
+}
+
 // kitCard shows raw equipment text, the per-echelon stamina label, and all four
 // offense stats (melee/ranged damage + melee/ranged distance).
 func TestKitCardStatsAndEquipment(t *testing.T) {

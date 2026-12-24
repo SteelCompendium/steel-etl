@@ -514,8 +514,8 @@ func treasureCard(fm, body, file, name string) string {
 		inner += "  <div class=\"sc-card__flavor sc-card__flavor--clamp\">" + html.EscapeString(f) + "</div>\n"
 	}
 	// Project goal & roll characteristic are short, fixed values — render them as
-	// stat sub-cards (the kit-card treatment). They live as "**Label:**" lines in
-	// the body; the parser doesn't lift them into frontmatter.
+	// stat sub-cards (the kit-card treatment). Frontmatter first, then the
+	// body's "**Label:**" line.
 	var stats []statCell
 	if v := firstNonEmpty(parseFrontmatterField(fm, "project_goal"), bodyLabeledLine(body, "Project Goal")); v != "" {
 		disp, tip := goalStat(stripMD(v))
@@ -526,11 +526,12 @@ func treasureCard(fm, body, file, name string) string {
 	}
 	inner += statsCells(stats)
 	// Item prerequisite & project source are free text — wrapping label lines
-	// (the Career card's skill/perk treatment).
-	if v := bodyLabeledLine(body, "Item Prerequisite"); v != "" {
+	// (the Career card's skill/perk treatment). Body labels are usually
+	// cross-reference links, hence the loose reader.
+	if v := firstNonEmpty(parseFrontmatterField(fm, "item_prerequisite"), bodyLabeledLineLoose(body, "Item Prerequisite")); v != "" {
 		inner += lineBlock("Prerequisite", inlineMD(v))
 	}
-	if v := bodyLabeledLine(body, "Project Source"); v != "" {
+	if v := firstNonEmpty(parseFrontmatterField(fm, "project_source"), bodyLabeledLineLoose(body, "Project Source")); v != "" {
 		inner += lineBlock("Source", inlineMD(v))
 	}
 	return card(file, "treasure", tt, name, inner)
