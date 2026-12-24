@@ -122,7 +122,7 @@ func buildMaliceBandCache(cfg *Config, entries []sourceEntry) map[string][]malic
 		if book, ok := cfg.BookByKey(bookKeyFromSCC(scc)); ok {
 			srcBookFolder = book.Folder
 		}
-		rewritten := rewriteSectionLinks(string(data), e.relPath, e.relPath, "Browse", srcBookFolder, cfg.Sections, cfg.SourceDirList())
+		rewritten := rewriteSectionLinks(string(data), e.relPath, e.relPath, "Browse", srcBookFolder, cfg.Sections, cfg.SourceDirList(), cfg.Books...)
 		rfm, body := splitFrontmatter(rewritten)
 		name := strings.TrimSpace(parseFrontmatterField(rfm, "name"))
 		flavor := strings.TrimSpace(parseFrontmatterField(rfm, "flavor"))

@@ -366,7 +366,7 @@ func buildSection(cfg *Config, section SectionConfig, entries []sourceEntry, sta
 
 		// The page's book folder (from its scc prefix) — used both for
 		// GroupByBook placement and for resolving links that target chapters in
-		// a GroupByBook section (cross-references stay within the same book).
+		// a GroupByBook section (see linkedBookFolder).
 		fm, _ := splitFrontmatter(string(data))
 		srcBookFolder := ""
 		if book, ok := cfg.BookByKey(bookKeyFromSCC(parseFrontmatterField(fm, "scc"))); ok {
@@ -387,7 +387,7 @@ func buildSection(cfg *Config, section SectionConfig, entries []sourceEntry, sta
 			continue
 		}
 
-		data = []byte(rewriteSectionLinks(string(data), entry.relPath, destRel, section.Name, srcBookFolder, cfg.Sections, cfg.SourceDirList()))
+		data = []byte(rewriteSectionLinks(string(data), entry.relPath, destRel, section.Name, srcBookFolder, cfg.Sections, cfg.SourceDirList(), cfg.Books...))
 
 		// When a group flattens parent/child into one file, rewrite the
 		// frontmatter "name" to combine parent + original name so the H1
@@ -1259,7 +1259,7 @@ var mdRelLinkRe = regexp.MustCompile(`(\[[^\]]*\])\(([^):#][^):]*\.md)\)`)
 // after files are placed under section directories (e.g., Browse/, Read/).
 // Links in the source files were computed relative to the flat ETL output;
 // cross-section links need new relative paths that traverse section boundaries.
-func rewriteSectionLinks(content, srcRelPath, destRelPath, sectionName, srcBookFolder string, allSections []SectionConfig, sourceDirs []string) string {
+func rewriteSectionLinks(content, srcRelPath, destRelPath, sectionName, srcBookFolder string, allSections []SectionConfig, sourceDirs []string, books ...BookConfig) string {
 	srcDir := filepath.ToSlash(filepath.Dir(srcRelPath))
 	destDir := filepath.ToSlash(filepath.Dir(filepath.Join(sectionName, destRelPath)))
 
@@ -1286,9 +1286,12 @@ func rewriteSectionLinks(content, srcRelPath, destRelPath, sectionName, srcBookF
 		}
 
 		// Mirror buildSection's placement so inbound links resolve to the
-		// relocated file. Cross-references to a chapter stay within the source
-		// page's book, hence srcBookFolder.
-		relTarget, _, _ := pageDest(rootRel, *target, srcBookFolder, sourceHasPage(sourceDirs...))
+		// relocated file.
+		bookFolder := srcBookFolder
+		if target.GroupByBook {
+			bookFolder = linkedBookFolder(rootRel, srcBookFolder, sourceDirs, books)
+		}
+		relTarget, _, _ := pageDest(rootRel, *target, bookFolder, sourceHasPage(sourceDirs...))
 		targetFull := filepath.ToSlash(filepath.Join(target.Name, relTarget))
 		newRel, err := filepath.Rel(destDir, targetFull)
 		if err != nil {
@@ -1297,6 +1300,38 @@ func rewriteSectionLinks(content, srcRelPath, destRelPath, sectionName, srcBookF
 
 		return linkText + "(" + filepath.ToSlash(newRel) + ")"
 	})
+}
+
+// linkedBookFolder is the book folder a link to a GroupByBook page (a chapter)
+// resolves into: the linking page's own book when that book has the page,
+// otherwise the first source tree (source_dirs order) that does, such as a
+// Monsters page naming the Heroes combat chapter. md-linked paths carry no book,
+// so a name the linking book also uses always means its own page.
+func linkedBookFolder(rootRel, srcBookFolder string, sourceDirs []string, books []BookConfig) string {
+	first := ""
+	for _, dir := range sourceDirs {
+		data, err := os.ReadFile(filepath.Join(dir, rootRel))
+		if err != nil {
+			continue
+		}
+		fm, _ := splitFrontmatter(string(data))
+		key := bookKeyFromSCC(parseFrontmatterField(fm, "scc"))
+		for _, book := range books {
+			if book.Key != key {
+				continue
+			}
+			if book.Folder == srcBookFolder {
+				return srcBookFolder
+			}
+			if first == "" {
+				first = book.Folder
+			}
+		}
+	}
+	if first == "" {
+		return srcBookFolder
+	}
+	return first
 }
 
 // splitFrontmatter separates YAML frontmatter from body content.

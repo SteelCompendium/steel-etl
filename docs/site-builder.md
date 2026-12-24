@@ -37,6 +37,10 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   `feature/ability/Kits/<kit>-<ability>.md`, and statblock links drop the `statblock/`
   segment. Fixed the 2026-06-11 mkdocs-warning sweep (workspace
   `docs/followups-archive/2026-06-11-completed.md`, was FOLLOWUPS #4/#14).
+  A link to a chapter stays in the linking page's book when that book has the chapter,
+  and otherwise goes to the book that does (`linkedBookFolder`, SC-774). The `md-linked`
+  path carries no book, so a chapter name both books use (Rewards, Perks) always opens
+  the linking book's own page.
 - **Same-folder links are written `./name.md`** (`applyDotSlashLinks`, `bare_links.go`;
   see its section below), never bare `name.md`.
 - **Group remapping**: nests kit abilities under a "Kits" subdirectory by
