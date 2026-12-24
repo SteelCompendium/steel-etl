@@ -1,6 +1,6 @@
 # Linking Guide
 
-Instructions for adding scc: cross-reference links to the input document
+Instructions for adding scc.v1: cross-reference links to the input document
 (`input/heroes/Draw Steel Heroes.md`). Designed to be picked up by any AI
 session and followed step by step. The same rules apply to the other books'
 sources; the **Summoner book** and **Monsters book** each have their own term
@@ -122,6 +122,7 @@ cross-book links to Heroes always use the table in `docs/linking-reference.md`.
 > Free Strike remain — see the combat-mechanic linking follow-up, archived: workspace `docs/followups-archive/2026-06-08-completed.md` (was FOLLOWUPS #6). (3) Linked distinctive gods (Cavall, etc.,
 > own-section excluded) and the Templar `Domain Piety and Effects` truncation.
 > **Tooling:** `scripts/link_audit.py`, `link_audit_category.py`, `link_apply.py`.
+> (`link_audit_category.py` is now part of `link_audit.py`: see [Tooling](#tooling).)
 
 > **2026-06-07 — Audit tail closed** (archived: workspace
 > `docs/followups-archive/2026-06-08-completed.md`, was FOLLOWUPS #6 A+B+C). Cleared the deferred tail (+27
@@ -139,12 +140,42 @@ cross-book links to Heroes always use the table in `docs/linking-reference.md`.
 > prose uses are left unlinked rather than pointed at one arbitrary class. Heroic resources are
 > linked **sparingly** (cross-references only, never within-class/flavor). See
 > `docs/linking-reference.md` (Heroic Resources + "deliberately NOT linkable" sections).
+> (`link_audit_sectioned.py` is now part of `link_audit.py`: see [Tooling](#tooling).)
 
 ## Reference
 
 - **Reference table:** `docs/linking-reference.md` — all linkable terms with display names, variants, and SCC codes
-- **Link format:** `[Display Text](scc:mcdm.heroes.v1/type/id)`
+- **Link format:** `[Display Text](scc.v1:mcdm.heroes.v1/type/id)`
 - **Input document:** `input/heroes/Draw Steel Heroes.md`
+
+## Tooling
+
+Two scripts in `scripts/` (Python 3 only, run from any directory):
+
+- `link_audit.py` finds what to link, in any book. It reads the names and codes
+  from the generated markdown in `data/data-unified`, so run `gen --all` first, or
+  pass `--data`. It only reports.
+- `link_apply.py` adds the links for one regex rule to the **Heroes** source. It
+  is a dry run until you pass `--apply`.
+
+From the workspace root, inside `devbox shell`:
+
+```bash
+(cd steel-etl && go run ./cmd/steel-etl gen --config pipeline.yaml --all)
+
+# Heroes: truncated links and unlinked proper nouns
+python3 steel-etl/scripts/link_audit.py
+# every unlinked condition in Monsters, using the Heroes codes
+python3 steel-etl/scripts/link_audit.py --book monsters --terms-from heroes --type condition
+# one word, by class or chapter, leaving out the Fury section
+python3 steel-etl/scripts/link_audit.py --term ferocity --by-section --skip-section fury
+
+# group 1 is the link text; add line ranges such as 100-200 to leave them alone
+python3 steel-etl/scripts/link_apply.py '\b(Cavall)\b' mcdm.heroes.v1/religion.god/cavall
+```
+
+`link_audit.py --help` lists the options and the types the default report covers.
+Its output is a list of candidates: judge each one by the rules below.
 
 ## Linking Rules
 
@@ -152,7 +183,7 @@ cross-book links to Heroes always use the table in `docs/linking-reference.md`.
 
 - The term refers to a game mechanic (a class, career, ancestry, kit, condition, skill, etc.)
 - Link ALL instances of the term — density filtering is handled by the pipeline at build time
-- Bolded terms that reference game mechanics (e.g., glossary: `**Criminal:** a career choice...` should become `**[Criminal](scc:mcdm.heroes.v1/career/criminal):** a career choice...`)
+- Bolded terms that reference game mechanics (e.g., glossary: `**Criminal:** a career choice...` should become `**[Criminal](scc.v1:mcdm.heroes.v1/career/criminal):** a career choice...`)
 - Terms inside nested child sections of their own parent definition (e.g., "Fury" mentioned in a Fury ability description — when extracted, the ability page needs a link back to its class)
 
 ### Don't link when
@@ -171,7 +202,7 @@ to another class's copy (SC-418).
 
 ### ⚠️ Footgun: linking a keyword can break body-text parsers
 
-Wrapping a keyword as `[term](scc:…)` changes the raw markdown a body-text parser
+Wrapping a keyword as `[term](scc.v1:…)` changes the raw markdown a body-text parser
 sees. **Any parser/regex that matches the body by a literal keyword prefix breaks
 when its anchor word gets linked** — silently, because parsers fail "closed" (the
 field just goes empty).
@@ -207,11 +238,11 @@ link sweep will break.
 `**Effect:**`, `**Trigger:**`, `**Spend …:**`, stat-table cells, statblock fields),
 check whether a parser keys off that literal text. If so, make the regex tolerate
 link-wrapping — e.g. `(?:\[Power Roll\]\([^)]*\)|Power Roll)` — and capture the
-link-wrapped value verbatim (data fields keep the raw `[x](scc:…)`, matching the
+link-wrapped value verbatim (data fields keep the raw `[x](scc.v1:…)`, matching the
 effect/distance convention; cards render it via `richInline`). Run `go test ./...`
 and spot-check a regenerated JSON + card after any such link. The Monsters statblock
-parser (`sbPowerRollRe`) is spared **only because the Monsters book isn't link-swept
-yet** — it will hit the same wall when it is.
+parser (`sbPowerRollRe`) already tolerates a link-wrapped header, but never link the
+header line or the creature stat-grid label cells (see `AGENTS.md` → "Statblocks").
 
 ### Mundane vs. game-mechanic disambiguation
 
@@ -237,7 +268,7 @@ Key test: is the text talking about the named skill mechanic, or just using the 
 
 Skills classify under their group: `skill.<group>/<item>` (e.g. `skill.crafting/alchemy`),
 one of crafting / exploration / interpersonal / intrigue / lore. Each group also has a
-self-named landing page `skill.<group>/<group>` (e.g. `skill.crafting/crafting`) — link the
+landing page `skill.group/<group>` (e.g. `skill.group/crafting`) — link the
 phrase "<group> skill group" to it. Skip the phrase inside the Skill Groups definition region
 (the five `##### <Group> Skills` sections), which is self-reference.
 
@@ -264,7 +295,7 @@ Culture terms (nomadic, rural, urban, bureaucratic, etc.) refer to the culture b
 
 #### Projects and gods
 
-Downtime projects (`project/*`) and deities (`god/*`) became linkable 2026-05-29. Link when a project or god is named in prose outside its own section:
+Downtime projects (`project/*`) and deities (`religion.god/*`) became linkable 2026-05-29. Link when a project or god is named in prose outside its own section:
 
 - **Link:** "complete the Build Airship project", "a temple to Cavall", "blessed by Val"
 - **Don't link:** the project's/god's own section heading; short god names (Val, Ord, Kul) used as ordinary words
@@ -310,7 +341,7 @@ Key test: would the page the link opens explain the word as it is used in this s
 When unsure whether a term is a game reference or flavor text:
 
 ```
-<!-- REVIEW: is this a game reference? -->[Criminal](scc:mcdm.heroes.v1/career/criminal)<!-- /REVIEW -->
+<!-- REVIEW: is this a game reference? -->[Criminal](scc.v1:mcdm.heroes.v1/career/criminal)<!-- /REVIEW -->
 ```
 
 Find flagged cases: `grep -n "<!-- REVIEW:" input/heroes/Draw\ Steel\ Heroes.md`
@@ -322,7 +353,7 @@ Find flagged cases: `grep -n "<!-- REVIEW:" input/heroes/Draw\ Steel\ Heroes.md`
 1. Find the chapter in the progress matrix below
 2. Read the chapter text (between its `<!-- @type: chapter -->` marker and the next chapter marker)
 3. Read the full reference table (`docs/linking-reference.md`)
-4. Add scc: links for game mechanic references, evaluating each instance individually
+4. Add scc.v1: links for game mechanic references, evaluating each instance individually
 5. Use `<!-- REVIEW: -->` markers for uncertain cases
 6. Update the progress matrix
 7. Commit: `git commit -m "link: add {type} cross-reference links to {chapter} chapter"`
@@ -332,7 +363,7 @@ Find flagged cases: `grep -n "<!-- REVIEW:" input/heroes/Draw\ Steel\ Heroes.md`
 After completing all chapters, run the pipeline and check for warnings:
 
 ```bash
-devbox run -- bash -c 'cd steel-etl && go run ./cmd/steel-etl gen --config pipeline.yaml' 2>&1 | grep WARN
+devbox run -- bash -c 'cd steel-etl && go run ./cmd/steel-etl gen --config pipeline.yaml --all' 2>&1 | grep WARN
 ```
 
 Warnings indicate unresolved SCC codes (typos or missing registry entries).

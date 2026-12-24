@@ -35,7 +35,7 @@ steel-etl/
 ├── testdata/fixtures/             # Test fixtures (simple_class.md)
 ├── pipeline.yaml                  # Pipeline configuration (heroes + beastheart + monsters)
 ├── Makefile                       # Build, test, lint targets
-├── scripts/                       # Reusable SCC link-audit/linking tooling (link_audit*.py, link_apply.py)
+├── scripts/                       # Reusable SCC link-audit/linking tooling (link_audit.py, link_apply.py; see docs/linking-guide.md)
 └── input/                         # Annotated sources (hand-maintained, canonical)
     ├── heroes/Draw Steel Heroes.md
     ├── beastheart/Draw Steel Beastheart.md
