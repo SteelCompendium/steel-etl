@@ -659,6 +659,11 @@ func TestRenderTraitCard_GreaterThanInProseStaysParagraph(t *testing.T) {
 	if !strings.Contains(got, want) {
 		t.Errorf("missing %q\n%s", want, got)
 	}
+
+	got = renderTraitCard(fm, "\n> 10 is high.\nProse goes on.\n")
+	if strings.Contains(got, "sc-callout") {
+		t.Errorf("a block quoted on its first line only must not become an aside\n%s", got)
+	}
 }
 
 // A Summoner circle feature gets the "circle" qualifier appended to the source
