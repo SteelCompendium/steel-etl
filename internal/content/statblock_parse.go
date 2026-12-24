@@ -211,7 +211,7 @@ func ParseStatblockFields(name, body string) map[string]any {
 	}
 
 	// String labels. The book prints a lone dash for "none"; that leaves the key
-	// out, here and for every other optional stat cell below.
+	// out, here and for every other stat cell below.
 	for label, key := range map[string]string{
 		"Stamina": "stamina", "Size": "size", "Movement": "movement",
 	} {
