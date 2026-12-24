@@ -564,7 +564,7 @@ func TestApplyGroups(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gotPath, gotParent := applyGroups(tt.relPath, groups, srcDir)
+			gotPath, gotParent := applyGroups(tt.relPath, groups, sourceHasPage(srcDir))
 			if gotPath != tt.wantPath {
 				t.Errorf("applyGroups(%q) path = %q, want %q", tt.relPath, gotPath, tt.wantPath)
 			}
@@ -613,7 +613,7 @@ func TestApplyGroups_Flatten(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gotPath, gotParent := applyGroups(tt.relPath, groups, srcDir)
+			gotPath, gotParent := applyGroups(tt.relPath, groups, sourceHasPage(srcDir))
 			if gotPath != tt.wantPath {
 				t.Errorf("applyGroups(%q) path = %q, want %q", tt.relPath, gotPath, tt.wantPath)
 			}

@@ -11,17 +11,28 @@ detail and the relocation/link-rewriting mechanics.
 Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics:
 
 - **Section mapping**: copies ETL md-linked output into MkDocs tab directories (Browse, Read).
+- **One page-path mapping** (`pageDest`, `page_path.go`): the single source of where a
+  source page lands inside a section (**code≠path**). The ladder is mutually exclusive
+  (`groupLandingIndexDest` → else per-book folder → else `applyGroups` flatten/remap),
+  followed by `hoistStatblockPath` and `flattenAdvancementFeaturesPath`. It has three
+  callers, so a new relocation rule goes in `pageDest` and nowhere else:
+  - `buildSection`, which writes the page;
+  - `rewriteSectionLinks`, which re-points inbound links (below);
+  - `Config.PageURLPath`, which the SCC API writer (`internal/output/scc_api.go`) uses
+    for each entry's `url`.
+
+  `applyGroups` needs to know whether `<match_type>/<x>.md` exists to confirm a flatten
+  target; the caller supplies that check. `buildSection` asks the page's own source dir,
+  `rewriteSectionLinks` every source root (`cfg.SourceDirList()`), and the API writer the
+  SCC codes it is emitting for the same book, so its URLs do not depend on what is already
+  on disk. `TestSCCAPIURLs_*` (`internal/pipeline/scc_api_urls_test.go`) checks that every
+  API `url` opens the built page carrying that code.
 - **Cross-section link rewriting** (`rewriteSectionLinks`): relative `.md` links are
-  re-pointed across section boundaries (Browse↔Read) **and** through the same
-  destination-path relocations `buildSection` applies to every page — otherwise a link
-  to a page that got relocated 404s. The link *target* runs the identical
-  mutually-exclusive ladder as the destination (`groupLandingIndexDest` → else
-  `applyGroups` flatten/remap → then `hoistStatblockPath`), so links to a skill-group
-  landing resolve to `skill/<member>/index.md`, kit-ability links to
+  re-pointed across section boundaries (Browse↔Read) **and** through `pageDest` —
+  otherwise a link to a page that got relocated 404s. So links to a skill-group landing
+  resolve to `skill/<member>/index.md`, kit-ability links to
   `feature/ability/Kits/<kit>-<ability>.md`, and statblock links drop the `statblock/`
-  segment. `applyGroups` stats `<sourceDir>/<match_type>/<x>.md` to confirm a flatten
-  target, so `cfg.SourceDirList()` is threaded in (each source root is tried). Fixed
-  the 2026-06-11 mkdocs-warning sweep (workspace
+  segment. Fixed the 2026-06-11 mkdocs-warning sweep (workspace
   `docs/followups-archive/2026-06-11-completed.md`, was FOLLOWUPS #4/#14).
 - **Group remapping**: nests kit abilities under a "Kits" subdirectory by
   cross-referencing the `kit/` source directory.
@@ -368,9 +379,9 @@ beastheart-companion or summoner-fixture advancement page sits beside its base e
 instead of in a sub-folder. Like `hoistStatblockPath` it is a deliberate **code≠path**
 divergence — the SCC code keeps its `.advancement-features` segment; only the Browse
 URL/sidebar changes (the `/scc/…advancement-features/<id>/` permalink stub still exists,
-now redirecting to the flattened page) — and it is applied in the **same two places**:
-the dest-path computation in `buildSection` (right after `hoistStatblockPath`) and the
-inbound-link mirror in `rewriteSectionLinks`. The flattened group dir is then rendered
+now redirecting to the flattened page) — and it is applied in `pageDest` (right after
+`hoistStatblockPath`), so the page, its inbound links and its SCC API `url` move
+together. The flattened group dir is then rendered
 by `buildAdvancementPairContent` (`advancement_pairs.go`) as a 2-up
 `.sc-cards.sc-cards--pairs` grid pairing each base card (eyebrow "Companion"/`paw` or
 "Fixture"/`skull`) with its advancement card (eyebrow "Advancement Features", sharing the

@@ -20,12 +20,12 @@ import (
 //   - types.json: entries grouped by type
 //   - resolve/{source}/{type}/{item}.json: per-entry lookup files
 type SCCAPIGenerator struct {
-	OutputDir     string               // e.g., "output/api"
-	BaseURL       string               // e.g., "https://steelcompendium.io/v2"
-	SchemeVersion int                  // SCC scheme (grammar) version; 0 ⇒ 1
-	Sections      []site.SectionConfig // site sections for URL mapping
-	Aliases       map[string]string    // alias → canonical SCC
-	Printings     map[string]string    // book source → printing (non-identity provenance)
+	OutputDir     string            // e.g., "output/api"
+	BaseURL       string            // e.g., "https://steelcompendium.io/v2"
+	SchemeVersion int               // SCC scheme (grammar) version; 0 ⇒ 1
+	Site          *site.Config      // site layout for URL mapping; nil ⇒ unsectioned urls
+	Aliases       map[string]string // alias → canonical SCC
+	Printings     map[string]string // book source → printing (non-identity provenance)
 	entries       map[string]apiEntry
 }
 
@@ -103,11 +103,10 @@ func (g *SCCAPIGenerator) WriteSection(sccCode string, parsed *content.ParsedCon
 	grantedBy, _ := parsed.Frontmatter["granted_by"].(string)
 
 	source := extractSource(sccCode)
-	url := g.resolveURL(sccCode)
 
+	// URL is filled by setURLs, once every code is known.
 	g.entries[sccCode] = apiEntry{
 		SCC:       sccCode,
-		URL:       url,
 		Name:      name,
 		Type:      typeName,
 		Source:    source,
@@ -132,6 +131,7 @@ func (g *SCCAPIGenerator) Finalize() error {
 		schemeVer = 1
 	}
 
+	g.setURLs()
 	sorted := g.sortedEntries()
 
 	aliases := g.Aliases
@@ -222,41 +222,28 @@ func (g *SCCAPIGenerator) Finalize() error {
 	return nil
 }
 
-// resolveURL builds the full website URL for an SCC code.
-func (g *SCCAPIGenerator) resolveURL(sccCode string) string {
-	filePath := SCCToFilePath(sccCode, "")
-
-	// Try to match against site sections for the correct section prefix
-	if len(g.Sections) > 0 {
-		normalized := filepath.ToSlash(filePath)
-		for _, section := range g.Sections {
-			if matchesSectionIncludes(normalized, section) {
-				return g.BaseURL + "/" + section.Name + "/" + normalized + "/"
-			}
+// setURLs fills in each entry's website URL. It needs the full code set: where
+// the site puts a page can depend on whether its book has another one (a kit
+// ability needs its kit), answered from the codes being emitted so the URLs do
+// not depend on what an earlier run left in data/.
+func (g *SCCAPIGenerator) setURLs() {
+	pages := make(map[string]bool, len(g.entries)) // <source>/<md-linked path>
+	for code, e := range g.entries {
+		pages[e.Source+"/"+filepath.ToSlash(SCCToFilePath(code, ".md"))] = true
+	}
+	for code, e := range g.entries {
+		urlPath, ok := "", false
+		if g.Site != nil {
+			relPath := filepath.ToSlash(SCCToFilePath(code, ".md"))
+			urlPath, ok = g.Site.PageURLPath(relPath, code, func(p string) bool { return pages[e.Source+"/"+p] })
 		}
-	}
-
-	// Fallback: no section prefix
-	return g.BaseURL + "/" + filePath + "/"
-}
-
-// matchesSectionIncludes checks if a file path matches a section's include rules.
-// This mirrors site.matchesSection but operates on SCC-derived file paths.
-func matchesSectionIncludes(filePath string, section site.SectionConfig) bool {
-	for _, excl := range section.Exclude {
-		if strings.HasPrefix(filePath, excl) {
-			return false
+		if !ok {
+			// No site config, or the site builds no page: no section prefix.
+			urlPath = filepath.ToSlash(SCCToFilePath(code, "")) + "/"
 		}
+		e.URL = g.BaseURL + "/" + urlPath
+		g.entries[code] = e
 	}
-	if len(section.Include) == 0 {
-		return true
-	}
-	for _, incl := range section.Include {
-		if strings.HasPrefix(filePath, incl) {
-			return true
-		}
-	}
-	return false
 }
 
 // extractSource returns the source component from an SCC code.

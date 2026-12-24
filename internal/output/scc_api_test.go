@@ -22,7 +22,7 @@ func TestSCCAPIGenerator(t *testing.T) {
 	gen := &SCCAPIGenerator{
 		OutputDir: dir,
 		BaseURL:   "https://steelcompendium.io/v2",
-		Sections:  sections,
+		Site:      &site.Config{Sections: sections},
 		Aliases:   map[string]string{"mcdm.heroes.v1/feature.ability.common/reactive-strike": "mcdm.heroes.v1/feature.ability.fury.level-1/reactive-strike"},
 	}
 
@@ -267,7 +267,7 @@ func TestSCCAPIGenerator_NoSections(t *testing.T) {
 	gen := &SCCAPIGenerator{
 		OutputDir: dir,
 		BaseURL:   "https://example.com",
-		Sections:  nil, // no site config
+		Site:      nil, // no site config
 	}
 
 	if err := gen.WriteSection("src/type/item", &content.ParsedContent{
@@ -421,29 +421,6 @@ func TestExtractSource(t *testing.T) {
 	for _, tt := range tests {
 		if got := extractSource(tt.scc); got != tt.want {
 			t.Errorf("extractSource(%q) = %q, want %q", tt.scc, got, tt.want)
-		}
-	}
-}
-
-func TestMatchesSectionIncludes(t *testing.T) {
-	browse := site.SectionConfig{
-		Name:    "Browse",
-		Include: []string{"class/", "feature/"},
-		Exclude: []string{"feature/internal/"},
-	}
-
-	tests := []struct {
-		path string
-		want bool
-	}{
-		{"class/fury", true},
-		{"feature/ability/fury/level-1/gouge", true},
-		{"chapter/introduction", false},
-		{"feature/internal/debug", false},
-	}
-	for _, tt := range tests {
-		if got := matchesSectionIncludes(tt.path, browse); got != tt.want {
-			t.Errorf("matchesSectionIncludes(%q) = %v, want %v", tt.path, got, tt.want)
 		}
 	}
 }

@@ -368,28 +368,13 @@ func buildSection(cfg *Config, section SectionConfig, entries []sourceEntry, sta
 			srcBookFolder = book.Folder
 		}
 
-		// Determine destination path within the section. GroupByBook sections
-		// place pages into a per-book folder; other sections apply SCC-type
-		// group remaps.
-		var destRel, parentName string
-		if dest, ok := groupLandingIndexDest(entry.relPath); ok {
-			// Group landing (skill.group/* , monster.group/*) renders AS the
-			// <root>/<member>/ index; mergeGroupLanding folds it above the listing.
-			destRel = dest
-		} else if section.GroupByBook {
-			if srcBookFolder == "" {
-				key := bookKeyFromSCC(parseFrontmatterField(fm, "scc"))
-				errs = append(errs, fmt.Sprintf("no book config for scc prefix %q (%s)", key, entry.relPath))
-				continue
-			}
-			destRel = filepath.ToSlash(filepath.Join(srcBookFolder, filepath.Base(entry.relPath)))
-		} else {
-			destRel, parentName = applyGroups(entry.relPath, section.Groups, entry.sourceDir)
+		// Determine destination path within the section (pageDest, page_path.go).
+		destRel, parentName, missingBook := pageDest(entry.relPath, section, srcBookFolder, sourceHasPage(entry.sourceDir))
+		if missingBook {
+			key := bookKeyFromSCC(parseFrontmatterField(fm, "scc"))
+			errs = append(errs, fmt.Sprintf("no book config for scc prefix %q (%s)", key, entry.relPath))
+			continue
 		}
-		// Collapse the redundant statblock/ folder out of the site URL (code≠path).
-		destRel = hoistStatblockPath(destRel)
-		// Flatten advancement-features/<id> beside its base entity (code≠path).
-		destRel = flattenAdvancementFeaturesPath(destRel)
 		destPath := filepath.Join(sectionDir, destRel)
 
 		if err := os.MkdirAll(filepath.Dir(destPath), 0755); err != nil {
@@ -655,7 +640,9 @@ func yamlScalar(s string) string {
 // "parent-child.md" directly under Label/, and the parent component name
 // is returned so callers can rewrite the file's frontmatter name accordingly.
 // parentName is empty when no flattening occurred.
-func applyGroups(relPath string, groups []GroupConfig, sourceDir string) (newPath string, parentName string) {
+//
+// exists reports whether a source-relative page ("kit/arcane-archer.md") exists.
+func applyGroups(relPath string, groups []GroupConfig, exists func(string) bool) (newPath string, parentName string) {
 	if len(groups) == 0 {
 		return relPath, ""
 	}
@@ -676,8 +663,7 @@ func applyGroups(relPath string, groups []GroupConfig, sourceDir string) (newPat
 		}
 
 		// Cross-reference: does {match_type}/{component}.md exist in source?
-		checkPath := filepath.Join(sourceDir, g.MatchType, component+".md")
-		if _, err := os.Stat(checkPath); err != nil {
+		if !exists(g.MatchType + "/" + component + ".md") {
 			continue
 		}
 
@@ -696,6 +682,19 @@ func applyGroups(relPath string, groups []GroupConfig, sourceDir string) (newPat
 	}
 
 	return relPath, ""
+}
+
+// sourceHasPage answers applyGroups' cross-reference check from disk: whether
+// any of the source dirs holds the page.
+func sourceHasPage(sourceDirs ...string) func(string) bool {
+	return func(relPath string) bool {
+		for _, dir := range sourceDirs {
+			if _, err := os.Stat(filepath.Join(dir, relPath)); err == nil {
+				return true
+			}
+		}
+		return false
+	}
 }
 
 // combineFrontmatterName rewrites the "name" field in frontmatter so that
@@ -1254,53 +1253,23 @@ func rewriteSectionLinks(content, srcRelPath, destRelPath, sectionName, srcBookF
 
 		rootRel := filepath.ToSlash(filepath.Clean(filepath.Join(srcDir, linkPath)))
 
-		targetSection := ""
-		targetGroupByBook := false
-		var targetGroups []GroupConfig
-		for _, section := range allSections {
-			if matchesSection(rootRel, section) {
-				targetSection = section.Name
-				targetGroupByBook = section.GroupByBook
-				targetGroups = section.Groups
+		var target *SectionConfig
+		for i := range allSections {
+			if matchesSection(rootRel, allSections[i]) {
+				target = &allSections[i]
 				break
 			}
 		}
 
-		if targetSection == "" {
+		if target == nil || target.Name == "" {
 			return match
 		}
 
-		// GroupByBook sections flatten SCC type paths (e.g. "chapter/x.md") into
-		// per-book folders ("<book>/x.md"). Cross-references to a chapter stay
-		// within the source page's book, so resolve the target under that folder.
-		var targetFull string
-		if targetGroupByBook && srcBookFolder != "" {
-			targetFull = filepath.ToSlash(filepath.Join(targetSection, srcBookFolder, filepath.Base(rootRel)))
-		} else {
-			// Mirror the destination-path relocations buildSection applies to
-			// every page (lines ~196-211), so inbound links resolve to the
-			// relocated file. The branches are mutually exclusive there, so
-			// likewise here: a group landing moves to <root>/<member>/index.md,
-			// else a group flatten/remap collapses kit abilities into
-			// feature/ability/<Label>/<kit>-<ability>.md; then every page hoists
-			// away a redundant statblock/ segment.
-			relTarget := rootRel
-			if dest, ok := groupLandingIndexDest(relTarget); ok {
-				relTarget = dest
-			} else if len(targetGroups) > 0 {
-				// applyGroups stats <sourceDir>/<match_type>/<component>.md to
-				// confirm a flatten target (e.g. a kit), so try each source root.
-				for _, sd := range sourceDirs {
-					if np, _ := applyGroups(relTarget, targetGroups, sd); np != relTarget {
-						relTarget = np
-						break
-					}
-				}
-			}
-			relTarget = hoistStatblockPath(relTarget)
-			relTarget = flattenAdvancementFeaturesPath(relTarget)
-			targetFull = filepath.ToSlash(filepath.Join(targetSection, relTarget))
-		}
+		// Mirror buildSection's placement so inbound links resolve to the
+		// relocated file. Cross-references to a chapter stay within the source
+		// page's book, hence srcBookFolder.
+		relTarget, _, _ := pageDest(rootRel, *target, srcBookFolder, sourceHasPage(sourceDirs...))
+		targetFull := filepath.ToSlash(filepath.Join(target.Name, relTarget))
 		newRel, err := filepath.Rel(destDir, targetFull)
 		if err != nil {
 			return match

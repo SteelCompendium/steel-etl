@@ -507,8 +507,10 @@ func buildGenerators(cfg *Config, mdOutputDir, registryPath string, sccRegistry 
 		}
 		if cfg.Output.SCCAPI.SiteConfig != "" {
 			siteCfg, err := site.LoadSiteConfig(cfg.ResolvePath(cfg.Output.SCCAPI.SiteConfig))
-			if err == nil {
-				apiGen.Sections = siteCfg.Sections
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "WARN: scc_api site_config not loaded, API urls will not match the site: %v\n", err)
+			} else {
+				apiGen.Site = siteCfg
 			}
 		}
 		generators = append(generators, apiGen)
