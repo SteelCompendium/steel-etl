@@ -1234,25 +1234,32 @@ func TestBuildGroupByBookRewritesIntraBookLinks(t *testing.T) {
 }
 
 // A chapter link stays in the page's own book when that book has the chapter,
-// and otherwise goes to the book that does (SC-774: Monsters naming a Heroes
-// chapter).
+// and otherwise goes to the book that does, the first in source_dirs order when
+// several do (SC-774: Monsters naming a Heroes chapter).
 func TestBuildGroupByBookLinksToAnotherBooksChapter(t *testing.T) {
 	dir := t.TempDir()
 	heroes := filepath.Join(dir, "heroes")
+	beastheart := filepath.Join(dir, "beastheart")
 	monsters := filepath.Join(dir, "monsters")
 	docs := filepath.Join(dir, "docs")
 	writeFile(t, filepath.Join(heroes, "chapter", "combat.md"),
 		"---\nname: Combat\nscc: mcdm.heroes.v1/chapter/combat\ntype: chapter\norder: 1\n---\n\nCombat.\n")
 	writeFile(t, filepath.Join(heroes, "chapter", "retainers.md"),
 		"---\nname: Retainers\nscc: mcdm.heroes.v1/chapter/retainers\ntype: chapter\norder: 2\n---\n\nRetainers.\n")
+	writeFile(t, filepath.Join(heroes, "chapter", "rewards.md"),
+		"---\nname: Rewards\nscc: mcdm.heroes.v1/chapter/rewards\ntype: chapter\norder: 3\n---\n\nRewards.\n")
+	writeFile(t, filepath.Join(beastheart, "chapter", "rewards.md"),
+		"---\nname: Rewards\nscc: mcdm.beastheart.v1/chapter/rewards\ntype: chapter\norder: 1\n---\n\nRewards.\n")
 	writeFile(t, filepath.Join(monsters, "chapter", "retainers.md"),
 		"---\nname: Retainers\nscc: mcdm.monsters.v1/chapter/retainers\ntype: chapter\norder: 2\n---\n\nRetainers.\n")
 	writeFile(t, filepath.Join(monsters, "chapter", "monster-basics.md"),
-		"---\nname: Monster Basics\nscc: mcdm.monsters.v1/chapter/monster-basics\ntype: chapter\norder: 1\n---\n\nSee [Combat](combat.md) and [Retainers](retainers.md).\n")
+		"---\nname: Monster Basics\nscc: mcdm.monsters.v1/chapter/monster-basics\ntype: chapter\norder: 1\n---\n\nSee [Combat](combat.md), [Retainers](retainers.md) and [Rewards](rewards.md).\n")
 	cfg := &Config{
-		SourceDirs: []string{heroes, monsters},
+		SourceDirs: []string{heroes, beastheart, monsters},
 		DocsDir:    docs,
+		// Beastheart is listed first here: source_dirs decides, not this list.
 		Books: []BookConfig{
+			{Key: "mcdm.beastheart.v1", Folder: "beastheart", Label: "The Beastheart", Order: 3},
 			{Key: "mcdm.heroes.v1", Folder: "heroes", Label: "Draw Steel Heroes", Order: 1},
 			{Key: "mcdm.monsters.v1", Folder: "bestiary", Label: "Draw Steel Monsters", Order: 2},
 		},
@@ -1265,7 +1272,7 @@ func TestBuildGroupByBookLinksToAnotherBooksChapter(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"[Combat](../heroes/combat.md)", "[Retainers](./retainers.md)"} {
+	for _, want := range []string{"[Combat](../heroes/combat.md)", "[Retainers](./retainers.md)", "[Rewards](../heroes/rewards.md)"} {
 		if !strings.Contains(string(data), want) {
 			t.Errorf("missing %s:\n%s", want, data)
 		}

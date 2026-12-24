@@ -422,11 +422,11 @@ Whenever a minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) p
 
 If a minion takes damage from any source except an [area effect](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) (including abilities with the Area keyword) and that damage reduces a minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool by an amount of damage equal to the Stamina of two or more minions, multiple minions are taken out by the damage. After dropping any minions who took the damage first, the minions nearest to those taken out suffer the same fate.
 
-Allow the player to narrate how their hero takes out additional minions killed by a single attack. For instance, if a goblin spinecleaver takes 12 damage from a [fury's](scc.v1:mcdm.heroes.v1/class/fury) Brutal Slam ability, maybe the minions surround the hero, who makes a brutal weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) that cuts through multiple [targets](scc.v1:mcdm.heroes.v1/rule.combat/target) with a single action. Maybe the body of the original target is hurled into an unfortunate ally. Maybe additional minions affected by a single-target strike pass out from fright! Taking out multiple minions is a chance to play up the cinematic aspect of the game.
+Allow the player to narrate how their hero takes out additional minions killed by a single attack. For instance, if a goblin spinecleaver takes 12 damage from a [fury's](scc.v1:mcdm.heroes.v1/class/fury) [Brutal Slam](scc.v1:mcdm.heroes.v1/feature.ability.fury.level-1/brutal-slam) ability, maybe the minions surround the hero, who makes a brutal weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) that cuts through multiple [targets](scc.v1:mcdm.heroes.v1/rule.combat/target) with a single action. Maybe the body of the original target is hurled into an unfortunate ally. Maybe additional minions affected by a single-target strike pass out from fright! Taking out multiple minions is a chance to play up the cinematic aspect of the game.
 
 ##### Minions and Area Effects
 
-Minion squads are particularly susceptible to damage-dealing [area](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) abilities that target multiple creatures, because the minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool takes damage each time an individual minion takes damage. However, such area effects can kill only those minions who are in the area. For example, a [tier](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) 3 outcome for the [talent's](scc.v1:mcdm.heroes.v1/class/talent) Incinerate ability deals 6 fire damage to each [target](scc.v1:mcdm.heroes.v1/rule.combat/target) in its area. If three goblin spinecleavers with Stamina 5 are caught in the area, the minion pool loses 15 Stamina instead of 18, leaving the other minions in the squad unscathed.
+Minion squads are particularly susceptible to damage-dealing [area](scc.v1:mcdm.heroes.v1/rule.combat/area-of-effect) abilities that target multiple creatures, because the minion squad's [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) pool takes damage each time an individual minion takes damage. However, such area effects can kill only those minions who are in the area. For example, a [tier](scc.v1:mcdm.heroes.v1/rule.dice/tier-outcome) 3 outcome for the [talent's](scc.v1:mcdm.heroes.v1/class/talent) [Incinerate](scc.v1:mcdm.heroes.v1/feature.ability.talent.level-1/incinerate) ability deals 6 fire damage to each [target](scc.v1:mcdm.heroes.v1/rule.combat/target) in its area. If three goblin spinecleavers with Stamina 5 are caught in the area, the minion pool loses 15 Stamina instead of 18, leaving the other minions in the squad unscathed.
 
 ##### Minion Weakness and Immunity
 
@@ -4036,7 +4036,7 @@ A number of lesser demons have been identified across categories 1 to 3.
 
 **Mucerons** (MIU-sur-onz) are the result of an ensnarer going through repeated demon evolutions to become a brutish creature. They are covered in multiple mouths that shoot out barbed tongues, tearing at enemies as they are dragged out of position.
 
-**Remasches** (REE-mash-iz) have physical forms blended with the nature of the wastes where they dwell. A remasch [teleports](scc.v1:mcdm.heroes.v1/movement/teleport) around the battlefield, inflicting chaos on their enemies directly or through the [minions](scc.v1:mcdm.monsters.v1/rule.organization/minion) they control. These demons are rumored to be the initial source of the teachings of all shadows through the College of Black Ash.
+**Remasches** (REE-mash-iz) have physical forms blended with the nature of the wastes where they dwell. A remasch [teleports](scc.v1:mcdm.heroes.v1/movement/teleport) around the battlefield, inflicting chaos on their enemies directly or through the [minions](scc.v1:mcdm.monsters.v1/rule.organization/minion) they control. These demons are rumored to be the initial source of the teachings of all [shadows](scc.v1:mcdm.heroes.v1/class/shadow) through the College of Black Ash.
 
 **Ruinants** (rew-in-ANSE) are possessed of glowing eyes and tendrilringed maws, their bodies covered in inflamed scars and their breath coming as a sickening wheeze. A ruinant can inflict fresh wounds and burns on their victims in a pattern mirroring those on the demon's own body.
 
@@ -14581,7 +14581,7 @@ At a distance, a lightbender looks akin to a regular lion, but closer inspection
 
 #### Ghostly Echoes
 
-Lightbenders can also bend the sounds they make, enabling them to almost completely disappear during a hunt. Many can delay their footsteps to slip into a silent prowl, while others might throw a guttural trill across a field to lure prey out of hiding. The lightbenders' illusory mastery was said to inspire several techniques taught to shadows within the College of the Harlequin Mask.
+Lightbenders can also bend the sounds they make, enabling them to almost completely disappear during a hunt. Many can delay their footsteps to slip into a silent prowl, while others might throw a guttural trill across a field to lure prey out of hiding. The lightbenders' illusory mastery was said to inspire several techniques taught to [shadows](scc.v1:mcdm.heroes.v1/class/shadow) within the College of the Harlequin Mask.
 
 #### Protective Companions
 
@@ -17597,19 +17597,19 @@ It's possible that these rivals gained a head start on their adventures and will
 
 > **Customizing Rivals**
 >
-> Rival stat blocks fill out a typical party in terms of roles, but you can easily change them to represent a class that isn't presented here. For example, you can make a troubadour by using the elementalist as a starting point and making the following changes:
+> Rival stat blocks fill out a typical party in terms of roles, but you can easily change them to represent a class that isn't presented here. For example, you can make a [troubadour](scc.v1:mcdm.heroes.v1/class/troubadour) by using the elementalist as a starting point and making the following changes:
 >
 > - Make Presence their highest characteristic.
-> - Replace their signature ability with the troubadour's Cutting Sarcasm ability (adjusting it to target two creatures and deal extra damage equal to the troubadour's level).
-> - Replace their second main action with Quick Rewrite.
-> - Replace their triggered action with Turnabout Is Fair Play.
+> - Replace their signature ability with the [troubadour's](scc.v1:mcdm.heroes.v1/class/troubadour) [Cutting Sarcasm](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/cutting-sarcasm) ability (adjusting it to target two creatures and deal extra damage equal to the [troubadour's](scc.v1:mcdm.heroes.v1/class/troubadour) level).
+> - Replace their second main action with [Quick Rewrite](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/quick-rewrite).
+> - Replace their triggered action with [Turnabout Is Fair Play](scc.v1:mcdm.heroes.v1/feature.ability.troubadour.level-1/turnabout-is-fair-play).
 >
-> You can also use the fury as a starting point for a censor by making the following changes:
+> You can also use the fury as a starting point for a [censor](scc.v1:mcdm.heroes.v1/class/censor) by making the following changes:
 >
 > - Reverse their Might and Agility scores.
-> - Replace their signature ability with the censor's Your Allies Cannot Save You ability (adjusting it to target two creatures and deal extra damage equal to the censor's level).
-> - Replace their second main action with Behold a Shield of Faith.
-> - Replace their trait with Lead By Example.
+> - Replace their signature ability with the [censor's](scc.v1:mcdm.heroes.v1/class/censor) [Your Allies Cannot Save You](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/your-allies-cannot-save-you) ability (adjusting it to target two creatures and deal extra damage equal to the [censor's](scc.v1:mcdm.heroes.v1/class/censor) level).
+> - Replace their second main action with [Behold a Shield of Faith](scc.v1:mcdm.heroes.v1/feature.ability.censor.level-1/behold-a-shield-of-faith).
+> - Replace their trait with [Lead By Example](scc.v1:mcdm.heroes.v1/feature.censor.level-2/lead-by-example).
 
 <!-- @type: statblock -->
 ####### Rival Tactician
@@ -18713,7 +18713,7 @@ It is believed these magical origins are what give shambling mounds their abilit
 > - **[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Shambling mound toxins
 > - **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Caelian
 > - **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
-> - **[Project Goal](scc.v1:mcdm.heroes.v1/rule.downtime/project-points):** 45
+> - **Project Goal:** 45
 >
 > As a maneuver, one vial of poison can be applied to a weapon. For 1 minute after the poison is applied, damage dealing abilities using that weapon deal an extra 4 + 1d6 poison damage.
 
