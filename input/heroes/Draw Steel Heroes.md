@@ -4528,7 +4528,7 @@ During a game session, the [conduit](scc.v1:mcdm.heroes.v1/class/conduit) uses J
 
 [Potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) are presented in an abbreviated style in abilities so they don't take up too much space, and so you can read them by saying: "If the target's [characteristic] is less than [potency value], they [suffer effect]." If our 1st-level [conduit](scc.v1:mcdm.heroes.v1/class/conduit) obtained a tier 2 outcome when using Judgment's Hammer, the player would say, "I deal 8 holy damage, and if the bandit's [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) is less than 1, they fall [prone](scc.v1:mcdm.heroes.v1/condition/prone)."
 
-Reading the ability this way prevents a lot of back and forth. You don't need to ask, "What's the target's [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score?", wait for a response, and then give the outcome. You can simply say, "If they don't have an [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) of 1 or higher, they [fall prone](scc.v1:mcdm.heroes.v1/condition/prone)." Players can let the Director figure out whether the target [is prone](scc.v1:mcdm.heroes.v1/condition/prone) and keep the game moving, with the Director doing the same in reverse when monsters and other foes use abilities with [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) against the heroes.
+Reading the ability this way prevents a lot of back and forth. You don't need to ask, "What's the target's [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score?", wait for a response, and then give the outcome. You can simply say, "If they don't have an [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) of 1 or higher, they [fall prone](scc.v1:mcdm.heroes.v1/condition/prone)." Players can let the Director figure out whether the target is [prone](scc.v1:mcdm.heroes.v1/condition/prone) and keep the game moving, with the Director doing the same in reverse when monsters and other foes use abilities with [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) against the heroes.
 
 ##### Adjusting Potencies
 
@@ -6289,7 +6289,7 @@ Additionally, whenever you activate a domain effect by praying for piety, you ca
 ###### Life Domain Piety and Effect
 
 - **Piety:** You gain 2 piety the first time in an encounter that a creature within 10 squares regains [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina).
-- **Prayer Effect:** Choose yourself or one ally within 10 squares. That character can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end one effect on them that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or can stand up if they [are prone](scc.v1:mcdm.heroes.v1/condition/prone). Alternatively, you or one ally within 10 squares gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina) equal to two times your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
+- **Prayer Effect:** Choose yourself or one ally within 10 squares. That character can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end one effect on them that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or can stand up if they are [prone](scc.v1:mcdm.heroes.v1/condition/prone). Alternatively, you or one ally within 10 squares gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina) equal to two times your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 ###### Love Domain Piety and Effect
 
@@ -6776,7 +6776,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > 
 > - **≤11:** 3 + I holy damage; A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **12-16:** 6 + I holy damage; A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 9 + I holy damage; A < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
+> - **17+:** 9 + I holy damage; A < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 
 <!-- @type: ability | @cost: 3 Piety -->
 > ###### Violence Will Not Aid Thee (3 Piety)
@@ -7282,9 +7282,9 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 > 
-> - **≤11:** 4 corruption damage; I < WEAK, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
-> - **12-16:** 7 corruption damage; I < AVERAGE, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
-> - **17+:** 11 corruption damage; I < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
+> - **≤11:** 4 corruption damage; I < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **12-16:** 7 corruption damage; I < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **17+:** 11 corruption damage; I < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 
 <!-- @type: ability | @cost: 9 Piety -->
 > ###### Sanctuary (9 Piety)
@@ -7372,9 +7372,9 @@ Choose one of your domains. You gain a [heroic ability](scc.v1:mcdm.heroes.v1/ru
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 > 
-> - **≤11:** 8 + I damage; A < WEAK, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
-> - **12-16:** 12 + I damage; A < AVERAGE, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
-> - **17+:** 16 + I damage; A < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
+> - **≤11:** 8 + I damage; A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
+> - **12-16:** 12 + I damage; A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
+> - **17+:** 16 + I damage; A < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) (save ends)
 
 <!-- @type: ability | @cost: 9 Piety | @subclass: sun -->
 > ###### Blessing of the Midday Sun (9 Piety)
@@ -7495,9 +7495,9 @@ Choose one of your domains. You gain a [heroic ability](scc.v1:mcdm.heroes.v1/ru
 > 
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition):**
 > 
-> - **≤11:** 5 damage; M < WEAK, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
-> - **12-16:** 8 damage; M < AVERAGE, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
-> - **17+:** 11 damage; M < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
+> - **≤11:** 5 damage; M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **12-16:** 8 damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **17+:** 11 damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 
 <!-- @type: ability | @cost: 9 Piety | @subclass: fate -->
 > ###### Your Story Ends Here (9 Piety)
@@ -7679,7 +7679,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |--------------------|------------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Self or one ally** |
 > 
-> **Effect:** The target can spend any number of [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end any effects on them that are ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that end at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), and can stand up if they [are prone](scc.v1:mcdm.heroes.v1/condition/prone). Additionally, at the start of each of their [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) until the end of the encounter or until they are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), the target gains 3 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge).
+> **Effect:** The target can spend any number of [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end any effects on them that are ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that end at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), and can stand up if they are [prone](scc.v1:mcdm.heroes.v1/condition/prone). Additionally, at the start of each of their [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn) until the end of the encounter or until they are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), the target gains 3 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge).
 
 <!-- @type: ability | @cost: 11 Piety -->
 > ###### Blessing of Steel (11 Piety)
@@ -7854,7 +7854,7 @@ Choose one of your domains. You gain a [heroic ability](scc.v1:mcdm.heroes.v1/ru
 > |--------------------|-------------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**   | **🎯 Four allies** |
 > 
-> **Effect:** You can target yourself instead of one ally with this ability. Each target can spend any number of [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end any effects on them that are ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that end at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), and can stand up if they [are prone](scc.v1:mcdm.heroes.v1/condition/prone).
+> **Effect:** You can target yourself instead of one ally with this ability. Each target can spend any number of [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries), can end any effects on them that are ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that end at the end of their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), and can stand up if they are [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: ability | @cost: 11 Piety | @subclass: war -->
 > ###### Righteous Phalanx (11 Piety)
@@ -9326,7 +9326,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |--------------------------|----------------:|
 > | **📏 [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) 10**         |  **🎯 Special** |
 > 
-> **Effect:** A [size](scc.v1:mcdm.heroes.v1/rule.character/size) 5 tree appears in an unoccupied space within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). The tree has 100 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and can't be [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement). You and any ally can touch the tree to use the [Catch Breath](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/catch-breath) maneuver as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Additionally, when you start your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) with [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the tree, you can end one effect on yourself that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or you can stand up if you [are prone](scc.v1:mcdm.heroes.v1/condition/prone). Each ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) also gains this benefit.
+> **Effect:** A [size](scc.v1:mcdm.heroes.v1/rule.character/size) 5 tree appears in an unoccupied space within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). The tree has 100 [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and can't be [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement). You and any ally can touch the tree to use the [Catch Breath](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/catch-breath) maneuver as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). Additionally, when you start your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) with [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) to the tree, you can end one effect on yourself that is ended by a [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) or that ends at the end of your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), or you can stand up if you are [prone](scc.v1:mcdm.heroes.v1/condition/prone). Each ally within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) also gains this benefit.
 > 
 > Each enemy who ends their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) within 3 squares of the tree is [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn). A creature [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) this way can use a main action to end the effect early.
 
@@ -9373,7 +9373,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > - **12-16:** M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **17+:** M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > 
-> **Effect:** You create a fissure in the ground [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you that is a 10 x 2 line and 6 squares deep. Each creature in the area who [is prone](scc.v1:mcdm.heroes.v1/condition/prone) and [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or smaller falls in. Other creatures can enter the fissure or can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) to the nearest unoccupied space of their choice outside it.
+> **Effect:** You create a fissure in the ground [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you that is a 10 x 2 line and 6 squares deep. Each creature in the area who is [prone](scc.v1:mcdm.heroes.v1/condition/prone) and [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2 or smaller falls in. Other creatures can enter the fissure or can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) to the nearest unoccupied space of their choice outside it.
 
 <!-- @type: feature-group | @level: 9 -->
 ### 9th-Level Features
@@ -10260,7 +10260,7 @@ Your [primordial aspect](scc.v1:mcdm.heroes.v1/feature.fury.level-1/primordial-a
 <!-- @type: feature | @subclass: berserker -->
 ##### Bounder
 
-Your jump [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and height double (see Movement Types in Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat)). Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) for the purpose of determining damage and whether you [land prone](scc.v1:mcdm.heroes.v1/condition/prone) (see Falling in Chapter 10). You [are not prone](scc.v1:mcdm.heroes.v1/condition/prone) after falling and landing on another creature.
+Your jump [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) and height double (see Movement Types in Chapter 10: [Combat](scc.v1:mcdm.heroes.v1/chapter/combat)). Additionally, when you fall, you reduce the effective height of your fall by a number of squares equal to your jump [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) for the purpose of determining damage and whether you [land prone](scc.v1:mcdm.heroes.v1/condition/prone) (see Falling in Chapter 10). You are not [prone](scc.v1:mcdm.heroes.v1/condition/prone) after falling and landing on another creature.
 
 <!-- @type: feature | @subclass: stormwight -->
 ##### Stormborn
@@ -13089,8 +13089,8 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility):**
 >
 > - **≤11:** 7 + A damage; M < WEAK, [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) (save ends)
-> - **12-16:** 11 + A damage; M < AVERAGE, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
-> - **17+:** 16 + A damage; M < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
+> - **12-16:** 11 + A damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
+> - **17+:** 16 + A damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 
 <!-- @type: feature-group | @level: 4 -->
 ### 4th-Level Features
@@ -14410,7 +14410,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > |----------------|--------------------------------------:|
 > | **📏 3 [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst)** | **🎯 Self and each ally in the area** |
 >
-> **Effect:** Each target gains 2 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge). Additionally, they can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), remove any [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) or effects on them, and stand up if they [are prone](scc.v1:mcdm.heroes.v1/condition/prone).
+> **Effect:** Each target gains 2 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge). Additionally, they can spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), remove any [conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) or effects on them, and stand up if they are [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: ability | @cost: 9 Focus -->
 > ###### You've Still Got Something Left (9 Focus)
@@ -15557,7 +15557,7 @@ Choose one of the following abilities.
 >
 > - **≤11:** 6 + R damage; M < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **12-16:** 10 + R damage; M < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 14 + R damage; M < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand (save ends)
+> - **17+:** 14 + R damage; M < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand (save ends)
 >
 > **Strained:** You take half the damage the target takes.
 
@@ -15701,7 +15701,7 @@ Your [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) and [Presence](scc.v1
 <!-- @type: feature -->
 #### Mind Projection
 
-As a maneuver, you project your mind outside your body. While you are in this state, your body remains unconscious [and prone](scc.v1:mcdm.heroes.v1/condition/prone), and your mind is a separate entity with [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1T. Your mind automatically has [concealment](scc.v1:mcdm.heroes.v1/rule.combat/concealment), and can freely move through solid matter. If you end your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) inside solid matter, you are forced out into the space where you entered it.
+As a maneuver, you project your mind outside your body. While you are in this state, your body remains unconscious and [prone](scc.v1:mcdm.heroes.v1/condition/prone), and your mind is a separate entity with [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1T. Your mind automatically has [concealment](scc.v1:mcdm.heroes.v1/rule.combat/concealment), and can freely move through solid matter. If you end your [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) inside solid matter, you are forced out into the space where you entered it.
 
 Any abilities or features you use originate from your mind. Both your mind and your body can take damage while separated, with any such damage applied to your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina). Your mind is instantly forced back into your body if you take any damage, and you can immediately return to your body as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
 
@@ -16889,7 +16889,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 >
 > - **≤11:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < WEAK, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 > - **12-16:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < AVERAGE, [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < STRONG, [prone and](scc.v1:mcdm.heroes.v1/condition/prone) can't stand ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn))
+> - **17+:** [Taunted](scc.v1:mcdm.heroes.v1/condition/taunted) ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn)); A < STRONG, [prone](scc.v1:mcdm.heroes.v1/condition/prone) and can't stand ([EoT](scc.v1:mcdm.heroes.v1/rule.combat/end-of-turn))
 
 ###### 5-Drama Ability
 
@@ -17684,7 +17684,7 @@ As a 9th-level [troubadour](scc.v1:mcdm.heroes.v1/class/troubadour), you gain th
 <!-- @type: feature -->
 #### Roar of the Crowd
 
-You are empowered by your audience, near and far. You can't be made [frightened](scc.v1:mcdm.heroes.v1/condition/frightened), and if you [are prone](scc.v1:mcdm.heroes.v1/condition/prone), you can stand up as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
+You are empowered by your audience, near and far. You can't be made [frightened](scc.v1:mcdm.heroes.v1/condition/frightened), and if you are [prone](scc.v1:mcdm.heroes.v1/condition/prone), you can stand up as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
 
 Additionally, whenever you spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries), you can forgo regaining [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) to invoke the roar of an invisible applauding audience. You and each ally within 3 squares of you gains [temporary Stamina](scc.v1:mcdm.heroes.v1/rule.health/temporary-stamina) equal to 10 + the number of active bonds from your [Scene Partner](scc.v1:mcdm.heroes.v1/feature.troubadour.level-1/scene-partner) feature + either your [Victories](scc.v1:mcdm.heroes.v1/rule.resource/victories) or the number of players in your game (whichever is higher).
 
@@ -21647,7 +21647,7 @@ You can't jump farther or higher than the [distance](scc.v1:mcdm.heroes.v1/rule.
 <!-- @type: movement | @id: crawl -->
 ##### Crawl
 
-If you [are prone](scc.v1:mcdm.heroes.v1/condition/prone) (see [Conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) in Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes)), you can remain prone and [crawl](scc.v1:mcdm.heroes.v1/movement/crawl) on the ground. Doing so costs you 1 additional square of movement for every square you [crawl](scc.v1:mcdm.heroes.v1/movement/crawl). If you intentionally want to [crawl](scc.v1:mcdm.heroes.v1/movement/crawl), you can [fall prone](scc.v1:mcdm.heroes.v1/condition/prone) as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). While voluntarily prone, you can choose to stand as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
+If you are [prone](scc.v1:mcdm.heroes.v1/condition/prone) (see [Conditions](scc.v1:mcdm.heroes.v1/rule.combat/condition) in Chapter 5: [Classes](scc.v1:mcdm.heroes.v1/chapter/classes)), you can remain prone and [crawl](scc.v1:mcdm.heroes.v1/movement/crawl) on the ground. Doing so costs you 1 additional square of movement for every square you [crawl](scc.v1:mcdm.heroes.v1/movement/crawl). If you intentionally want to [crawl](scc.v1:mcdm.heroes.v1/movement/crawl), you can [fall prone](scc.v1:mcdm.heroes.v1/condition/prone) as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). While voluntarily prone, you can choose to stand as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
 
 <!-- @type: movement | @id: fly -->
 ##### Fly
@@ -21916,7 +21916,7 @@ The [Search for Hidden Creatures](scc.v1:mcdm.heroes.v1/feature.common.maneuvers
 <!-- @type: feature | @id: stand-up -->
 #### Stand Up
 
-A creature can use the [Stand Up](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/stand-up) maneuver to stand up if they [are prone](scc.v1:mcdm.heroes.v1/condition/prone), ending that [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). Alternatively, they can use this maneuver to make a willing [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) prone creature stand up.
+A creature can use the [Stand Up](scc.v1:mcdm.heroes.v1/feature.common.maneuvers/stand-up) maneuver to stand up if they are [prone](scc.v1:mcdm.heroes.v1/condition/prone), ending that [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). Alternatively, they can use this maneuver to make a willing [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) prone creature stand up.
 
 <!-- @type: feature | @id: use-consumable -->
 #### Use Consumable
@@ -22103,7 +22103,7 @@ Heroes remain unconscious for 1 hour if no one does anything to wake them. After
 
 ##### Unconscious
 
-While you are unconscious, you can't take main actions, maneuvers, [triggered actions](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), free [triggered actions](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), or [free maneuvers](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver); your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) is 0; you are unaware of your surroundings; and you [are prone](scc.v1:mcdm.heroes.v1/condition/prone). [Ability rolls](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll) against you have a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge). If you wake up from being unconscious, you can stand up from prone as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
+While you are unconscious, you can't take main actions, maneuvers, [triggered actions](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), free [triggered actions](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), or [free maneuvers](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver); your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) is 0; you are unaware of your surroundings; and you are [prone](scc.v1:mcdm.heroes.v1/condition/prone). [Ability rolls](scc.v1:mcdm.heroes.v1/rule.dice/ability-roll) against you have a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge). If you wake up from being unconscious, you can stand up from prone as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver).
 
 <!-- @type: rule | @group: health | @id: temporary-stamina -->
 #### Temporary Stamina
