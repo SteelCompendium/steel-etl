@@ -1,6 +1,7 @@
 package content
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/SteelCompendium/steel-etl/internal/context"
@@ -521,5 +522,142 @@ func TestTreasureParser(t *testing.T) {
 	}
 	if result.Frontmatter["level"] != "1" {
 		t.Errorf("level = %v, want 1", result.Frontmatter["level"])
+	}
+}
+
+// stormwightDoc mirrors the book's "Stormwight Kits" shape (SC-761): a
+// feature-group whose shared "Kit Features" feature owns the one "Equipment"
+// feature, and kits whose "Kit Bonuses" is an annotated feature of its own. The
+// form sections carry bonus lines of their own, which are not kit bonuses.
+const stormwightDoc = `<!-- @type: feature-group | @id: stormwight-kits -->
+### Stormwight Kits
+
+<!-- @type: feature -->
+#### Kit Features
+
+All stormwight kits have the following features in common.
+
+<!-- @type: feature -->
+##### Equipment
+
+You wear no armor and wield only your unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike).
+
+<!-- @type: kit | @id: vuken -->
+#### Vuken
+
+A wolf kit.
+
+<!-- @type: feature -->
+##### Animal Form: Wolf
+
+- **Stability Bonus:** +5
+
+<!-- @type: feature -->
+##### Kit Bonuses
+
+- **[Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) [Bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties):** +9 per echelon
+- **Speed Bonus:** +2
+
+<!-- @type: kit | @id: armed -->
+#### Armed
+
+A kit with its own equipment.
+
+<!-- @type: feature -->
+##### Equipment
+
+You wear light armor.
+
+<!-- @type: kit | @id: inline -->
+#### Inline
+
+##### Equipment
+
+You wield a whip.
+
+<!-- @type: feature-group | @id: plain-kits -->
+### Plain Kits
+
+<!-- @type: kit | @id: bare -->
+#### Bare
+
+A kit without equipment.
+
+### Loose Kits
+
+<!-- @type: kit | @id: loose -->
+#### Loose
+
+A kit outside any group.
+`
+
+func parseStormwightKit(t *testing.T, heading string) *ParsedContent {
+	t.Helper()
+	doc, err := parser.ParseDocument([]byte(stormwightDoc))
+	if err != nil {
+		t.Fatalf("ParseDocument failed: %v", err)
+	}
+	for _, root := range doc.Sections {
+		for _, s := range root.AllSections() {
+			if s.Heading == heading && s.Type() == "kit" {
+				result, err := (&KitParser{}).Parse(context.NewContextStack(nil), s)
+				if err != nil {
+					t.Fatalf("Parse failed: %v", err)
+				}
+				return result
+			}
+		}
+	}
+	t.Fatalf("no kit section %q", heading)
+	return nil
+}
+
+func TestKitParser_AnnotatedKitBonuses(t *testing.T) {
+	result := parseStormwightKit(t, "Vuken")
+	if got := result.Frontmatter["stamina_bonus"]; got != "+9 per echelon" {
+		t.Errorf("stamina_bonus = %v, want +9 per echelon", got)
+	}
+	if got := result.Frontmatter["speed_bonus"]; got != "+2" {
+		t.Errorf("speed_bonus = %v, want +2", got)
+	}
+	// The annotated section is published as its own entry, so the kit body
+	// does not take it in.
+	if strings.Contains(result.Body, "Kit Bonuses") {
+		t.Errorf("body must not include the annotated Kit Bonuses section:\n%s", result.Body)
+	}
+}
+
+func TestKitParser_FormBonusesAreNotKitBonuses(t *testing.T) {
+	result := parseStormwightKit(t, "Vuken")
+	if got, ok := result.Frontmatter["stability_bonus"]; ok {
+		t.Errorf("stability_bonus = %v, want absent (it belongs to the animal form)", got)
+	}
+}
+
+func TestKitParser_GroupSharedEquipment(t *testing.T) {
+	result := parseStormwightKit(t, "Vuken")
+	want := "You wear no armor and wield only your unarmed [strikes](scc.v1:mcdm.heroes.v1/rule.combat/strike)."
+	if got := result.Frontmatter["equipment_text"]; got != want {
+		t.Errorf("equipment_text = %v, want %q", got, want)
+	}
+}
+
+func TestKitParser_OwnEquipmentWins(t *testing.T) {
+	for kit, want := range map[string]string{
+		"Armed":  "You wear light armor.", // own annotated child
+		"Inline": "You wield a whip.",     // own body
+	} {
+		if got := parseStormwightKit(t, kit).Frontmatter["equipment_text"]; got != want {
+			t.Errorf("%s: equipment_text = %v, want %q", kit, got, want)
+		}
+	}
+}
+
+func TestKitParser_NoSharedEquipmentStaysEmpty(t *testing.T) {
+	// Bare sits in a feature-group with no shared Equipment; Loose sits in none.
+	for _, kit := range []string{"Bare", "Loose"} {
+		if got, ok := parseStormwightKit(t, kit).Frontmatter["equipment_text"]; ok {
+			t.Errorf("%s: equipment_text = %v, want absent", kit, got)
+		}
 	}
 }

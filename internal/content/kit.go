@@ -27,10 +27,20 @@ func (p *KitParser) Parse(ctx *context.ContextStack, section *parser.Section) (*
 
 	// Extract individual stat bonus fields from **Field Bonus:** value lines
 	// and also from list items (- **Field Bonus:** value or - Field Bonus: value)
-	extractKitBonusFields(body, fm)
+	// The stormwight kits publish "Kit Bonuses" as a feature of its own, which
+	// FullBodySource leaves out (SC-761). No other child is read: the animal and
+	// hybrid form bonuses are not kit bonuses.
+	bonusSource := body
+	if bonuses := annotatedChild(section, "Kit Bonuses"); bonuses != nil {
+		bonusSource += "\n\n" + bonuses.FullBodySource()
+	}
+	extractKitBonusFields(bonusSource, fm)
 
-	// Extract equipment text — look for the paragraph after "##### Equipment" heading
+	// Equipment: the kit's own first, else its group's shared feature.
 	extractKitEquipmentText(body, fm)
+	if _, ok := fm["equipment_text"]; !ok {
+		extractAnnotatedEquipmentText(section, fm)
+	}
 
 	if f := firstFlavorParagraph(body); f != "" {
 		fm["flavor"] = f
@@ -159,6 +169,41 @@ func extractKitBonusFields(body string, fm map[string]any) {
 		if v := extractField(body, label); v != "" {
 			fm[field] = v
 		}
+	}
+}
+
+// annotatedChild returns the section's direct annotated child with the given
+// heading, or nil. Unannotated children are already part of FullBodySource.
+func annotatedChild(section *parser.Section, heading string) *parser.Section {
+	for _, child := range section.Children {
+		if child.Type() != "" && child.Heading == heading {
+			return child
+		}
+	}
+	return nil
+}
+
+// extractAnnotatedEquipmentText reads an "Equipment" feature section: the kit's
+// own, else the one under a shared (non-kit) member of the kit's feature-group
+// — the four stormwight kits state their equipment once, under "Kit Features"
+// (SC-761).
+func extractAnnotatedEquipmentText(section *parser.Section, fm map[string]any) {
+	equipment := annotatedChild(section, "Equipment")
+	if group := section.Parent; equipment == nil && group != nil && group.Type() == "feature-group" {
+		for _, shared := range group.Children {
+			if shared.Type() == "kit" {
+				continue
+			}
+			if equipment = annotatedChild(shared, "Equipment"); equipment != nil {
+				break
+			}
+		}
+	}
+	if equipment == nil {
+		return
+	}
+	if text, _, _ := strings.Cut(equipment.FullBodySource(), "\n"); text != "" {
+		fm["equipment_text"] = strings.TrimSpace(text)
 	}
 }
 
