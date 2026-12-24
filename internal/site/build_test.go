@@ -1199,6 +1199,21 @@ func TestBuildBookIndexesUseCards(t *testing.T) {
 			t.Errorf("heroes index missing %q:\n%s", want, idx)
 		}
 	}
+
+	// SC-346: a book landing's cards repeat chapter text, so its grid is kept
+	// out of search while the title stays indexed. The section landing's cards
+	// carry book descriptions that are on no other page, so it is left as it was.
+	if !strings.HasPrefix(string(landing), "# Books\n") || strings.Contains(string(landing), "data-search-exclude") ||
+		strings.Contains(string(landing), "<address") {
+		t.Errorf("section landing must stay fully indexed:\n%s", landing)
+	}
+	before, grid, ok := strings.Cut(string(idx), `<address class="sc-embed" data-search-exclude="">`+"\n"+`<div class="sc-cards">`)
+	if !ok || !strings.HasPrefix(before, "# Heroes\n") || strings.Contains(before, "sc-card") {
+		t.Errorf("want the title outside and the card grid inside the search-excluded wrapper:\n%s", idx)
+	}
+	if !strings.HasSuffix(grid, "</div>\n</address>\n") {
+		t.Errorf("wrapper must close right after the grid:\n%s", idx)
+	}
 }
 
 func TestBuildGroupByBookRewritesIntraBookLinks(t *testing.T) {

@@ -55,8 +55,12 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   landing shows one `bookCard` per book (per-book `icon` + `description` from
   `site.yaml`, falling back to the generic `book` glyph), and each book index shows one
   `chapterCard` per chapter (shared `chapter` glyph + a blurb auto-extracted from the
-  chapter's first prose paragraph). Chapter order comes from the `order:` frontmatter
-  field the pipeline assigns in document order. Intra-book links are rewritten to the
+  chapter's first prose paragraph). A book index's grid is kept out of search
+  (`bookLandingGrid`, `build.go`, SC-346), since a chapter card repeats the chapter's
+  opening text; the page and its `#` title stay indexed, so the book's name still finds
+  it. The section landing stays fully indexed: its cards carry the book descriptions,
+  which are on no other page. Chapter order comes from the `order:` frontmatter field
+  the pipeline assigns in document order. Intra-book links are rewritten to the
   per-book folder.
 - **Natural sort**: numeric-aware ordering in generated index pages (Level 1, 2, ... 10).
 - **Nav titles**: each generated type-directory index (`generateIndexesRecursive`) also
@@ -662,6 +666,13 @@ card — and loses its nested `sc-feat-` ids (`stripFeatIDs`), so the container
 page's search entry only ever indexes the leaf's own canonical page. The Browse
 kit index tile's signature-ability splice (`kitSignatureCardHTML`, `cards.go`)
 gets the same treatment even though it bypasses `embedItemCards` entirely.
+
+The wrapper is not enough for a heading with an `id` (SC-346): the parser opens a new
+index section at every such heading, even inside a skipped element, and the section came
+out empty under the page's title. `markSearchExcluded` therefore also puts
+`data-search-exclude=""` on each `<h1>`-`<h6>` with an `id` inside the card. The ids
+stay, so section links still work. The chapter card grid on each Read book landing uses
+the same function (`bookLandingGrid`, `build.go`).
 
 ## Downtime project cards
 

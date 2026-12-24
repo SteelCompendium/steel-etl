@@ -148,8 +148,9 @@ func headingLevel(line string) int {
 // featIDRe matches the nested feature-card head ids minted by featID.
 var featIDRe = regexp.MustCompile(` id="sc-feat-[^"]*"`)
 
-// markSearchExcluded wraps a spliced leaf card so Material's search indexer
-// skips it (SC-306). Material's parser (plugins/search/plugin.py) keeps
+// markSearchExcluded wraps a card, or a grid of cards, so Material's search
+// indexer skips it: a spliced leaf card (SC-306) or the chapter card grid on a
+// Read book landing (SC-346). Material's parser (plugins/search/plugin.py) keeps
 // excluded elements in a set keyed by TAG NAME, so putting the attribute on
 // the card's own <div>/<section>/<article> root stops working at the first
 // nested close of the same tag and the rest of the card leaks into the
@@ -157,8 +158,35 @@ var featIDRe = regexp.MustCompile(` id="sc-feat-[^"]*"`)
 // block-level for Python-Markdown, has no Material CSS and an implicit
 // "generic" ARIA role; v2's `.sc-embed{display:contents;font-style:inherit}`
 // keeps the rendered box tree and typography unchanged.
+//
+// The wrapper alone is not enough for a heading with an id (SC-346): the parser
+// opens a new index section there even inside a skipped element, and the
+// section comes out empty under the page's title. So each such heading is also
+// marked itself, which drops its section and keeps the id as a link target.
 func markSearchExcluded(html string) string {
+	html = cardHeadingTagRe.ReplaceAllStringFunc(html, excludeIDHeading)
 	return `<address class="sc-embed" data-search-exclude="">` + "\n" + html + "\n</address>"
+}
+
+var (
+	// cardHeadingTagRe matches a raw <h1>-<h6> opening tag. Quoted attribute
+	// values are consumed whole, so a ">" inside one does not end the tag.
+	// Escaped code ("&lt;h3") never matches.
+	cardHeadingTagRe = regexp.MustCompile(`(?i)<h[1-6](?:\s(?:"[^"]*"|'[^']*'|[^"'<>])*)?>`)
+	// quotedValueRe matches a quoted attribute value, blanked before looking
+	// for attribute names so that text inside a value is not taken for one.
+	quotedValueRe = regexp.MustCompile(`"[^"]*"|'[^']*'`)
+	idAttrRe      = regexp.MustCompile(`(?i)\sid\s*=`)
+)
+
+// excludeIDHeading adds data-search-exclude="" to a heading opening tag that
+// has an id and is not already marked.
+func excludeIDHeading(tag string) string {
+	names := quotedValueRe.ReplaceAllString(tag, `""`)
+	if !idAttrRe.MatchString(names) || strings.Contains(names, "data-search-exclude") {
+		return tag
+	}
+	return strings.TrimSuffix(tag, ">") + " " + searchExcludeAttr + ">"
 }
 
 // stripFeatIDs removes nested feature-card ids from an embedded copy: a

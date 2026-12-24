@@ -12,7 +12,10 @@ package site
 // is marked, not only the root of a covered subtree. Heading-level exclusion is
 // safe from the tag-name-keyed skip-set bug that forced markSearchExcluded's
 // <address> wrapper: headings never nest, so the heading's own close tag
-// clears it. Spec: workspace
+// clears it. The same attribute goes on headings with an id inside embedded
+// cards (markSearchExcluded, embed_cards.go), and the chapter card grid on each
+// Read book landing is excluded whole (bookLandingGrid, build.go); the section
+// landing's book cards stay indexed. Spec: workspace
 // docs/superpowers/specs/2026-09-23-book-search-gap-fill-design.md.
 
 import (

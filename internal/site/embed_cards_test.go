@@ -557,3 +557,27 @@ func TestMarkSearchExcluded(t *testing.T) {
 		}
 	}
 }
+
+// SC-346: Material opens an index section at every heading with an id, even
+// inside the skipped wrapper, so each such heading is marked itself. The id and
+// the other attributes stay.
+func TestMarkSearchExcluded_HeadingsWithIDs(t *testing.T) {
+	cases := []struct{ name, in, want string }{
+		{"id", `<h3 id="a">A</h3>`, `<h3 id="a" data-search-exclude="">A</h3>`},
+		{"every level", `<h1 id="a">A</h1><h6 id="b">B</h6>`,
+			`<h1 id="a" data-search-exclude="">A</h1><h6 id="b" data-search-exclude="">B</h6>`},
+		{"capitals", `<H3 ID="a">A</H3>`, `<H3 ID="a" data-search-exclude="">A</H3>`},
+		{"other attributes", `<h2 class="x" id="a" data-scc="s/t/i" title="a > b">A</h2>`,
+			`<h2 class="x" id="a" data-scc="s/t/i" title="a > b" data-search-exclude="">A</h2>`},
+		{"no id", `<h3 class="sc-head__slot">A</h3>`, `<h3 class="sc-head__slot">A</h3>`},
+		{"id-like names and values", `<h3 data-id="a" title="x id=y">A</h3>`, `<h3 data-id="a" title="x id=y">A</h3>`},
+		{"already marked", `<h3 id="a" data-search-exclude="">A</h3>`, `<h3 id="a" data-search-exclude="">A</h3>`},
+		{"escaped code", `<code>&lt;h3 id="a"&gt;</code>`, `<code>&lt;h3 id="a"&gt;</code>`},
+	}
+	for _, c := range cases {
+		want := "<address class=\"sc-embed\" data-search-exclude=\"\">\n" + c.want + "\n</address>"
+		if got := markSearchExcluded(c.in); got != want {
+			t.Errorf("%s:\n got %q\nwant %q", c.name, got, want)
+		}
+	}
+}

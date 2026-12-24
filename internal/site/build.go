@@ -577,11 +577,11 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 		if len(chapters) == 0 {
 			ib.WriteString("*Chapters for this book haven't been added to the compendium yet.*\n")
 		} else {
-			ib.WriteString("<div class=\"sc-cards\">\n")
+			var grid strings.Builder
 			for _, c := range chapters {
-				ib.WriteString(chapterCard(c.file, c.name, c.blurb))
+				grid.WriteString(chapterCard(c.file, c.name, c.blurb))
 			}
-			ib.WriteString("</div>\n")
+			ib.WriteString(bookLandingGrid(grid.String()))
 		}
 		if err := os.WriteFile(filepath.Join(bookDir, "index.md"), []byte(ib.String()), 0644); err != nil {
 			errs = append(errs, fmt.Sprintf("book index %s: %v", b.Folder, err))
@@ -619,6 +619,16 @@ func writeBookNavAndIndexes(cfg *Config, section SectionConfig) (int, []string) 
 	}
 
 	return navCount, errs
+}
+
+// bookLandingGrid wraps a book landing's chapter cards in their grid and keeps
+// the grid out of the search index (SC-346): a chapter card repeats the
+// chapter's opening text, so it must not be a second hit for it. The page and
+// its title stay indexed, so a search for the book's name still finds it. The
+// section landing's grid stays indexed: its cards carry the book descriptions,
+// which are on no other page.
+func bookLandingGrid(cards string) string {
+	return markSearchExcluded("<div class=\"sc-cards\">\n"+cards+"</div>") + "\n"
 }
 
 // readFile reads a file, returning "" on error (best-effort frontmatter reads).
