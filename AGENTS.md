@@ -179,7 +179,8 @@ section is a descendant. `@owner: self` callouts are never stripped; `@owner` is
 class, *and* Read chapter all run the `.sc-trait` builder — there is no book-faithful prose
 page), so a callout that survives into a card body is rendered as a recessed `.sc-callout`
 **aside** by `renderTraitCallout` (`internal/site/trait_cards.go`, detected via
-`content.IsCalloutComment`), not leaked as escaped comment/quote text. Styling:
+`content.IsCalloutComment`), not leaked as escaped comment/quote text. An untagged blockquote
+in a card body renders as the same aside and is never stripped. Styling:
 `v2/docs/stylesheets/steel-traits.css` (`.sc-callout*`). The `@owner` value space is open
 for a later coarser scope or SCC reference. Grammar: `ANNOTATION-GUIDE.md`; design:
 `docs/superpowers/specs/2026-06-17-callout-annotation-owner-suppression-design.md`.

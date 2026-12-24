@@ -324,24 +324,34 @@ func classifyTraitBlock(tp string) string {
 // calloutTitleRe pulls the bold title from a callout's first de-quoted line.
 var calloutTitleRe = regexp.MustCompile(`^\*\*(.+?)\*\*$`)
 
-// isCalloutBlock reports whether a body block is a `@type: callout` annotation
-// comment followed by its blockquote (the comment is the first non-blank line).
+// isCalloutBlock reports whether a body block is a sidebar: a `@type: callout`
+// annotation comment followed by its blockquote (the comment is the first
+// non-blank line), or an untagged blockquote (every non-blank line starts with
+// `>`). An untagged one is never stripped, so it shows like `@owner: self`.
 func isCalloutBlock(tp string) bool {
+	quoted := false
 	for _, ln := range strings.Split(tp, "\n") {
 		t := strings.TrimSpace(ln)
 		if t == "" {
 			continue
 		}
-		return content.IsCalloutComment(t)
+		if !quoted && content.IsCalloutComment(t) {
+			return true
+		}
+		if !strings.HasPrefix(t, ">") {
+			return false
+		}
+		quoted = true
 	}
-	return false
+	return quoted
 }
 
-// renderTraitCallout renders a `@type: callout` block as a recessed `.sc-callout`
-// aside. It drops the annotation comment, strips the leading `>` blockquote markers,
-// takes the first **bold** line as the title, and renders the remaining blocks
-// (paragraphs + bullet lists) as the aside body — so callout content reads as a
-// proper sidebar instead of leaking comment/quote markers as escaped text.
+// renderTraitCallout renders a sidebar block (tagged callout or untagged
+// blockquote) as a recessed `.sc-callout` aside. It drops the annotation comment
+// if there is one, strips the leading `>` blockquote markers, takes an opening
+// **bold** paragraph as the title, and renders the remaining blocks (paragraphs +
+// bullet lists) as the aside body — so the content reads as a proper sidebar
+// instead of leaking comment/quote markers as escaped text.
 func renderTraitCallout(block string) string {
 	// Drop the annotation comment line(s); de-blockquote the remainder.
 	var md []string

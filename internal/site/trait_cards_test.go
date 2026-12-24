@@ -586,6 +586,81 @@ func TestRenderTraitCard_CalloutBecomesAside(t *testing.T) {
 	}
 }
 
+// A book sidebar with no callout comment (the Fury's "Where's My Maneuver?") is
+// the same aside, not a paragraph with its `>` markers joined into the text (SC-762).
+func TestRenderTraitCard_UntaggedBlockquoteBecomesAside(t *testing.T) {
+	fm := "class: fury\nname: Ferocity\ntype: feature"
+	body := "\nProse above.\n\n" +
+		"> **Where's My Maneuver?**\n" +
+		">\n" +
+		"> First sidebar paragraph.\n" +
+		">\n" +
+		"> Second sidebar paragraph.\n\n" +
+		"Prose below.\n"
+	got := renderTraitCard(fm, body)
+
+	if n := strings.Count(got, `<aside class="sc-callout"`); n != 1 {
+		t.Fatalf("aside count = %d, want 1\n%s", n, got)
+	}
+	want := "<p>Prose above.</p>\n" +
+		"<aside class=\"sc-callout\" data-action=\"callout\">\n" +
+		"<div class=\"sc-callout__title\"><span class=\"sc-callout__dia\"></span>Where&#39;s My Maneuver?</div>\n" +
+		"<div class=\"sc-callout__body\">\n" +
+		"<p>First sidebar paragraph.</p>\n" +
+		"<p>Second sidebar paragraph.</p>\n" +
+		"</div>\n</aside>\n" +
+		"<p>Prose below.</p>\n"
+	if !strings.Contains(got, want) {
+		t.Errorf("sidebar should sit as an aside between its prose paragraphs, want:\n%s\ngot:\n%s", want, got)
+	}
+	if strings.Contains(got, "&gt;") {
+		t.Errorf("blockquote markers must not leak as escaped text\n%s", got)
+	}
+}
+
+// The Tactician's sidebar title carries a link inside its bold.
+func TestRenderTraitCard_UntaggedBlockquoteLinkedTitle(t *testing.T) {
+	fm := "class: tactician\nname: Focus\ntype: feature"
+	body := "\n> **[Tactician Abilities](tactician-abilities.md) Explained**\n" +
+		">\n" +
+		"> Body text.\n"
+	got := renderTraitCard(fm, body)
+
+	want := `<span class="sc-callout__dia"></span><a href="../tactician-abilities/">Tactician Abilities</a> Explained</div>`
+	if !strings.Contains(got, want) {
+		t.Errorf("linked title missing %q\n%s", want, got)
+	}
+}
+
+// A blockquote with no bold first line is an aside with no title.
+func TestRenderTraitCard_UntitledBlockquote(t *testing.T) {
+	fm := "class: fury\nname: Ferocity\ntype: feature"
+	got := renderTraitCard(fm, "\n> Just a note\n> over two lines.\n")
+
+	want := "<aside class=\"sc-callout\" data-action=\"callout\">\n" +
+		"<div class=\"sc-callout__body\">\n" +
+		"<p>Just a note over two lines.</p>\n" +
+		"</div>\n</aside>\n"
+	if !strings.Contains(got, want) {
+		t.Errorf("untitled blockquote, want:\n%s\ngot:\n%s", want, got)
+	}
+}
+
+// Only a block that is quoted on every line is a sidebar: a ">" inside prose,
+// or at the start of one wrapped line, leaves the paragraph a paragraph.
+func TestRenderTraitCard_GreaterThanInProseStaysParagraph(t *testing.T) {
+	fm := "class: fury\nname: Ferocity\ntype: feature"
+	got := renderTraitCard(fm, "\nWhen your Stamina is > 0 you act.\nA result\n> 10 is high.\n")
+
+	if strings.Contains(got, "sc-callout") {
+		t.Errorf("prose containing > must not become an aside\n%s", got)
+	}
+	want := "<p>When your Stamina is &gt; 0 you act. A result &gt; 10 is high.</p>"
+	if !strings.Contains(got, want) {
+		t.Errorf("missing %q\n%s", want, got)
+	}
+}
+
 // A Summoner circle feature gets the "circle" qualifier appended to the source
 // (the kind-noun is now a separate slot): traitSource → "Summoner Circle".
 func TestTraitSource_CircleFeature(t *testing.T) {
