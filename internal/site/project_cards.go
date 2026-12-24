@@ -91,7 +91,11 @@ func projectProse(body string) string {
 	if err := projectMarkdown.Convert([]byte(body), &b); err != nil {
 		return html.EscapeString(body)
 	}
-	return rewriteHrefs(b.String())
+	// cardHref, not rewriteHrefs: a project page x.md is served at x/, so its
+	// raw HTML links need one "../" more than the markdown has (SC-769).
+	return hrefAttrRe.ReplaceAllStringFunc(b.String(), func(m string) string {
+		return `href="` + cardHref(hrefAttrRe.FindStringSubmatch(m)[1]) + `"`
+	})
 }
 
 func renderProjectNodes(nodes []*traitNode) string {

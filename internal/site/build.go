@@ -1177,18 +1177,27 @@ func validateDocsDir(cfg *Config) error {
 	return nil
 }
 
+// handWrittenDocs are the top-level names in docs_dir that a person writes: the
+// builder keeps them when it cleans the directory.
+var handWrittenDocs = map[string]bool{
+	"javascripts":    true,
+	"stylesheets":    true,
+	"Media":          true,
+	"index.md":       true,
+	"preferences.md": true,
+	".nav.yml":       true,
+}
+
+// IsHandWritten reports whether the docs_dir-relative, slash-separated path rel
+// is, or lies under, one of the hand-written names Build leaves in place.
+func IsHandWritten(rel string) bool {
+	top, _, _ := strings.Cut(rel, "/")
+	return handWrittenDocs[top]
+}
+
 // cleanDocsDir removes generated content from the docs directory,
 // preserving protected paths (stylesheets, javascripts, Media, index.md, etc.)
 func cleanDocsDir(docsDir string) error {
-	protected := map[string]bool{
-		"javascripts":    true,
-		"stylesheets":    true,
-		"Media":          true,
-		"index.md":       true,
-		"preferences.md": true,
-		".nav.yml":       true,
-	}
-
 	entries, err := os.ReadDir(docsDir)
 	if err != nil {
 		if os.IsNotExist(err) {
@@ -1198,7 +1207,7 @@ func cleanDocsDir(docsDir string) error {
 	}
 
 	for _, entry := range entries {
-		if protected[entry.Name()] {
+		if handWrittenDocs[entry.Name()] {
 			continue
 		}
 		path := filepath.Join(docsDir, entry.Name())

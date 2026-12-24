@@ -2,10 +2,15 @@ package pipeline
 
 import (
 	"encoding/json"
+	"fmt"
+	"html"
 	"io"
 	"io/fs"
+	"net/url"
 	"os"
+	"path"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 	"testing"
@@ -105,10 +110,11 @@ sections:
 	}
 }
 
-// The same assertion over the real books and the real v2 site config, with every
-// output in a temp dir. Skipped under -short, under -race and outside a full
-// workspace.
-func TestSCCAPIURLs_RealCorpus(t *testing.T) {
+// Checks on one build of the real books with the real v2 site config, every
+// output in a temp dir: the API url assertion above, and every relative link in
+// the raw HTML the site builder wrote. Skipped under -short, under -race and
+// outside a full workspace.
+func TestRealCorpusSite(t *testing.T) {
 	if testing.Short() {
 		t.Skip("real-corpus build is slow; skipped under -short")
 	}
@@ -163,6 +169,8 @@ func TestSCCAPIURLs_RealCorpus(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The real docs dir, only ever read: it holds the hand-written pages.
+	handWritten := siteCfg.DocsDir
 	// site.Build wipes DocsDir: it and every generated input must be temp paths.
 	siteCfg.DocsDir = filepath.Join(dir, "docs")
 	siteCfg.Registry = filepath.Join(dir, "classification.json")
@@ -182,11 +190,112 @@ func TestSCCAPIURLs_RealCorpus(t *testing.T) {
 		t.Fatalf("site build errors: %v", result.Errors)
 	}
 
-	got := assertAPIURLsResolve(t, cfg.Output.SCCAPI.OutputDir, cfg.Output.SCCAPI.BaseURL, siteCfg.DocsDir)
-	t.Logf("checked %d entries", got)
-	if got < 2500 {
-		t.Errorf("entries checked = %d, want the whole corpus (> 2500)", got)
+	t.Run("api_urls", func(t *testing.T) {
+		got := assertAPIURLsResolve(t, cfg.Output.SCCAPI.OutputDir, cfg.Output.SCCAPI.BaseURL, siteCfg.DocsDir)
+		t.Logf("checked %d entries", got)
+		if got < 2500 {
+			t.Errorf("entries checked = %d, want the whole corpus (> 2500)", got)
+		}
+	})
+	t.Run("raw_html_links", func(t *testing.T) {
+		got := assertRawHTMLLinksResolve(t, siteCfg.DocsDir, handWritten)
+		t.Logf("checked %d links", got)
+		if got < 40000 {
+			t.Errorf("links checked = %d, want the whole corpus (> 40000)", got)
+		}
+	})
+}
+
+var (
+	frontmatterRe = regexp.MustCompile(`(?s)\A---\n.*?\n---\n`)
+	unrenderedRe  = regexp.MustCompile(`(?s)<template.*?</template>|<script.*?</script>|<!--.*?-->`)
+	rawHrefRe     = regexp.MustCompile(`<a\b[^>]*?\shref="([^"]*)"`)
+)
+
+// assertRawHTMLLinksResolve checks that every relative href in the raw HTML of
+// every .md page in docsDir leads to a page or file from the URL MkDocs serves
+// that page at. MkDocs checks markdown links itself but never these, so a card
+// renderer that gets the depth wrong is silent everywhere else (SC-769).
+// handWrittenDir supplies the pages the builder keeps rather than writes
+// (site.IsHandWritten). Returns the number of links checked.
+func assertRawHTMLLinksResolve(t *testing.T, docsDir, handWrittenDir string) int {
+	t.Helper()
+	exists := func(rel string) bool {
+		roots := []string{docsDir}
+		if site.IsHandWritten(rel) {
+			roots = append(roots, handWrittenDir)
+		}
+		for _, root := range roots {
+			if info, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel))); err == nil && info.Mode().IsRegular() {
+				return true
+			}
+		}
+		return false
 	}
+	opens := func(target string) bool {
+		if target == ".." || strings.HasPrefix(target, "../") {
+			return false
+		}
+		// MkDocs serves x/index.md at x/, so x/index/ is a 404.
+		return path.Base(target) != "index" && exists(target+".md") ||
+			exists(path.Join(target, "index.md")) || exists(path.Join(target, "index.html")) ||
+			!strings.HasSuffix(target, ".md") && exists(target)
+	}
+
+	checked, total := 0, 0
+	broken := map[string][]string{} // page → its broken hrefs
+	err := filepath.WalkDir(docsDir, func(file string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(file, ".md") {
+			return err
+		}
+		data, err := os.ReadFile(file)
+		if err != nil {
+			return err
+		}
+		rel, err := filepath.Rel(docsDir, file)
+		if err != nil {
+			return err
+		}
+		page := filepath.ToSlash(rel)
+		urlDir := strings.TrimSuffix(page, ".md")
+		if path.Base(page) == "index.md" {
+			urlDir = path.Dir(page)
+		}
+		body := unrenderedRe.ReplaceAllString(frontmatterRe.ReplaceAllString(string(data), ""), "")
+		for _, m := range rawHrefRe.FindAllStringSubmatch(body, -1) {
+			u, err := url.Parse(html.UnescapeString(m[1]))
+			if err == nil && (u.Scheme != "" || u.Host != "" || u.Path == "" || strings.HasPrefix(u.Path, "/")) {
+				continue
+			}
+			checked++
+			if err != nil || !opens(path.Join(urlDir, u.Path)) {
+				total++
+				broken[page] = append(broken[page], m[1])
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if total > 0 {
+		pages := make([]string, 0, len(broken))
+		for p := range broken {
+			pages = append(pages, p)
+		}
+		sort.Strings(pages)
+		var report strings.Builder
+		for i, p := range pages {
+			if i == 30 {
+				fmt.Fprintf(&report, "… and %d more pages\n", len(pages)-i)
+				break
+			}
+			fmt.Fprintf(&report, "%s: %d, such as %s\n", p, len(broken[p]), strings.Join(broken[p][:min(3, len(broken[p]))], " "))
+		}
+		t.Errorf("%d of %d raw HTML links open no page, on %d pages:\n%s", total, checked, len(pages), report.String())
+	}
+	return checked
 }
 
 // assertAPIURLsResolve checks that every url the API emitted (scc.json,

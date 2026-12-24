@@ -27,8 +27,9 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   SCC codes it is emitting for the same book, so its URLs do not depend on what is already
   on disk. A code no section builds a page for (or a chapter whose book is not in `books:`)
   gets a dead `url`, and `gen` prints one `WARN: scc_api:` line counting them.
-  `TestSCCAPIURLs_*` (`internal/pipeline/scc_api_urls_test.go`) checks that every API `url`
-  opens the built page carrying that code (the real-corpus test is skipped under `-race`).
+  `TestSCCAPIURLs_ResolveToBuiltPages` and `TestRealCorpusSite/api_urls`
+  (`internal/pipeline/scc_api_urls_test.go`) check that every API `url` opens the built page
+  carrying that code (the real-corpus test is skipped under `-race`).
 - **Cross-section link rewriting** (`rewriteSectionLinks`): relative `.md` links are
   re-pointed across section boundaries (Browse↔Read) **and** through `pageDest` —
   otherwise a link to a page that got relocated 404s. So links to a skill-group landing
@@ -183,6 +184,13 @@ anything else non-canonical as `"Special"`.
 ### `internal/site/card_head.go`
 
 The **shared 6-slot card header** every card renderer below composes — `renderCardHead(cardHeadSlots) → <header class="sc-head">`. The grid is 3 lanes × 2 columns: `LeftEyebrow/LeftPrimary/LeftDeck` (the stack) and `RightEyebrow/RightPrimary/RightDeck` (the rail). Each slot is a `cardHeadSlot{HTML, Style}` where `Style` ∈ `line`/`chip`/`mini` (helpers `hLine`/`hChip`/`hMini`); empty-HTML slots are omitted, `NameTag` defaults to `h3`, and `RoleKey` (when set) emits `data-role` on `right-primary` for accent colouring. **Fill convention** (so the same field always lands in the same place): `left-eyebrow` = kind-noun (specialized per family), `left-primary` = name, `left-deck` = `class · subclass` provenance, `right-eyebrow` = Level, `right-primary` = the headline attr (stat cards → colored category mini-title; resource cards → cost), `right-deck` = secondary (usage/EV). Consumed by `ability_cards.go`, `statblock_card.go` (head + sub-features), `trait_cards.go` (`wrapTraitSection`), `featureblock_page.go` (card head + `renderFbFeat`), `statblock_preview.go`, and `feature_index.go` (previews). Styled by `v2/docs/stylesheets/steel-cardhead.css`; the flat-list Feature Style (`data-sb-featstyle`/`data-fb-featstyle=flat`) reflows the sub-feature `.sc-head` inline. **Do not hand-roll a new eyebrow/chip on a card — add to `cardHeadSlots`.** Design: workspace `DESIGN.md` "Card header system" + `docs/superpowers/specs/2026-06-23-unified-card-header-design.md`. Nested feature cards (statblock and featureblock features) carry `id="sc-feat-<slug>"` (`featID`, deduped per block) so Material's indexer sections them; top-level heads stay id-less. A monster family's malice-band features (`monster_malice.go`) are minted with a `"malice "` name prefix (`sc-feat-malice-<slug>`) so a band feature sharing a name with a plain statblock feature on the same page (e.g. "Bull Rush") doesn't collide with it. Embedded copies on container pages are wrapped in `<address class="sc-embed" data-search-exclude="">` and have those ids stripped (`spliceCards`). SC-306.
+
+**Links in a new card renderer.** A card is raw HTML, so MkDocs neither rewrites nor checks
+its links: resolve each target with `cardHref` (`ability_cards.go`), which gives the served
+folder URL with the extra `../` that a page `x.md`, served at `x/`, needs. The real-corpus
+check `TestRealCorpusSite/raw_html_links` (`internal/pipeline/scc_api_urls_test.go`) fails
+on any relative link in the built docs' raw HTML that opens no page. It cannot see a link
+that opens the wrong page, so a new renderer also needs a unit test with exact hrefs.
 
 ### `internal/site/ability_cards.go`
 
@@ -655,6 +663,11 @@ named enhancement panels. A bold Power Roll label remains inside its enhancement
 Granted abilities render as existing `.sc-ability` cards inside a “Grants ability”
 well. Quoted untyped grants stay inline; the typed Dragon's Fire sibling is consumed
 by its preceding Dragon Soul II panel and retains its anchor and SCC marker.
+
+Project prose is markdown that `projectProse` turns into raw HTML, so it resolves each link
+with `cardHref`, like the names and ledger fields on the same cards: `fishing.md` is written
+`../fishing/` and `../rule/x.md` is written `../../rule/x/`. External and `#anchor`-only
+links stay as they are. A card copied into another page is then re-pointed by `rebaseLinks`.
 
 `embed_cards.go` includes projects in Read/chapter transclusion. Imbue Armor and
 Imbue Implement rule leaves use the same renderer when they contain enhancement

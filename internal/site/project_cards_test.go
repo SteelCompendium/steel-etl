@@ -2,6 +2,7 @@ package site
 
 import (
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -93,5 +94,113 @@ func TestProjectCardPlainAndDelegating(t *testing.T) {
 	input := []byte("---\nname: Ordinary\ntype: rule\n---\n\nUnrelated prose.")
 	if _, ok := buildProjectCardPage(input); ok {
 		t.Fatal("unrelated rule was carded")
+	}
+}
+
+// wantLinks asserts each "text": "href" pair appears as an anchor in html.
+func wantLinks(t *testing.T, html string, want map[string]string) {
+	t.Helper()
+	for text, href := range want {
+		if a := `<a href="` + href + `">` + text + `</a>`; !strings.Contains(html, a) {
+			t.Errorf("missing %s in:\n%s", a, html)
+		}
+	}
+}
+
+const projectLinkBody = "A [sibling](build-airship.md), a [roll](../rule/downtime/project-roll.md), " +
+	"an [outcome](../rule/test/test.md#outcomes), the [projects](index.md), the [web](https://example.com/a.md) " +
+	"and [below](#results).\n\n## Results\n\nThe [rules](../rule/index.md)."
+
+// SC-769: a project page x.md is served at x/, so a relative link in its raw
+// HTML needs one "../" more than the markdown has.
+func TestProjectCardPageLinks(t *testing.T) {
+	got, ok := buildProjectCardPage([]byte("---\nname: Fishing\ntype: project\n---\n\n" + projectLinkBody))
+	if !ok {
+		t.Fatal("not carded")
+	}
+	wantLinks(t, string(got), map[string]string{
+		"sibling":  "../build-airship/",
+		"roll":     "../../rule/downtime/project-roll/",
+		"outcome":  "../../rule/test/test/#outcomes",
+		"projects": "../",
+		"web":      "https://example.com/a.md",
+		"below":    "#results",
+		"rules":    "../../rule/",
+	})
+}
+
+func TestProjectCardRulePageLinks(t *testing.T) {
+	body := "Imbuing takes a [project roll](../downtime/project-roll.md).\n\n## 1st-Level Armor Enhancement\n\n" +
+		"**Item Prerequisite:** A tool\n\n**Project Source:** A text\n\n**Project Roll Characteristic:** Reason\n\n" +
+		"**Project Goal:** 45\n\nPick an [enhancement](enhancement.md).\n\n**Swift:** More [speed](../../movement/speed.md#bonus)."
+	got, ok := buildProjectCardPage([]byte("---\nname: Implement\ntype: rule\n---\n\n" + body))
+	if !ok {
+		t.Fatal("not carded")
+	}
+	wantLinks(t, string(got), map[string]string{
+		"project roll": "../../downtime/project-roll/",
+		"enhancement":  "../enhancement/",
+		"speed":        "../../../movement/speed/#bonus",
+	})
+}
+
+// A project card copied into a page at another depth must still point at the
+// pages the project's markdown names.
+func TestProjectCardCopiedLinks(t *testing.T) {
+	const scc = "x/project/fishing"
+	docs := t.TempDir()
+	write := func(rel, data string) string {
+		p := filepath.Join(docs, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(p), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(data), 0644); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	leaf, ok := buildProjectCardPage([]byte("---\nname: Fishing\nscc: " + scc + "\ntype: project\n---\n\n" + projectLinkBody))
+	if !ok {
+		t.Fatal("not carded")
+	}
+	write("Browse/project/fishing.md", string(leaf))
+	container := "---\nname: C\n---\n\n# C\n\n## Fishing {data-scc=\"" + scc + "\"}\n\ninlined\n"
+	chapter := write("Read/heroes/downtime-projects.md", container)
+	rule := write("Browse/rule/downtime/crafting-project.md", container)
+
+	cfg := &Config{DocsDir: docs, EmbedCardSections: []string{"Browse", "Read"}}
+	cards, errs := buildLeafCardIndex(cfg)
+	if len(errs) != 0 {
+		t.Fatalf("index errs: %v", errs)
+	}
+	if _, errs := embedItemCards(cfg, cards); len(errs) != 0 {
+		t.Fatalf("embed errs: %v", errs)
+	}
+
+	for page, want := range map[string]map[string]string{
+		chapter: {
+			"sibling":  "../../../Browse/project/build-airship/",
+			"roll":     "../../../Browse/rule/downtime/project-roll/",
+			"outcome":  "../../../Browse/rule/test/test/#outcomes",
+			"projects": "../../../Browse/project/",
+			"rules":    "../../../Browse/rule/",
+			"web":      "https://example.com/a.md",
+			"below":    "#results",
+		},
+		rule: {
+			"sibling":  "../../../project/build-airship/",
+			"roll":     "../project-roll/",
+			"outcome":  "../../test/test/#outcomes",
+			"projects": "../../../project/",
+			"rules":    "../../",
+			"web":      "https://example.com/a.md",
+			"below":    "#results",
+		},
+	} {
+		got, err := os.ReadFile(page)
+		if err != nil {
+			t.Fatal(err)
+		}
+		wantLinks(t, string(got), want)
 	}
 }
