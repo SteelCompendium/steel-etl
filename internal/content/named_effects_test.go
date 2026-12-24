@@ -268,6 +268,7 @@ func TestAbilityParser_CostLabels(t *testing.T) {
 		{"1 Essence", true},
 		{"Spend 1 Essence", true},
 		{"2+ [Malice](scc.v1:x/y/z)", true},
+		{"[Spend](scc.v1:x/y/z) 1 Essence", true}, // a cost only once the link is stripped
 		{"Effect", false},
 		{"Special", false},
 		{"Persistent 1", false},

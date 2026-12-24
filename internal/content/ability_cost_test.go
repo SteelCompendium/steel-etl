@@ -14,19 +14,21 @@ import (
 // trailing "(N Resource)" parenthetical (SC-753).
 func TestAbilityParser_CostSources(t *testing.T) {
 	tests := []struct {
-		label, heading, annotated string
-		want                      any // nil = no cost key
+		label, heading string
+		extra          map[string]string // annotations beside @type
+		want           any               // nil = no cost key
 	}{
-		{"heading only", "Call Forth (1+ Essence)", "", "1+ Essence"},
-		{"annotation only", "Call Forth", "3 Essence", "3 Essence"},
-		{"annotation wins", "Call Forth (1+ Essence)", "3 Essence", "3 Essence"},
-		{"neither", "Call Forth", "", nil},
+		{"heading only", "Call Forth (1+ Essence)", nil, "1+ Essence"},
+		{"annotation only", "Call Forth", map[string]string{"cost": "3 Essence"}, "3 Essence"},
+		{"annotation wins", "Call Forth (1+ Essence)", map[string]string{"cost": "3 Essence"}, "3 Essence"},
+		{"empty annotation", "Call Forth (1+ Essence)", map[string]string{"cost": ""}, "1+ Essence"},
+		{"neither", "Call Forth", nil, nil},
 	}
 
 	for _, tt := range tests {
 		ann := map[string]string{"type": "ability"}
-		if tt.annotated != "" {
-			ann["cost"] = tt.annotated
+		for k, v := range tt.extra {
+			ann[k] = v
 		}
 		section := &parser.Section{Heading: tt.heading, HeadingLevel: 6, Annotation: ann}
 		ctx := context.NewContextStack(context.Metadata{"book": "mcdm.summoner.v1"})

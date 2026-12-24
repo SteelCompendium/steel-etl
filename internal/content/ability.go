@@ -289,7 +289,8 @@ func extractAbilityFields(body string, fm map[string]any) {
 // document order (SC-310, mirroring SC-308's statblock/featureblock model —
 // see docs/statblocks.md's "The effects[] list is the authoritative body
 // order"): one entry per labeled paragraph (**Effect:**, **Special:**, a
-// "Spend N <Resource>:" cost, …) and per bare prose paragraph, plus the
+// cost such as "Spend N <Resource>:" or a bare "1 Essence:", …) and per bare
+// prose paragraph, plus the
 // attachment rule — a tier list (headered "**Power Roll + <Char>:**" or bare)
 // attaches to the entry created by the paragraph immediately before it,
 // becoming that entry's roll/tier1..3; a tier list with nothing eligible
