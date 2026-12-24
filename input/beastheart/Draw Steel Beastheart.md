@@ -2455,11 +2455,11 @@ You gain one skill of your choice.
 <!-- @type: chapter | @id: rewards -->
 # Rewards
 
-The following sections provide new [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) and [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a beastheart and their companion.
+The following sections provide new [trinkets](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) and [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) and their [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion).
 
 ## Trinkets
 
-This section presents new [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasures for a beastheart and their companion in order of [echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon).
+This section presents new [trinket](scc.v1:mcdm.heroes.v1/rule.treasure/trinket) treasures for a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) and their companion in order of [echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon).
 
 <!-- @type: treasure-group | @echelon: 1 | @treasure-type: trinket -->
 ### 1st-Echelon Trinkets
@@ -2477,7 +2477,7 @@ This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) 
 
 **Project Goal:** 150
 
-**Effect:** Only a beastheart's companion can wear this collar. As a free maneuver, the companion can shrink to size 1T or grow back to their original size. While reduced in size, the companion gains an edge on tests made to hide, sneak, and disguise themself as an ordinary animal.
+**Effect:** Only a [beastheart's](scc.v1:mcdm.beastheart.v1/class/beastheart) [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) can wear this collar. As a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver), the companion can shrink to [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1T or grow back to their original [size](scc.v1:mcdm.heroes.v1/rule.character/size). While reduced in [size](scc.v1:mcdm.heroes.v1/rule.character/size), the companion gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) made to hide, sneak, and disguise themself as an ordinary animal.
 
 <!-- @type: treasure | @id: ruby-ring-of-recall | @echelon: 1 -->
 #### Ruby Ring of Recall
@@ -2511,7 +2511,7 @@ This section presents 1st-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon) 
 
 **Project Goal:** 150
 
-**Effect:** Only a beastheart's companion or an animal can wear this necklace. While wearing this necklace, the creature's Reason score is 0 unless it would otherwise be higher. The creature can speak any language they know, and another creature who knows a language can teach that language to the creature as a respite activity. When the creature speaks, their voice issues from the scarab on the necklace.
+**Effect:** Only a [beastheart's](scc.v1:mcdm.beastheart.v1/class/beastheart) [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) or an animal can wear this necklace. While wearing this necklace, the creature's [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason) score is 0 unless it would otherwise be higher. The creature can speak any language they know, and another creature who knows a language can teach that language to the creature as a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) activity. When the creature speaks, their voice issues from the scarab on the necklace.
 
 <!-- @type: treasure-group | @echelon: 2 | @treasure-type: trinket -->
 ### 2nd-Echelon Trinket
@@ -2533,7 +2533,7 @@ This section presents a 2nd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Project Goal:** 300
 
-**Effect:** You must be a beastheart to wear this necklace. While wearing this necklace, you can use a free maneuver and spend 1 ferocity during combat to shapeshift into a hybrid form that grants you your companion's physical characteristics. Your hybrid form lasts until the end of the encounter or you revert to your true form as a free maneuver. While in hybrid form, you can use abilities with the Companion keyword, your speed increases to your companion's speed (if it is higher), and you gain your companion's movement types and damage immunities.
+**Effect:** You must be a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) to wear this necklace. While wearing this necklace, you can use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) and spend 1 [ferocity](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/ferocity) during combat to shapeshift into a hybrid form that grants you your [companion's](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) physical characteristics. Your hybrid form lasts until the end of the encounter or you revert to your true form as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). While in hybrid form, you can use abilities with the Companion keyword, your [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) increases to your companion's [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) (if it is higher), and you gain your companion's movement types and [damage immunities](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity).
 
 <!-- @type: treasure-group | @echelon: 3 | @treasure-type: trinket -->
 ### 3rd-Echelon Trinket
@@ -2553,7 +2553,7 @@ This section presents a 3rd-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Project Goal:** 450
 
-**Effect:** Only a beastheart's companion or an animal can wear this bandanna. While wearing this bandanna, the creature is invisible. When the creature uses an ability that deals damage, they become visible until the start of their next turn.
+**Effect:** Only a [beastheart's](scc.v1:mcdm.beastheart.v1/class/beastheart) [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) or an animal can wear this bandanna. While wearing this bandanna, the creature is invisible. When the creature uses an ability that deals damage, they become visible until the start of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: treasure-group | @echelon: 4 | @treasure-type: trinket -->
 ### 4th-Echelon Trinket
@@ -2573,11 +2573,11 @@ This section presents a 4th-[echelon](scc.v1:mcdm.heroes.v1/rule.general/echelon
 
 **Project Goal:** 600
 
-**Effect:** Only a beastheart's companion or an animal can wear this item. While wearing it, the creature grows feathered wings if they don't already have wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). If the creature can already fly, they gain a +3 bonus to their speed while flying.
+**Effect:** Only a [beastheart's](scc.v1:mcdm.beastheart.v1/class/beastheart) [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) or an animal can wear this item. While wearing it, the creature grows feathered wings if they don't already have wings and can [fly](scc.v1:mcdm.heroes.v1/movement/fly). If the creature can already [fly](scc.v1:mcdm.heroes.v1/movement/fly), they gain a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) while [flying](scc.v1:mcdm.heroes.v1/movement/fly).
 
 ## Leveled Treasures
 
-This section presents new [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a beastheart and their companion.
+This section presents new [leveled treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leveled-treasure) for a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) and their companion.
 
 <!-- @type: treasure-group | @treasure-type: armor -->
 ### Leveled Armor Treasures
@@ -2591,17 +2591,17 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Keywords:** Heavy Armor, Magic
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Melted-down dragon knight armor **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Vaslorian and Vastariax
+**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** Melted-down [dragon knight](scc.v1:mcdm.heroes.v1/ancestry/dragon-knight) armor **[Project Source](scc.v1:mcdm.heroes.v1/rule.downtime/project-source):** Texts or lore in Vaslorian and Vastariax
 
 **[Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) [Characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic):** [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition)
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina and a +1 bonus to stability. The first time on a turn that you or your companion would move into a creature's space, whoever is moving can push that creature 1 square before continuing their movement. This [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) ignores stability if the creature's stability is lower than the pusher's stability.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wear this armor. While you wear this armor, you gain a +6 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [stability](scc.v1:mcdm.heroes.v1/rule.character/stability). The first time on a [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) that you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) would move into a creature's space, whoever is moving can [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) that creature 1 square before continuing their movement. This [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement) ignores [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) if the creature's [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) is lower than the pusher's [stability](scc.v1:mcdm.heroes.v1/rule.character/stability).
 
-**5th Level:** The armor's bonus to Stamina increases to +12, and its bonus to stability increases to +2. Additionally, when a creature is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) into you or your companion, whoever was collided with takes no damage.
+**5th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +12, and its [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) increases to +2. Additionally, when a creature is [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) into you or your companion, whoever was collided with takes no damage.
 
-**9th Level:** The armor's bonus to Stamina increases to +21, and its bonus to stability increases to +3. When you or your companion pushes a creature using this armor's feature, the creature takes damage equal to twice the pusher's Might score and is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+**9th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +21, and its [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [stability](scc.v1:mcdm.heroes.v1/rule.character/stability) increases to +3. When you or your companion [pushes](scc.v1:mcdm.heroes.v1/movement/forced-movement) a creature using this armor's feature, the creature takes damage equal to twice the pusher's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score and is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: treasure | @id: pack-harness -->
 #### Pack Harness
@@ -2618,11 +2618,11 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina. You can spend 10 minutes to activate this armor's power, causing two illusory copies of your companion to appear in their space and move with them. Whenever your companion takes damage from an ability that deals rolled damage while visible, you can banish one copy to decrease the power roll outcome by one tier (to a minimum of tier 1). When you activate this armor's power again, any old copies vanish.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wear this armor. While you wear this armor, you gain a +6 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina). You can spend 10 minutes to activate this armor's power, causing two illusory copies of your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) to appear in their space and move with them. Whenever your companion takes damage from an ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) while visible, you can banish one copy to decrease the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) outcome by one tier (to a minimum of tier 1). When you activate this armor's power again, any old copies vanish.
 
-**5th Level:** The armor's bonus to Stamina increases to +12, and whenever you activate this armor's power, your companion gains three illusory copies.
+**5th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +12, and whenever you activate this armor's power, your companion gains three illusory copies.
 
-**9th Level:** The armor's bonus to Stamina increases to +21, and whenever you activate this armor's power, your companion gains four illusory copies. Additionally, while you share your companion's space, you take on the appearance of one of the pack. When you take damage from an ability that deals rolled damage while in your companion's space, you can banish one copy to decrease the power roll outcome by one tier (to a minimum of tier 1).
+**9th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +21, and whenever you activate this armor's power, your companion gains four illusory copies. Additionally, while you share your companion's space, you take on the appearance of one of the pack. When you take damage from an ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) while in your companion's space, you can banish one copy to decrease the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) outcome by one tier (to a minimum of tier 1).
 
 <!-- @type: treasure | @id: rampant-shield -->
 #### Rampant Shield
@@ -2637,11 +2637,11 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wield or carry this shield. You gain a +3 bonus to Stamina and the painting on the shield changes to resemble your companion. Additionally, your companion can see as if they were in your space as well as their own, and whenever your companion uses an ability, they can do so as if they were in either your space or their own.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield or carry this shield. You gain a +3 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) and the painting on the shield changes to resemble your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion). Additionally, your companion can see as if they were in your space as well as their own, and whenever your companion uses an ability, they can do so as if they were in either your space or their own.
 
-**5th Level:** The shield's bonus to Stamina increases to +6. Additionally, your companion can use 2 squares of movement to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) from their current location and leap out of the shield, landing in a space adjacent to you.
+**5th Level:** The shield's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +6. Additionally, your companion can use 2 squares of movement to [teleport](scc.v1:mcdm.heroes.v1/movement/teleport) from their current location and leap out of the shield, landing in a space [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you.
 
-**9th Level:** The shield's bonus to Stamina increases to +9. Additionally, the shield can make opportunity attacks as if it was your companion.
+**9th Level:** The shield's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +9. Additionally, the shield can make [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) as if it was your companion.
 
 <!-- @type: treasure | @id: thorn-dragonscale -->
 #### Thorn Dragonscale
@@ -2654,11 +2654,11 @@ The following [leveled armor treasures](scc.v1:mcdm.heroes.v1/rule.treasure/leve
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wear this armor. While you wear this armor, you gain a +6 bonus to Stamina, and when a creature starts their turn either [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by or grabbing you or your companion, they are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next turn.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wear this armor. While you wear this armor, you gain a +6 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina), and when a creature starts their [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn) either [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by or grabbing you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion), they are [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
-**5th Level:** The armor's bonus to Stamina increases to +12. Additionally, you or your companion can use a maneuver to latch onto a creature or object of size 1L or smaller within 3 squares with thorned vines, pulling the target 3 squares.
+**5th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +12. Additionally, you or your companion can use a maneuver to latch onto a creature or object of [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1L or smaller within 3 squares with thorned vines, [pulling](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target 3 squares.
 
-**9th Level:** The armor's bonus to Stamina increases to +21, and whenever you or your companion pulls a creature with thorned vines using the armor, the target also takes 5 damage and is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by whoever force moved them.
+**9th Level:** The armor's [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) increases to +21, and whenever you or your companion [pulls](scc.v1:mcdm.heroes.v1/movement/forced-movement) a creature with thorned vines using the armor, the target also takes 5 damage and is [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) by whoever [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) them.
 
 <!-- @type: treasure-group | @treasure-type: weapon -->
 ### Leveled Weapon Treasures
@@ -2680,11 +2680,11 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wield this bow. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, you can target your companion with a ranged weapon strike using this bow, making a glancing shot. The companion can use a free triggered action to redirect the strike to another target as if the companion were the source of the ability, using the ability's original distance. You can't make more than one glancing shot as part of the same ability.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this bow. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 damage. Additionally, you can target your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) with a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) using this bow, making a glancing shot. The companion can use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to redirect the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) to another target as if the companion were the source of the ability, using the ability's original [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). You can't make more than one glancing shot as part of the same ability.
 
-**5th Level:** The weapon's extra damage increases to 2. When your companion redirects your glancing shot, the strike gains an edge if the target is within 5 squares of your companion.
+**5th Level:** The weapon's extra damage increases to 2. When your companion redirects your glancing shot, the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) if the target is within 5 squares of your companion.
 
-**9th Level:** The weapon's extra damage increases to 3. Additionally, you can now make a glancing shot off of an enemy. When you do so, the enemy is unaffected by the strike but takes damage equal to your Intuition score, and you can redirect the strike to a second target as if the enemy was the source of the ability, provided you can see the second target.
+**9th Level:** The weapon's extra damage increases to 3. Additionally, you can now make a glancing shot off of an enemy. When you do so, the enemy is unaffected by the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) but takes damage equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score, and you can redirect the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) to a second target as if the enemy was the source of the ability, provided you can see the second target.
 
 <!-- @type: treasure | @id: horned-champion -->
 #### Horned Champion
@@ -2697,11 +2697,11 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, your abilities with the Melee and Weapon keywords also gain the Charge keyword.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this weapon. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 damage. Additionally, your abilities with the Melee and Weapon keywords also gain the Charge keyword.
 
-**5th Level:** The weapon's extra damage increases to 2. Additionally, whenever you or your companion uses the Charge main action and obtains a tier 3 outcome with an ability, whoever used the action can either knock the target [prone](scc.v1:mcdm.heroes.v1/condition/prone), push them 2 squares or increase the distance of a push made as part of the charge, or deal extra damage equal to their own Might score.
+**5th Level:** The weapon's extra damage increases to 2. Additionally, whenever you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) uses the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action and obtains a tier 3 outcome with an ability, whoever used the action can either knock the target [prone](scc.v1:mcdm.heroes.v1/condition/prone), [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) them 2 squares or increase the [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of a [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) made as part of the charge, or deal extra damage equal to their own [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**9th Level:** The weapon's extra damage increases to 3. Additionally, when you or your companion uses the Charge main action, the movement doesn't provoke opportunity attacks.
+**9th Level:** The weapon's extra damage increases to 3. Additionally, when you or your companion uses the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action, the movement doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack).
 
 <!-- @type: treasure | @id: longclaw -->
 #### Longclaw
@@ -2714,11 +2714,11 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 damage. Additionally, you and your companion gain a +1 bonus to melee distance.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this weapon. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 damage. Additionally, you and your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) gain a +1 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance).
 
 **5th Level:** The weapon's extra damage increases to 2. Additionally, whenever you or your companion grabs a creature or a creature grabs either of you, the creature is [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) (save ends).
 
-**9th Level:** The weapon's extra damage increases to 3. Additionally, whenever you or your companion causes a creature to become [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) or uses an ability that deals damage to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature, you can each spend a Recovery.
+**9th Level:** The weapon's extra damage increases to 3. Additionally, whenever you or your companion causes a creature to become [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) or uses an ability that deals damage to a [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) creature, you can each spend a [Recovery](scc.v1:mcdm.heroes.v1/rule.health/recoveries).
 
 <!-- @type: treasure | @id: scorpion-tails -->
 #### Scorpion Tails
@@ -2735,21 +2735,21 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Project Goal:** 450
 
-**1st Level:** Only a beastheart can wield this weapon. Any weapon ability that deals rolled damage using this weapon deals an extra 1 poison damage. Additionally, you and your companion can use the following maneuver.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this weapon. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 poison damage. Additionally, you and your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) can use the following maneuver.
 
 > ###### Scorpion Tail
 >
 > *Your scorpion tail lashes out.*
 >
-> | **Melee, Strike** | **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
+> | **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike)** | **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-------------------|-----------------------:|
-> | **📏 Melee 2**    |   **🎯 One creature** |
+> | **📏 [Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 2**    |   **🎯 One creature** |
 >
-> **Effect:** The target takes poison damage equal to 3 + your Might score.
+> **Effect:** The target takes poison damage equal to 3 + your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**5th Level:** The weapon's extra poison damage increases to 2. Additionally, the Scorpion Tail ability's distance increases to melee 3.
+**5th Level:** The weapon's extra poison damage increases to 2. Additionally, the Scorpion Tail ability's [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) increases to [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 3.
 
-**9th Level:** The weapon's extra poison damage increases to 3. Additionally, the Scorpion Tail ability's distance increases to melee 4.
+**9th Level:** The weapon's extra poison damage increases to 3. Additionally, the Scorpion Tail ability's [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) increases to [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) 4.
 
 <!-- @type: chapter | @id: perks -->
 # Perks
