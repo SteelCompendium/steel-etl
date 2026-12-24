@@ -276,7 +276,7 @@ Many class features and abilities are named with plain English words. Link when 
 - **Link:** "your Judgment ability", "in your null field"
 - **Don't link:** "tooth and claw", "you parry", "a vessel for divine power" (plain English, also in the feature's own flavor line)
 
-Key test: could you add "feature" or "ability" after the words?
+Key test: could you add "feature" or "ability" after the words? A link also stays when the words name the thing the feature creates, such as "guest star" or "protective circle".
 
 The Fury's Growing Ferocity is `feature.fury.level-1/growing-ferocity`; a stormwight kit's own table is `feature.fury.<kit>/growing-ferocity`.
 
