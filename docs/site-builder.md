@@ -78,7 +78,7 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
   is still supported but unused by v2.
 - **Static content overrides**: copies hand-authored pages last, overriding generated content.
 - **Rival Summoner ⇄ summons cross-references** (`augmentRivalSummonerPages`, post-write
-  pass after index generation): appends a `## Summons` card block to each Rival Summoner
+  pass after inline-card embedding): appends a `## Summons` card block to each Rival Summoner
   page and a back-link to each summon page — see "Rival Summoner ⇄ summons
   cross-references" below.
 - **Summoner Retainer ⇄ summons + advancement** (`augmentSummonerRetainerPages`,
@@ -468,10 +468,17 @@ base (`<id>.md`).
 
 `augmentRivalSummonerPages` (`rival_summons.go`) is a **post-write pass** that adds a
 two-way link between a Rival Summoner NPC and the minions it conjures. It runs in `Build`
-after `generateIndexPages` (scoped to the generic, non-`GroupByBook` sections) because it
-reads the already-written sibling summon pages off disk.
+after `embedItemCards` (scoped to the generic, non-`GroupByBook` sections) and reads the
+already-written sibling summon pages off disk.
 
-For each `monster/rivals/<echelon>/` dir (echelon matched by `echelonDirRe`) that has a
+- **Timing — runs AFTER `embedItemCards`** (SC-777), and so does the retainer pass below.
+  The Read "Other Summoners" chapter embeds the summoner and minion cards, with every
+  minion's full stat block right below its summoner, so it shows the stat blocks only. A
+  `## Summons` heading added before embedding would be copied into the card's raw HTML
+  wrapper and show there as plain text. The sections and back-links are on each entry's
+  own Browse page.
+
+For each `monster/rival/<echelon>/` dir (echelon matched by `echelonDirRe`) that has a
 `summoner/minion/` subdir, it:
 
 - **Detects the conjurer page** via `findRivalSummonerPage`: the statblock `.md` (not
@@ -485,17 +492,18 @@ For each `monster/rivals/<echelon>/` dir (echelon matched by `echelonDirRe`) tha
   href base (`../summoner/minion`, relative to the rival page one level above the echelon
   index) so the cards can live on a page that is not the summons' parent index.
 - **Back** — prepends a `<p class="sb-backlink">Summoned by <a href="../../../<rival>/">…</a></p>`
-  link (name HTML-escaped) immediately before the `.sb-wrap` card on each summon page.
+  link (name HTML-escaped) as the first child of the `.sb-wrap` card on each summon page.
 
 It is **idempotent** (guards on an existing `## Summons` heading / `sb-backlink`), a no-op
-when there is no `monster/rivals` tree (e.g. the Monsters/Summoner books are absent), and
+when there is no `monster/rival` tree (e.g. the Monsters/Summoner books are absent), and
 makes **no SCC/schema/data change** — the relationship is derived purely from the on-disk
 tree. The `.sb-backlink` style lives in `v2/docs/stylesheets/steel-statblock.css`.
 
 ## Summoner Retainer ⇄ summons
 
 `augmentSummonerRetainerPages` (`summoner_retainer.go`) is the retainer analogue of the
-rival pass, run in `Build` right beside it. For the summoner-book conjurer page under
+rival pass, run in `Build` right beside it (so also after `embedItemCards`). For the
+summoner-book conjurer page under
 `monster/retainer/` (scc prefix `mcdm.summoner.`, `organization != Minion` — i.e. Devil
 Detective), it:
 
@@ -529,20 +537,20 @@ The class-owned analog of the Rival Summoner back-link.
   retainer) doesn't match either shape and is deliberately **not** covered — it's a
   different type-path family, out of scope per the original follow-up's adjudication.
 - **Placement** — prepends `<p class="sb-backlink">A <a href="...">…</a>
-  companion|fixture</p>` immediately before the page's first `.sb-wrap`/`.fb-wrap`
-  card (`firstCardMarker`), reusing the Rival Summoner back-link's `.sb-backlink`
+  companion|fixture</p>` as the first child of the page's first `.sb-wrap`/`.fb-wrap`
+  card (`firstCardOpenEnd`), reusing the Rival Summoner back-link's `.sb-backlink`
   style verbatim. The href is computed from the page's own path depth
   (`classBackLinkHref`), not hard-coded.
-- **Timing — runs AFTER `embedItemCards`, not alongside the other `augment*`
-  passes.** Beastheart companions and summoner fixtures are also *embedded* inline
+- **Timing — runs AFTER `embedItemCards`**, like the two summoner passes above.
+  Beastheart companions and summoner fixtures are also *embedded* inline
   into other pages (the class landing page shows every companion/fixture as a card;
   `feature/summoner/level-2/summoners-dominion.md` embeds the fixtures too; a
   companion's own advancement-features gets embedded into its base page). Adding
   the back-link before embedding propagates it into every page that embeds the
   card — including a redundant self-link on the class page that already houses it,
   and a duplicate on the leaf page itself (base card + its nested
-  advancement-features embed). Running last means the back-link only ever lands on
-  the two real class-owned pages.
+  advancement-features embed). Running after it means the back-link only ever lands
+  on the two real class-owned pages.
 - Idempotent (guards on an existing `sb-backlink`) and a no-op without a
   `monster/companion` or `monster/fixture` tree.
 
@@ -626,8 +634,8 @@ existing DOM/CSS, previously unused for Malice.
 
 ## Inline item cards (`embed_cards.go`)
 
-A site-only `Build()` post-pass (after index generation, before the
-frontmatter-only passes) that makes a container page — a `RenderSubtree` body
+A site-only `Build()` post-pass (after index generation, before the passes that add
+to an entry's own page) that makes a container page — a `RenderSubtree` body
 such as a class page — show its embedded items as the same High-Fantasy Steel
 cards their own leaf pages show, instead of plain inlined markdown. It builds a
 `scc → card-HTML` map from every card-able leaf (`type` ∈
@@ -636,6 +644,12 @@ the configured sections (`embed_card_sections`, default `["Browse"]`), then for
 each `{data-scc="X"}` heading in a container page keeps the heading (so the TOC
 entry + per-heading `/scc/` permalink survive) and replaces its inlined sub-tree
 with the mapped card.
+
+**One index, taken once.** `buildLeafCardIndex` runs before index generation, because the
+Browse kit index tile splices from it too, and `embedItemCards` uses the same map. It is a
+snapshot: what belongs on an entry's own page only (added sections, back-links, Malice
+bands) is added after `embedItemCards`, and what every embedded copy must carry has to be
+on the leaf before the index is taken.
 
 **Swallow vs. descend.** Replacing a heading swallows its inlined sub-tree, which
 is correct because feature/trait/ability leaf cards are *recursive* — they

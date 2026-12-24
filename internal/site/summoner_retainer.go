@@ -13,8 +13,8 @@ import (
 // flattened <id>-advancement-features.md sibling) and a "## Summons" grid of the
 // retainer's summoned minions (sectionDir/monster/retainer/summoner/minion), plus a
 // "Summoned by" back-link on each minion page. Mirrors augmentRivalSummonerPages;
-// runs after pages are written and is idempotent. Scoped to the summoner book
-// (scc prefix mcdm.summoner.) and the conjurer (organization != "Minion"), so the
+// runs after embedItemCards like it (see Build) and is idempotent. Scoped to the
+// summoner book (scc prefix mcdm.summoner.) and the conjurer (organization != "Minion"), so the
 // Monsters-book retainers are untouched. There is exactly one summoner retainer
 // today, so every minion under summoner/minion belongs to it. Returns the number of
 // pages modified.

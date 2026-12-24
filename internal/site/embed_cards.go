@@ -403,7 +403,8 @@ func spliceCards(body, ownSCC, containerDir string, cards map[string]cardEntry) 
 // leaf → card map, to splice a kit's signature-ability leaf card inline on the
 // Browse kit index tile — the same finished `.sc-ability` card the kit DETAIL
 // page gets via embedItemCards below, just spliced one build step earlier
-// (generateIndexPages runs before embedItemCards; see Build() in build.go).
+// (generateIndexPages runs before embedItemCards). Build() (build.go) takes the
+// index once and hands the same one to both.
 func buildLeafCardIndex(cfg *Config) (map[string]cardEntry, []string) {
 	var dirs []string
 	for _, s := range embedCardSections(cfg) {

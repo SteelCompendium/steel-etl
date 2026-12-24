@@ -1633,60 +1633,79 @@ func TestDirToTitleReligion(t *testing.T) {
 	}
 }
 
-// TestBuild_EmbeddedCardsSeeSummonerRetainerAugments is the Build()-level guard
-// for the HIGH-1 pass-ordering invariant (SC-115 review round 1) that
-// TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex (embed_cards_test.go)
-// does not actually cover: that test calls buildLeafCardIndex/embedItemCards
-// directly and never calls Build(), so it asserts nothing about the order
-// Build() itself calls them in — the regression can be reintroduced in
-// build.go with every other test staying green (SC-116 review round 2, item
-// 1b).
-//
-// This test drives the real Build(cfg) end to end over a source tree shaped
-// like the real bug: a summoner-book retainer statblock + its minion summon
-// (the exact shape augmentSummonerRetainerPages, summoner_retainer.go,
-// rewrites — adding "## Summons" to the retainer and an sb-backlink to the
-// minion) plus a class page that transcludes BOTH leaves by their {data-scc}
-// marker, the way a Read chapter transcludes a container's card. If Build()
-// hands embedItemCards the early leaf-card index (taken before
-// augmentSummonerRetainerPages runs) instead of a freshly re-walked one, the
-// class page's spliced cards are the pre-augment snapshot and this test fails.
-func TestBuild_EmbeddedCardsSeeSummonerRetainerAugments(t *testing.T) {
+// TestBuild_SummonerCrossReferencesStayOnOwnPages is the Build()-level guard on
+// augmentRivalSummonerPages and augmentSummonerRetainerPages (SC-777): what they
+// add belongs to the entry's own page. A page that embeds the cards, the way the
+// Read "Other Summoners" chapter does, gets the stat block only. Added before
+// the leaf-card index is taken, the "## ..." headings would be copied into the
+// container inside the card's raw HTML wrapper and show there as plain text.
+func TestBuild_SummonerCrossReferencesStayOnOwnPages(t *testing.T) {
 	dir := t.TempDir()
 	src := filepath.Join(dir, "src")
 	docs := filepath.Join(dir, "docs")
 
-	writeFile(t, filepath.Join(src, "monster", "retainer", "devil-detective.md"),
-		"---\nname: Devil Detective\norganization: Retainer\nrole: Controller\ntype: statblock\nscc: mcdm.summoner.v1/monster.retainer.statblock/devil-detective\n---\n\nA devil detective.\n")
-	writeFile(t, filepath.Join(src, "monster", "retainer", "summoner", "minion", "razor.md"),
-		"---\nname: Razor\norganization: Minion\nrole: Harrier\ntype: statblock\nscc: mcdm.summoner.v1/monster.retainer.summoner.minion.statblock/razor\n---\n\nA razor-winged minion.\n")
-	writeFile(t, filepath.Join(src, "class", "summoner.md"), strings.Join([]string{
-		"---", "name: Summoner", "scc: mcdm.summoner.v1/class.summoner", "type: class", "---", "",
-		"# Summoner", "", "---", "",
-		"## Retainer", "",
-		`### Devil Detective {data-scc="mcdm.summoner.v1/monster.retainer.statblock/devil-detective"}`, "",
-		"devil detective inlined markdown body", "",
-		`### Razor {data-scc="mcdm.summoner.v1/monster.retainer.summoner.minion.statblock/razor"}`, "",
-		"razor inlined markdown body", "",
+	statblock := func(path, name, org, code string) {
+		writeFile(t, filepath.Join(src, filepath.FromSlash(path)),
+			"---\nname: "+name+"\norganization: "+org+"\ntype: statblock\nscc: mcdm.summoner.v1/"+code+"\n---\n\nText.\n")
+	}
+	statblock("monster/retainer/statblock/devil-detective.md", "Devil Detective", "Retainer",
+		"monster.retainer.statblock/devil-detective")
+	statblock("monster/retainer/summoner/minion/statblock/razor.md", "Razor", "Minion",
+		"monster.retainer.summoner.minion.statblock/razor")
+	statblock("monster/rival/1st-echelon/statblock/rival-summoner.md", "Rival Summoner", "Elite",
+		"monster.rival.1st-echelon.statblock/rival-summoner")
+	statblock("monster/rival/1st-echelon/summoner/minion/statblock/skeleton.md", "Skeleton", "Minion",
+		"monster.rival.1st-echelon.summoner.minion.statblock/skeleton")
+	writeFile(t, filepath.Join(src, "monster", "retainer", "advancement-features", "devil-detective.md"),
+		"---\nname: Devil Detective Advancement Features\ntype: featureblock\nscc: mcdm.summoner.v1/monster.retainer.advancement-features/devil-detective\n---\n\nText.\n")
+	writeFile(t, filepath.Join(src, "chapter", "other-summoners.md"), strings.Join([]string{
+		"---", "name: Other Summoners", "scc: mcdm.summoner.v1/chapter/other-summoners", "type: chapter", "---", "",
+		"# Other Summoners", "",
+		`## Devil Detective {data-scc="mcdm.summoner.v1/monster.retainer.statblock/devil-detective"}`, "",
+		"inlined", "",
+		`## Razor {data-scc="mcdm.summoner.v1/monster.retainer.summoner.minion.statblock/razor"}`, "",
+		"inlined", "",
+		`## Rival Summoner {data-scc="mcdm.summoner.v1/monster.rival.1st-echelon.statblock/rival-summoner"}`, "",
+		"inlined", "",
+		`## Skeleton {data-scc="mcdm.summoner.v1/monster.rival.1st-echelon.summoner.minion.statblock/skeleton"}`, "",
+		"inlined", "",
 	}, "\n"))
 
 	cfg := &Config{
 		SourceDir: src,
 		DocsDir:   docs,
 		Sections: []SectionConfig{
-			{Name: "Browse", Include: []string{"monster/", "class/"}},
+			{Name: "Browse", Include: []string{"monster/", "chapter/"}},
 		},
 	}
 	if _, err := Build(cfg); err != nil {
 		t.Fatalf("Build failed: %v", err)
 	}
-
-	got := readFile(filepath.Join(docs, "Browse", "class", "summoner.md"))
-	if !strings.Contains(got, "## Summons") {
-		t.Errorf("class page missing the retainer's post-augment \"## Summons\" grid (embedItemCards spliced a stale pre-augment leaf card):\n%s", got)
+	page := func(p string) string {
+		return readFile(filepath.Join(docs, "Browse", filepath.FromSlash(p)))
 	}
-	if !strings.Contains(got, "sb-backlink") {
-		t.Errorf("class page missing the minion's post-augment sb-backlink (embedItemCards spliced a stale pre-augment leaf card):\n%s", got)
+
+	chapter := page("chapter/other-summoners.md")
+	if n := strings.Count(chapter, `class="sc-embed"`); n != 4 {
+		t.Fatalf("chapter embeds %d cards, want 4:\n%s", n, chapter)
+	}
+	for _, unwanted := range []string{"## Summons", "## Advancement Features", "sb-backlink"} {
+		if strings.Contains(chapter, unwanted) {
+			t.Errorf("chapter page carries %q from an embedded card:\n%s", unwanted, chapter)
+		}
+	}
+	for p, wanted := range map[string][]string{
+		"monster/retainer/devil-detective.md":                   {"## Advancement Features", "## Summons"},
+		"monster/retainer/summoner/minion/razor.md":             {"sb-backlink"},
+		"monster/rival/1st-echelon/rival-summoner.md":           {"## Summons"},
+		"monster/rival/1st-echelon/summoner/minion/skeleton.md": {"sb-backlink"},
+	} {
+		got := page(p)
+		for _, w := range wanted {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s is missing %q:\n%s", p, w, got)
+			}
+		}
 	}
 }
 

@@ -364,15 +364,11 @@ func TestEmbedItemCards(t *testing.T) {
 	}
 }
 
-// TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex guards the
-// pass-ordering invariant that HIGH-1 (SC-116 review round 1) broke: Build()
-// takes an early leaf-card index for kitSignatureCardIndex (SC-115), then
-// several augment-* passes (augmentRivalSummonerPages,
-// augmentSummonerRetainerPages, buildBestiarySearchPage) rewrite card-able
-// leaves — e.g. adding an sb-backlink line — before embedItemCards splices
-// leaf cards into container pages. Handing embedItemCards that STALE early
-// index reproduces the regression (the container never sees the mutation);
-// the fix is to hand it a freshly re-walked index taken after those passes.
+// TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex pins that the leaf-card
+// index is a snapshot: embedItemCards splices each leaf as it read when
+// buildLeafCardIndex walked it, and a leaf rewritten afterwards shows the change
+// in containers only if the index is walked again. Build() takes one index, so
+// what every embedded copy must carry has to be on the leaf before that walk.
 func TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex(t *testing.T) {
 	setup := func(t *testing.T) (cfg *Config, classPath string, earlyCards map[string]cardEntry) {
 		docs := t.TempDir()
@@ -409,8 +405,8 @@ func TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex(t *testing.T) {
 			t.Fatalf("early index errs: %v", errs)
 		}
 
-		// Simulate an augment-* pass rewriting the leaf after the early index
-		// was taken (mirrors augmentSummonerRetainerPages adding a back-link).
+		// Rewrite the leaf after the early index was taken, the way a pass that
+		// adds a back-link would.
 		mutated := strings.Replace(leaf, "ORIGINAL-CARD", `ORIGINAL-CARD<p class="sb-backlink">Summoned by X</p>`, 1)
 		if err := os.WriteFile(leafPath, []byte(mutated), 0644); err != nil {
 			t.Fatal(err)
@@ -440,7 +436,7 @@ func TestEmbedItemCards_ReflectsLeafMutationAfterEarlyIndex(t *testing.T) {
 		}
 		got, _ := os.ReadFile(classPath)
 		if !strings.Contains(string(got), "sb-backlink") {
-			t.Error("container should carry the post-index leaf mutation when embedItemCards is handed a freshly re-walked index (build.go's HIGH-1 fix)")
+			t.Error("container should carry the post-index leaf mutation when embedItemCards is handed a freshly re-walked index")
 		}
 	})
 }

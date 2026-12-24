@@ -88,16 +88,13 @@ func Build(cfg *Config) (*BuildResult, error) {
 
 	// Leaf card index: scc -> finished card HTML (+ its docs-relative dir, for
 	// rebasing links elsewhere), built once every leaf page is on disk. Taken
-	// early (before the augment-* passes below) so kitCard (cards.go, via
-	// generateIndexPages below) can splice a kit's signature-ability leaf card
-	// inline on the Browse kit index tile (SC-115) — the exact card the kit
-	// DETAIL page gets, just spliced a build step earlier. INVARIANT: this
-	// early index is for kitSignatureCardIndex ONLY — the augment-* passes
-	// below rewrite card-able leaves (adding "## Summons" grids,
-	// "## Advancement Features" cards, sb-backlink lines), so the index handed
-	// to embedItemCards further down must be taken fresh, after every
-	// leaf-mutating pass, or it splices stale pre-augment HTML (SC-115
-	// review round 1, HIGH-1).
+	// before generateIndexPages so kitCard (cards.go) can splice a kit's
+	// signature-ability leaf card inline on the Browse kit index tile (SC-115);
+	// embedItemCards below splices from the same index. INVARIANT: the index is
+	// a snapshot, so every embedded copy shows its leaf as it reads here. What
+	// belongs on an entry's own page only (added sections, back-links, bands)
+	// is added after embedItemCards; what every copy must carry has to be on
+	// the leaf before this line.
 	leafCards, leafCardErrs := buildLeafCardIndex(cfg)
 	result.Errors = append(result.Errors, leafCardErrs...)
 	kitSignatureCardIndex = leafCards
@@ -136,27 +133,6 @@ func Build(cfg *Config) (*BuildResult, error) {
 	result.IndexPages = indexCount
 	result.Errors = append(result.Errors, indexErrs...)
 
-	// Rival Summoner ⇄ summons cross-references: a "## Summons" card block on each
-	// Rival Summoner page + a back-link on each summon page. Runs after pages and
-	// indexes are written (it reads the sibling summon pages from disk). No-op when
-	// there is no monster/rival tree (e.g. Monsters book absent). Scoped to generic
-	// sections (the bestiary lives in Browse).
-	for _, s := range genericSections {
-		if _, rErrs := augmentRivalSummonerPages(filepath.Join(cfg.DocsDir, s.Name)); len(rErrs) > 0 {
-			result.Errors = append(result.Errors, rErrs...)
-		}
-	}
-
-	// Summoner Retainer ⇄ summons + advancement-features cross-references, mirroring
-	// the Rival Summoner pass: a "## Advancement Features" card + "## Summons" grid on
-	// the detective page, and a back-link on each summon page. No-op without a summoner
-	// monster/retainer tree.
-	for _, s := range genericSections {
-		if _, rErrs := augmentSummonerRetainerPages(filepath.Join(cfg.DocsDir, s.Name)); len(rErrs) > 0 {
-			result.Errors = append(result.Errors, rErrs...)
-		}
-	}
-
 	// Bestiary Search & Filter landing (Plan B): emit the faceted-finder data
 	// island over the Browse monster/terrain/retainer pages. No-op when the
 	// Monsters book isn't present in this build.
@@ -169,28 +145,50 @@ func Build(cfg *Config) (*BuildResult, error) {
 	// Inline item cards: over the configured sections (default Browse), replace
 	// each embeddable item inlined in a container page (its {data-scc} heading)
 	// with that item's finished leaf card. Runs after every leaf + index page is
-	// written; before the frontmatter-only passes below. Site-only — the data/
-	// repos are produced by the pipeline and are unaffected.
-	// Re-walk: the augment-* passes above rewrite card-able leaves after the
-	// early index was taken for kitCard (SC-115); embedding must see them.
-	freshCards, freshErrs := buildLeafCardIndex(cfg)
-	result.Errors = append(result.Errors, freshErrs...)
-	embedCount, embedErrs := embedItemCards(cfg, freshCards)
+	// written; before the passes below that add to an entry's own page only.
+	// Site-only — the data/ repos are produced by the pipeline and are
+	// unaffected.
+	embedCount, embedErrs := embedItemCards(cfg, leafCards)
 	result.EmbeddedCards = embedCount
 	result.Errors = append(result.Errors, embedErrs...)
+
+	// Rival Summoner ⇄ summons cross-references: a "## Summons" card block on each
+	// Rival Summoner page + a back-link on each summon page. Runs after pages are
+	// written (it reads the sibling summon pages from disk) and AFTER
+	// embedItemCards (SC-777): the Read "Other Summoners" chapter embeds these
+	// cards with every minion's stat block right below its summoner, and a
+	// markdown heading inside an embedded card's raw HTML wrapper shows as plain
+	// text. No-op when there is no monster/rival tree (e.g. Monsters book
+	// absent). Scoped to generic sections (the bestiary lives in Browse).
+	for _, s := range genericSections {
+		if _, rErrs := augmentRivalSummonerPages(filepath.Join(cfg.DocsDir, s.Name)); len(rErrs) > 0 {
+			result.Errors = append(result.Errors, rErrs...)
+		}
+	}
+
+	// Summoner Retainer ⇄ summons + advancement-features cross-references, mirroring
+	// the Rival Summoner pass: a "## Advancement Features" card + "## Summons" grid on
+	// the detective page, and a back-link on each summon page. Runs AFTER
+	// embedItemCards for the same reason as the rival pass. No-op without a summoner
+	// monster/retainer tree.
+	for _, s := range genericSections {
+		if _, rErrs := augmentSummonerRetainerPages(filepath.Join(cfg.DocsDir, s.Name)); len(rErrs) > 0 {
+			result.Errors = append(result.Errors, rErrs...)
+		}
+	}
 
 	// Class-owned back-links: a "Companion/fixture of <class>" back-link on every
 	// beastheart companion and summoner fixture page (base + advancement-features),
 	// linking back to its owning class landing page. Derived from each page's scc
 	// type-path (FOLLOWUPS #15); no-op without a monster/companion or
-	// monster/fixture tree. Runs AFTER embedItemCards (not alongside the other
-	// augment-* passes above): these leaf cards are themselves inlined into their
-	// owning class's landing page (and other feature pages), so adding the
-	// back-link before embedding would propagate a redundant self-referential
-	// "owned by this class" line onto the class page that already houses it — and
-	// double it up on the leaf page itself (its own inline advancement-features
-	// embed would carry a second copy). Running last means only the two real
-	// class-owned pages (base + advancement-features) ever gain the back-link.
+	// monster/fixture tree. Runs AFTER embedItemCards: these leaf cards are
+	// themselves inlined into their owning class's landing page (and other feature
+	// pages), so adding the back-link before embedding would propagate a redundant
+	// self-referential "owned by this class" line onto the class page that already
+	// houses it — and double it up on the leaf page itself (its own inline
+	// advancement-features embed would carry a second copy). Running after it
+	// means only the two real class-owned pages (base + advancement-features)
+	// ever gain the back-link.
 	for _, s := range genericSections {
 		if _, cErrs := augmentClassOwnedBackLinks(filepath.Join(cfg.DocsDir, s.Name)); len(cErrs) > 0 {
 			result.Errors = append(result.Errors, cErrs...)
