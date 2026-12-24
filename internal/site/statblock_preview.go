@@ -10,8 +10,13 @@ package site
 
 import (
 	"html"
+	"regexp"
 	"strings"
 )
+
+// sbTermLinkRe matches the anchor richSb writes for a markdown link; group 1 is
+// its text.
+var sbTermLinkRe = regexp.MustCompile(`<a class="sb-term" href="[^"]*">(.*?)</a>`)
 
 // statblockFeatureCache maps a statblock's scc code → its parsed features,
 // populated at page-transform time (buildStatblockIslandPage) when the source
@@ -80,7 +85,9 @@ func sbCardsOpen() string {
 // linking to the full statblock page (href, a relative ".md" path resolved by
 // dirURL). source is an optional provenance label ("Summoner") shown as a chip;
 // "" emits none. The header is always present; the four zones below it are
-// gated by the grid's data-sbprev-* attributes (sbCardsOpen).
+// gated by the grid's data-sbprev-* attributes (sbCardsOpen). The card holds no
+// inner links, only the whole-card one: that one covers them, and richSb
+// resolves their targets for a leaf page, so they break on an index page.
 func renderStatblockPreviewCard(d sbIsland, href, source string) string {
 	var b strings.Builder
 	b.WriteString(`<div class="sb-wrap sb-prev" data-role="` + sbEsc(d.RoleKey) +
@@ -91,10 +98,11 @@ func renderStatblockPreviewCard(d sbIsland, href, source string) string {
 	if source != "" {
 		b.WriteString(`<div class="sb-prev__src">` + sbEsc(source) + `</div>`)
 	}
-	b.WriteString(renderStatblockHead(d))
-	b.WriteString(renderStatblockDefenses(d.Defenses))
-	b.WriteString(renderStatblockMeta(d.Meta))
-	b.WriteString(renderStatblockChars(d.Characteristics))
+	zones := renderStatblockHead(d) +
+		renderStatblockDefenses(d.Defenses) +
+		renderStatblockMeta(d.Meta) +
+		renderStatblockChars(d.Characteristics)
+	b.WriteString(sbTermLinkRe.ReplaceAllString(zones, "${1}"))
 	if len(d.Features) > 0 {
 		b.WriteString(`<ul class="sb-prev__feats">`)
 		for _, f := range d.Features {

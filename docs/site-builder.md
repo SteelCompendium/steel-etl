@@ -146,7 +146,11 @@ Compact `.sb-prev` mini-statblock preview cards for index / group-landing pages
 (`renderStatblockPreviewCard`): reuses the full card's `renderStatblockHead` /
 `renderStatblockDefenses` / `renderStatblockMeta` / `renderStatblockChars` zones plus a
 one-line-per-feature list (`renderStatblockFeatureLine`: action glyph · name · usage ·
-cost, links stripped). The whole card is a stretched-link to the full page. The grid is
+cost). The whole card is a stretched-link to the full page, and that is its only link:
+the feature lines and the meta values keep their text and lose their link, and the other
+zones never render one. An inner link would sit under the stretched-link, and `richSb`
+resolves its target for a leaf page, so on an index page it points at a page that does
+not exist (SC-768). The grid is
 opened by `sbCardsOpen()`, which bakes the default `data-sbprev-{stats,meta,chars,feats}`
 zone-visibility attrs (`sbPreviewDefaults` — the single source of truth for the no-JS
 default; mirror it in `v2` `settings-core.js` `SBPREV_DEFAULTS` + `overrides/main.html`).

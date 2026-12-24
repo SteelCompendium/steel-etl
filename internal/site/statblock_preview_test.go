@@ -151,3 +151,35 @@ func TestStatblockPreview_UsesSharedHead(t *testing.T) {
 		t.Errorf("preview should use shared head:\n%s", got)
 	}
 }
+
+// A preview card's only link is the whole-card one. A companion's Skills and
+// Immunity arrive linked; the preview keeps their text and the full card keeps
+// the links.
+func TestRenderStatblockPreviewCard_NoInnerLinks(t *testing.T) {
+	fm := "name: Drake\nscc: mcdm.beastheart.v1/monster.companion.beastheart.statblock/drake\n" +
+		"organization: Companion\nskills:\n    - Sneak\n" +
+		"immunities:\n    - Attuned damage type 3 (see Elementally Attuned)"
+	body := "| **Attuned damage type 3 (see [Elementally Attuned](../drake/elementally-attuned.md))**<br>Immunity |" +
+		" **[Sneak](../../../skill/intrigue/sneak.md)**<br>Skills |\n|:---:|:---:|\n"
+	d := buildCompanionStatblockIsland(fm, body)
+
+	preview := renderStatblockPreviewCard(d, "drake.md", "")
+	if n := strings.Count(preview, "<a "); n != 1 || !strings.Contains(preview, `<a class="sb-prev__link"`) {
+		t.Errorf("preview card has %d anchors, want only .sb-prev__link:\n%s", n, preview)
+	}
+	for _, want := range []string{
+		`>Sneak</span>`,
+		`>Attuned damage type 3 (see Elementally Attuned)</span>`,
+	} {
+		if !strings.Contains(preview, want) {
+			t.Errorf("preview card missing %q in:\n%s", want, preview)
+		}
+	}
+
+	full := renderStatblockCard(d)
+	for _, want := range []string{`>Sneak</a>`, `>Elementally Attuned</a>`} {
+		if !strings.Contains(full, want) {
+			t.Errorf("full card missing link %q in:\n%s", want, full)
+		}
+	}
+}
