@@ -31,6 +31,30 @@ const pantherCompanionBody = `| Animal, Companion |           -           |     
 
 Whenever the panther takes the Advance move action, they can jump up to a number of squares equal to their speed.`
 
+// pantherCompanionFM is the frontmatter a generated panther leaf carries.
+const pantherCompanionFM = `name: Panther
+level: 1
+companion: panther
+type: statblock
+scc: mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther
+organization: Companion
+keywords:
+    - Animal
+    - Companion
+size: 1M
+speed: 7
+stamina: = yours
+stability: 1
+free_strike: 1 + M
+movement: Climb
+skills:
+    - Sneak
+might: 2
+agility: 2
+reason: -1
+intuition: 2
+presence: 1`
+
 func TestCompanionFeatures_Panther(t *testing.T) {
 	feats := companionFeatures(pantherCompanionBody)
 	if len(feats) != 2 {
@@ -67,13 +91,16 @@ func TestCompanionFeatures_Panther(t *testing.T) {
 }
 
 func TestBuildCompanionStatblockIsland_Panther(t *testing.T) {
-	fm := "name: Panther\nlevel: 1\ncompanion: panther\ntype: statblock\nscc: mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther"
-	d := buildCompanionStatblockIsland(fm, pantherCompanionBody)
+	d := buildCompanionStatblockIsland(pantherCompanionFM, pantherCompanionBody)
 	if d.Name != "Panther" || d.ID != "panther" {
 		t.Errorf("name/id = %q/%q", d.Name, d.ID)
 	}
 	if d.Eyebrow != "Animal, Companion" || d.Level != "1" {
 		t.Errorf("eyebrow/level = %q/%q", d.Eyebrow, d.Level)
+	}
+	// The shared builder would say "Companion"; the card has no kind eyebrow.
+	if d.KindNoun != "" {
+		t.Errorf("kindNoun = %q, want empty", d.KindNoun)
 	}
 	if d.Role != "Companion" || d.RoleKey != "leader" {
 		t.Errorf("role/roleKey = %q/%q, want Companion/leader", d.Role, d.RoleKey)
@@ -84,13 +111,13 @@ func TestBuildCompanionStatblockIsland_Panther(t *testing.T) {
 	if len(d.Defenses) != 5 || d.Defenses[0].V != "1M" || d.Defenses[2].V != "= yours" {
 		t.Fatalf("defenses = %+v", d.Defenses)
 	}
-	if d.Meta.Movement != "Climb" || d.Meta.Captain.Label != "Skills" {
+	if d.Meta.Movement != "Climb" || d.Meta.Immunity != "—" || d.Meta.Weakness != "—" || d.Meta.Captain.Label != "Skills" {
 		t.Errorf("meta = %+v", d.Meta)
 	}
-	if !strings.Contains(d.Meta.Captain.Value, "[Sneak](") {
+	if d.Meta.Captain.Value != "[Sneak](../../../skill/intrigue/sneak.md)" {
 		t.Errorf("skills value = %q", d.Meta.Captain.Value)
 	}
-	wantChars := map[string]string{"Might": "+2", "Reason": "−1", "Presence": "+1"}
+	wantChars := map[string]string{"Might": "+2", "Reason": "-1", "Presence": "+1"}
 	for _, c := range d.Characteristics {
 		if w, ok := wantChars[c.L]; ok && c.V != w {
 			t.Errorf("char %s = %q, want %q", c.L, c.V, w)
@@ -105,12 +132,7 @@ func TestBuildCompanionStatblockIsland_Panther(t *testing.T) {
 }
 
 func TestBuildCompanionStatblockPage_Panther(t *testing.T) {
-	page := `---
-companion: panther
-level: 1
-name: Panther
-scc: mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther
-type: statblock
+	page := "---\n" + pantherCompanionFM + `
 ---
 
 # Panther
@@ -149,8 +171,8 @@ Whenever the panther makes a strike while rampaging, the panther can knock the t
 
 // Since SC-390 a companion page is `type: statblock` and carries the stats in
 // frontmatter, which is exactly what the generic statblock page would claim. The
-// companion adapter (SCC-gated, body-table driven) must win in buildSection so the
-// card keeps its Skills slot and ability sections; the generic path must NOT run
+// companion adapter (SCC-gated) must win in buildSection so the card keeps its
+// Skills slot and ability sections; the generic path must NOT run
 // (it would cache the page's features and render a features-less card).
 func TestBuild_CompanionStatblockTakesCompanionPath(t *testing.T) {
 	const code = "mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther"
@@ -200,26 +222,47 @@ func TestBuildCompanionStatblockPage_NonCompanion(t *testing.T) {
 	}
 }
 
-func TestParseCompanionGrid_Panther(t *testing.T) {
-	g := parseCompanionGrid(pantherCompanionBody)
-	if g.keywords != "Animal, Companion" {
-		t.Errorf("keywords = %q", g.keywords)
+// The drake's Immunity points at one of its own features. Frontmatter is
+// link-free, so the link comes back from the body above the first ## section —
+// and only from there.
+func TestBuildCompanionStatblockIsland_DrakeImmunityLink(t *testing.T) {
+	fm := "name: Drake\nscc: mcdm.beastheart.v1/monster.companion.beastheart.statblock/drake\norganization: Companion\n" +
+		"immunities:\n    - Attuned damage type 3 (see Elementally Attuned)"
+	body := "\n| **Attuned damage type 3 (see [Elementally Attuned](../drake/elementally-attuned.md))**<br>Immunity |\n" +
+		"|:---:|\n\n## Drake Breath\n\nDeals [damage](../../../rule/damage.md)."
+	d := buildCompanionStatblockIsland(fm, body)
+	want := "Attuned damage type 3 (see [Elementally Attuned](../drake/elementally-attuned.md))"
+	if d.Meta.Immunity != want {
+		t.Errorf("immunity = %q, want %q", d.Meta.Immunity, want)
 	}
-	if g.level != "1" {
-		t.Errorf("level = %q, want 1", g.level)
+	if d.Meta.Captain.Label != "Skills" || d.Meta.Captain.Value != "—" {
+		t.Errorf("skills cell = %+v, want an em-dash for no skills", d.Meta.Captain)
 	}
-	want := map[string]string{
-		"Size": "1M", "Speed": "7", "Stamina": "= yours", "Stability": "1",
-		"Free Strike": "1 + M", "Immunity": "—", "Movement": "Climb",
-		"Might": "+2", "Agility": "+2", "Reason": "−1", "Intuition": "+2", "Presence": "+1",
+}
+
+func TestBuildCompanionStatblockIsland_FrontmatterWinsOverBodyTable(t *testing.T) {
+	body := strings.NewReplacer("**7**<br>Speed", "**99**<br>Speed", "**Climb**<br>Movement", "**Swim**<br>Movement").
+		Replace(pantherCompanionBody)
+	d := buildCompanionStatblockIsland(pantherCompanionFM, body)
+	if d.Defenses[1].V != "7" || d.Meta.Movement != "Climb" {
+		t.Errorf("speed/movement = %q/%q, want the frontmatter's 7/Climb", d.Defenses[1].V, d.Meta.Movement)
 	}
-	for k, v := range want {
-		if g.cells[k] != v {
-			t.Errorf("cell[%q] = %q, want %q", k, g.cells[k], v)
+}
+
+func TestRelinkFromPreamble(t *testing.T) {
+	const pre = "| **[Hide](hide.md)**, [Sneak](sneak.md) and [Sneak](sneak.md) again |"
+	for name, tc := range map[string]struct{ value, want string }{
+		"each link's text":       {"Sneak, Hide", "[Sneak](sneak.md), [Hide](hide.md)"},
+		"first occurrence only":  {"Sneak or Sneak", "[Sneak](sneak.md) or Sneak"},
+		"not in a longer word":   {"Hidebound, Rawhide, Hideé", "Hidebound, Rawhide, Hideé"},
+		"skips the longer word":  {"Hidebound (Hide)", "Hidebound ([Hide](hide.md))"},
+		"already linked":         {"[Hide in plain sight](other.md)", "[Hide in plain sight](other.md)"},
+		"next unlinked one":      {"[Hide](other.md) Hide", "[Hide](other.md) [Hide](hide.md)"},
+		"no matching link text":  {"Poison 3", "Poison 3"},
+		"nothing to put back on": {"—", "—"},
+	} {
+		if got := relinkFromPreamble(tc.value, pre); got != tc.want {
+			t.Errorf("%s: relinkFromPreamble(%q) = %q, want %q", name, tc.value, got, tc.want)
 		}
-	}
-	// Skills keeps its markdown link (resolved later by richSb at render).
-	if !strings.Contains(g.cells["Skills"], "[Sneak](") {
-		t.Errorf("skills cell = %q, want a Sneak link", g.cells["Skills"])
 	}
 }

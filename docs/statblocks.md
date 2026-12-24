@@ -376,10 +376,13 @@ entity) are linked after the walk by `attachCompanionMembers` (`pipeline.go`) on
 `ParsedContent.Members`; `transformStatblock` embeds each as its own SDK feature object (metadata trimmed to the member's `scc`) in
 `features[]` (signature ability → `ability_type: "Signature Ability"`), and
 `DSELinkedGenerator` link-resolves them. The SCC code is unchanged
-(`monster.companion.beastheart.statblock/<species>`). Site: the page body is still the
-book-order render, so `companion_statblock.go` keeps parsing the body table (SC-394 retires
-that) but is gated on the SCC code, runs before the generic statblock page in
-`buildSection`, and `bestiaryItemType` keeps companions out of the bestiary search.
+(`monster.companion.beastheart.statblock/<species>`). Site: `companion_statblock.go`
+builds the card's stats from frontmatter through the same `buildStatblockIsland` as
+monsters. The page body is still the book-order render, so the adapter takes abilities
+from its `##` sections and takes the Skills and Immunity links (frontmatter is link-free)
+from the text above the first `##`. It is gated on the SCC code and runs before the generic
+statblock page in `buildSection`; `bestiaryItemType` keeps companions out of the bestiary
+search.
 
 ### Featureblock site rendering (Plan 2)
 
