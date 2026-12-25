@@ -232,6 +232,9 @@ func (p *FeatureParser) Parse(ctx *context.ContextStack, section *parser.Section
 		TypePath:    typePath,
 		ItemID:      id,
 	}
+	if effects := featureEffects(result.Body); len(effects) > 0 {
+		fm["effects"] = effects
+	}
 
 	// Embed a single child ability as a structured nested object for the SDK
 	// trait schema (which has a singular `ability` field). This only applies to

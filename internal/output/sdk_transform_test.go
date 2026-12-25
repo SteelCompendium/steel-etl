@@ -2,6 +2,7 @@ package output
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -302,6 +303,7 @@ func TestTransformTrait_Basic(t *testing.T) {
 	assertEqual(t, out["feature_type"], "trait")
 	assertEqual(t, out["name"], "Growing Ferocity")
 
+	// No parsed list: the body stands as a single entry.
 	effects := out["effects"].([]map[string]any)
 	if len(effects) != 1 {
 		t.Fatalf("expected 1 effect, got %d", len(effects))
@@ -322,6 +324,25 @@ func TestTransformTrait_Basic(t *testing.T) {
 	if _, ok := out["level"]; ok {
 		t.Error("level should be in metadata, not top level")
 	}
+}
+
+// SC-313: a feature carries the parser's ordered list, and the unsplit body as
+// metadata.content, in the data formats.
+func TestTransformFeature_EffectsListAndContent(t *testing.T) {
+	list := []map[string]any{
+		{"effect": "Lead-in."},
+		{"name": "Mark Benefit", "effect": "Text."},
+	}
+	body := "Lead-in.\n\n**Mark Benefit:** Text."
+	out := TransformToSDKFormat("mcdm.heroes.v1/feature.tactician.level-1/x", &content.ParsedContent{
+		Frontmatter: map[string]any{"name": "X", "type": "feature", "effects": list},
+		Body:        body,
+	})
+
+	if !reflect.DeepEqual(out["effects"], list) {
+		t.Errorf("effects = %v, want the parser's list", out["effects"])
+	}
+	assertEqual(t, out["metadata"].(map[string]any)["content"], body)
 }
 
 func TestTransformAbility_SubclassInMetadata(t *testing.T) {

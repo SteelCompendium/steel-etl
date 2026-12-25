@@ -307,59 +307,21 @@ func extractAbilityFields(body string, fm map[string]any) {
 // fm["flavor"]) are excluded here — both are top-level feature.schema.json
 // fields, not effects[] entries.
 //
-// curIdx tracks the entry eligible for the next attach BY INDEX, not a
-// pointer, because effects keeps growing via append (SC-308 review round 2,
-// finding L-4: a pointer into a growing slice goes stale across a
-// reallocation). rollKeysSet tracks which tier keys curIdx has already
-// received so a tier list's three bullet lines all land on the SAME entry,
-// while a second list immediately following (nothing new to attach to) still
-// starts its own standalone entry — mirrors statblock_parse.go's
-// parseStatblockEffects exactly (the closest existing model: also a per-line,
-// not per-paragraph, walk). lastWasPlainProse folds a run of consecutive
+// effectsBuilder holds the attachment rule itself: a tier list's three bullet
+// lines all land on the SAME entry, while a second list immediately following
+// (nothing new to attach to) starts its own standalone entry. It is shared with
+// parseStatblockEffects (the closest existing model: also a per-line, not
+// per-paragraph, walk) and featureEffects. lastWasPlainProse folds a run of consecutive
 // non-blank, non-special lines with no intervening blank line into ONE bare
 // entry, rather than one entry per physical line. Within that entry each item of
 // a bulleted list keeps its own line and any other line joins with a space
 // (JoinProseLine), so a list directly under its lead-in stays in the lead-in's
 // entry; a list set off by a blank line (Judgment's) is an entry of its own.
 func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
-	var effects []map[string]any
-	curIdx := -1
-	rollKeysSet := map[string]bool{}
+	b := newEffectsBuilder()
 	pendingRoll := ""
 	flavorSkipped := false
 	lastWasPlainProse := false
-
-	newEntry := func(name, cost, text string) {
-		e := map[string]any{}
-		if name != "" {
-			e["name"] = name
-		}
-		if cost != "" {
-			e["cost"] = cost
-		}
-		if text != "" {
-			e["effect"] = text
-		}
-		effects = append(effects, e)
-		curIdx = len(effects) - 1
-		rollKeysSet = map[string]bool{}
-	}
-	attach := func(roll, key, val string) {
-		var target map[string]any
-		if curIdx >= 0 && !rollKeysSet[key] {
-			target = effects[curIdx]
-		} else {
-			target = map[string]any{}
-			effects = append(effects, target)
-			curIdx = len(effects) - 1
-			rollKeysSet = map[string]bool{}
-		}
-		if roll != "" {
-			target["roll"] = roll
-		}
-		target[key] = val
-		rollKeysSet[key] = true
-	}
 
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
@@ -385,11 +347,11 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 			continue
 		}
 
-		// A tier bullet line ("- **≤11:** …") attaches to curIdx per the rule
-		// above, or starts a standalone roll entry.
+		// A tier bullet line ("- **≤11:** …") attaches to the current entry per the
+		// rule above, or starts a standalone roll entry.
 		if tm := orderedTierLineRe.FindStringSubmatch(trimmed); tm != nil {
 			if key, ok := classifyOrderedTier(tm[1]); ok {
-				attach(pendingRoll, key, strings.TrimSpace(tm[2]))
+				b.attach(pendingRoll, key, strings.TrimSpace(tm[2]))
 				pendingRoll = ""
 				lastWasPlainProse = false
 				continue
@@ -399,21 +361,21 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 		// Labeled paragraph ("**Effect:**", "**Spend N X:**", …) → its own
 		// entry, eligible for a following tier list to attach to. Trigger is
 		// routed to the top-level `trigger` field (extractAbilityFields), not
-		// here — and, like the statblock data path, resets curIdx so a roll
+		// here — and, like the statblock data path, detaches so a roll
 		// that follows a Trigger paragraph doesn't reach back to whatever
 		// entry preceded it.
 		if m := namedEffectRe.FindStringSubmatch(trimmed); m != nil {
 			label := strings.TrimSpace(m[1])
 			if label == "Trigger" {
-				curIdx = -1
+				b.detach()
 				lastWasPlainProse = false
 				continue
 			}
 			text := strings.TrimSpace(m[2])
 			if IsCostLabel(label) {
-				newEntry("", label, text)
+				b.add("", label, text)
 			} else {
-				newEntry(label, "", text)
+				b.add(label, "", text)
 			}
 			lastWasPlainProse = false
 			continue
@@ -422,16 +384,13 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 		// Bare prose → its own entry too (Divine Dragon's rolls sit under bare
 		// prose, not a labeled section), joining a run of consecutive plain
 		// lines (no intervening blank line) into the SAME entry.
-		if lastWasPlainProse && curIdx >= 0 {
-			if s, ok := effects[curIdx]["effect"].(string); ok {
-				effects[curIdx]["effect"] = JoinProseLine(s, trimmed)
-				continue
-			}
+		if lastWasPlainProse && b.extend(trimmed) {
+			continue
 		}
-		newEntry("", "", trimmed)
+		b.add("", "", trimmed)
 		lastWasPlainProse = true
 	}
-	return effects
+	return b.list
 }
 
 // extractAbilityTable parses the 2x2 keyword/action/distance/target table.

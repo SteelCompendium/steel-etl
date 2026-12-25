@@ -149,10 +149,25 @@ hoists above what precedes it in the source**, single-roll features included.
 **List items keep their lines.** A bulleted list inside `effect` (and the featureblock
 `body` / `intro` / `trailing`) is stored one item per line, joined with `\n`; wrapped lines
 join with a space. A marker is `- ` or `* ` at the start of a trimmed source line; numbered
-lists are not recognized. All three data parsers join through `content.JoinProseLine`. Tier
+lists are not recognized. All four data parsers join through `content.JoinProseLine`. Tier
 lists are unaffected. The statblock and featureblock cards draw such text as `<p>` + `<ul>`
 (`renderListText`), in a `<div>` wherever the usual wrapper is a `<p>` or `<span>`
 (`cardTextEl`).
+
+**Plain features and traits** (SC-313, `internal/content/feature_effects.go`) follow the
+same rules over a body that also holds headings, tables and quotes. One entry per block: a
+paragraph (labeled: `name`, or `cost` by `IsCostLabel`; the name is link-stripped), a table,
+a blockquote, or a bullet list (a list directly under a paragraph stays in that entry, and
+indented paragraphs inside a list stay in it). A heading stays as markdown on top of the
+next block's text; before a labeled paragraph or a tier list, or at the end, it is an entry
+of its own. An italic first paragraph and a Trigger label are ordinary entries. Only
+annotation comment lines are left out. An entry takes one tier list, so a second one stands
+alone. A tier list that would have to stand alone without the schema's full
+`{roll, tier1-3}` stays an ordinary list. Code fences, numbered lists, `+` bullets and
+multi-line HTML comments are not recognized in feature bodies (none are in the books);
+`metadata.content` has the original text. JSON/YAML carry the unsplit body
+as `metadata.content`, as abilities do; md-format frontmatter carries the list. A producer
+that sets no list (an empty body, a fixture's coded member) gets the body as one entry.
 
 **Attachment rule.** A tier list — headered (`**Power Roll + N:**`) or not — attaches to
 the entry created by the paragraph immediately before it (a labeled section, a cost
@@ -213,13 +228,17 @@ roll physically nested under `trigger`. A Trigger paragraph that is NOT the sour
 first paragraph would lose its position on the data path (not observed in the corpus
 today — Trigger is always first).
 
-**Four parsers build/render the same model, independently** (SC-311 tracks future
-unification):
+**Five parsers build/render the same model** (SC-311 tracks future unification). The
+statblock, ability and plain-feature data parsers share the attachment rule in
+`internal/content/effects_builder.go`; the other two implement it themselves:
 
 - `internal/content/statblock_parse.go` (`parseOneFeature` → `parseStatblockEffects`,
   the `type: statblock` JSON/YAML `effects[]`) — the data path. SC-309 fold-in: this used
   to drop Effect/Special/enhancement prose entirely once tiers were present; it now
   carries the full ordered body.
+- `internal/content/feature_effects.go` (`featureEffects`, the `type: feature|trait`
+  JSON/YAML `effects[]`): block-based, described above. The site's trait cards render from
+  the page body and do not read it.
 - `internal/content/featureparse.go` (`parseRichFeature`, featureblock/dynamic-terrain):
   builds `RichFeature.Effects` (Go) / `effects` (`ToMap`/schema) as the authoritative
   order, IN ADDITION TO the pre-existing flat `PowerRoll`/`Sections`/`Enhancements`/
@@ -247,7 +266,7 @@ unification):
 - `internal/content/ability.go` (`extractOrderedEffects`, the Heroes book's `type:
   ability` JSON/YAML `effects[]`) / `internal/site/ability_cards.go`
   (`renderAbilityCard`, the `.sc-ability` card): SC-310 mirrors the same attachment
-  rule onto the Heroes ability path, a separate parser pair from the three above
+  rule onto the Heroes ability path, a separate parser pair from those above
   (Heroes abilities are the book's own line-based blockquote format, not a
   statblock/featureblock). Fixed the same bug class as the Wode Hag's "Snackies for
   Sweeties": Divine Dragon's two `Power Roll + Intuition` tier lists (breath, then

@@ -126,8 +126,8 @@ var (
 
 // IsCostLabel reports whether a labeled paragraph's bold label is a cost
 // ("1 Essence", "2+ Malice", "Spend …") and not a section title ("Effect"). It is
-// tested on the link-stripped label. Statblocks, featureblocks, ability effects
-// and the site cards all classify by this rule.
+// tested on the link-stripped label. Statblocks, featureblocks, ability and
+// feature effects and the site cards all classify by this rule.
 func IsCostLabel(label string) bool {
 	return fbCostLabelRe.MatchString(linkDisplay(label))
 }
@@ -139,8 +139,8 @@ func IsListItemLine(line string) bool {
 }
 
 // JoinProseLine appends a trimmed source line to the text read so far: a list
-// item starts a new line, any other (wrapped) line joins with a space. All three
-// effects[] parsers join source lines through this.
+// item starts a new line, any other (wrapped) line joins with a space. The
+// effects[] parsers all join source lines through this.
 func JoinProseLine(text, line string) string {
 	switch {
 	case text == "":

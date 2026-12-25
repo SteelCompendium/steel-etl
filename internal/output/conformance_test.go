@@ -28,8 +28,8 @@ const heroesInputPath = "../../input/heroes/Draw Steel Heroes.md"
 
 // --- Trait body rendering ---
 
-// TestConformance_GrowingFerocity verifies a trait's body renders as a single
-// effect that includes nested sub-table content (the Berserker/Reaver Growing
+// TestConformance_GrowingFerocity verifies a feature's body renders as ordered
+// effects that include nested sub-table content (the Berserker/Reaver Growing
 // Ferocity tables). This is structural coverage for RenderSubtree body assembly,
 // not a legacy-file comparison.
 func TestConformance_GrowingFerocity(t *testing.T) {
@@ -46,23 +46,28 @@ func TestConformance_GrowingFerocity(t *testing.T) {
 		t.Errorf("feature_type = %v, want feature", etl["feature_type"])
 	}
 
-	// Effects: feature body as single effect
+	// Effects: one entry per block of the feature body
 	etlEffects := getEffects(t, etl)
-	if len(etlEffects) < 1 {
-		t.Fatal("expected at least 1 effect")
+	if len(etlEffects) < 2 {
+		t.Fatalf("expected an entry per block, got %d", len(etlEffects))
 	}
 
-	effectText, ok := etlEffects[0]["effect"].(string)
-	if !ok || effectText == "" {
-		t.Error("trait effect should contain body text")
+	var parts []string
+	for _, e := range etlEffects {
+		text, ok := e["effect"].(string)
+		if !ok || text == "" {
+			t.Errorf("every entry should contain body text, got %v", e)
+		}
+		parts = append(parts, text)
 	}
+	effectText := strings.Join(parts, "\n\n")
 
 	// Body should include sub-heading content (Berserker/Reaver tables)
 	if !strings.Contains(effectText, "Berserker") {
-		t.Error("effect should include Berserker Growing Ferocity Table content")
+		t.Error("effects should include Berserker Growing Ferocity Table content")
 	}
 	if !strings.Contains(effectText, "Reaver") {
-		t.Error("effect should include Reaver Growing Ferocity Table content")
+		t.Error("effects should include Reaver Growing Ferocity Table content")
 	}
 
 	assertMetadataField(t, etl, "class", "fury")

@@ -447,49 +447,13 @@ func parseOneFeature(block string) map[string]any {
 // separate return value instead — feature.schema.json's dedicated top-level
 // `trigger` field, not an effects entry (see parseOneFeature). A tier list
 // right after the spec table (nothing eligible before it) becomes its own
-// {roll, tier1..3} entry, unchanged from before. curIdx tracks attachment by
-// INDEX (not pointer) because effects keeps growing via append (SC-308 review
-// round 2, finding L-4: a pointer into a growing slice goes stale across a
-// reallocation).
+// {roll, tier1..3} entry, unchanged from before (effectsBuilder).
 func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string]any, trigger string) {
-	curIdx := -1
+	b := newEffectsBuilder()
 	pendingRoll := diceRoll // a header's text, seen but not yet attached to a list
-	rollKeysSet := map[string]bool{}
 	bareTierIdx := 0
 	bareTiers := [3]string{}
 	bareTiersDone := false
-
-	newEntry := func(name, cost, text string) {
-		e := map[string]any{}
-		if name != "" {
-			e["name"] = name
-		}
-		if cost != "" {
-			e["cost"] = cost
-		}
-		if text != "" {
-			e["effect"] = text
-		}
-		effects = append(effects, e)
-		curIdx = len(effects) - 1
-		rollKeysSet = map[string]bool{}
-	}
-	attach := func(roll string, key, val string) {
-		var target map[string]any
-		if curIdx >= 0 && !rollKeysSet[key] {
-			target = effects[curIdx]
-		} else {
-			target = map[string]any{}
-			effects = append(effects, target)
-			curIdx = len(effects) - 1
-			rollKeysSet = map[string]bool{}
-		}
-		if roll != "" {
-			target["roll"] = roll
-		}
-		target[key] = val
-		rollKeysSet[key] = true
-	}
 
 	lastWasPlainProse := false // true only right after a bare-prose LINE with no
 	// intervening blank line/table/roll/tier/label — lets a word-wrapped prose
@@ -523,7 +487,7 @@ func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string
 			default:
 				continue
 			}
-			attach(pendingRoll, key, strings.TrimSpace(tm[2]))
+			b.attach(pendingRoll, key, strings.TrimSpace(tm[2]))
 			pendingRoll = ""
 			lastWasPlainProse = false
 			continue
@@ -536,7 +500,7 @@ func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string
 			if bareTierIdx == 3 {
 				keys := []string{"tier1", "tier2", "tier3"}
 				for i, v := range bareTiers {
-					attach(diceRoll, keys[i], v)
+					b.attach(diceRoll, keys[i], v)
 					pendingRoll = ""
 				}
 			}
@@ -552,28 +516,25 @@ func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string
 			text := fbCollapse(m[2])
 			if strings.EqualFold(label, "Trigger") {
 				trigger = text
-				curIdx = -1
+				b.detach()
 				lastWasPlainProse = false
 				continue
 			}
 			if fbCostLabelRe.MatchString(label) {
-				newEntry("", label, text)
+				b.add("", label, text)
 			} else {
-				newEntry(label, "", text)
+				b.add(label, "", text)
 			}
 			lastWasPlainProse = false
 			continue
 		}
-		if lastWasPlainProse && curIdx >= 0 {
-			if s, ok := effects[curIdx]["effect"].(string); ok {
-				effects[curIdx]["effect"] = JoinProseLine(s, t)
-				continue
-			}
+		if lastWasPlainProse && b.extend(t) {
+			continue
 		}
-		newEntry("", "", t)
+		b.add("", "", t)
 		lastWasPlainProse = true
 	}
-	return effects, trigger
+	return b.list, trigger
 }
 
 // featureTableRows extracts non-separator markdown table rows (2 cells each).

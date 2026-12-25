@@ -95,23 +95,12 @@ func transformTrait(sccCode string, parsed *content.ParsedContent) map[string]an
 		}
 	}
 
-	// Body becomes the single effect. The Body comes from FullBodySource, which
-	// already excludes any annotated ability child (embedded above as the
-	// structured `ability` field), so no trimming is needed. The Body still
-	// carries the intro text ("You have the following ability.") plus any
-	// unannotated sub-headings (tables, notes), which must be preserved here.
-	bodyForEffect := parsed.Body
-	effects := []map[string]any{}
-	if bodyForEffect != "" {
-		effects = append(effects, map[string]any{
-			"effect": bodyForEffect,
-		})
-	}
-	if len(effects) == 0 {
-		// Schema requires minItems: 1
-		effects = append(effects, map[string]any{
-			"effect": "",
-		})
+	// FeatureParser emits one entry per block of the body, in book order. A
+	// producer that sets no list (an empty body, a fixture's coded member) gets
+	// the body as a single entry; the schema requires minItems: 1.
+	effects, ok := fm["effects"].([]map[string]any)
+	if !ok || len(effects) == 0 {
+		effects = []map[string]any{{"effect": parsed.Body}}
 	}
 	out["effects"] = effects
 
@@ -325,6 +314,11 @@ func buildTraitMetadata(sccCode string, parsed *content.ParsedContent) map[strin
 
 	// action_type for traits is "feature" in legacy format
 	meta["action_type"] = "feature"
+
+	// Raw markdown body, as abilities carry it: effects[] splits it into entries.
+	if parsed.Body != "" {
+		meta["content"] = parsed.Body
+	}
 
 	return meta
 }
