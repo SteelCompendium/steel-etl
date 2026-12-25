@@ -195,15 +195,22 @@ func TestBuildCompanionStatblockPage_FlavorLine(t *testing.T) {
 	}
 }
 
+// flavorTestTable is a feature's 2x2 keyword table.
+const flavorTestTable = "| **Melee** | **Maneuver** |\n|---|---:|\n| **📏 Melee 1** | **🎯 One enemy** |"
+
 // Only a wholly italic paragraph above a feature's keyword table, with nothing
 // before it, is a flavor line. Anything else prints where and as it did before.
 func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
-	const table = "| **Melee** | **Maneuver** |\n|---|---:|\n| **📏 Melee 1** | **🎯 One enemy** |"
+	const table = flavorTestTable
 	for name, tc := range map[string]struct{ body, want string }{
 		"trait without a table": {"*It watches.*",
 			`<p class="sb__feat-body">*It watches.*</p>`},
 		"after an effect": {table + "\n\n**Effect:** Damage.\n\n*It watches.*",
 			`<p class="sb__feat-trailing">*It watches.*</p>`},
+		"between the table and an effect": {table + "\n\n*It watches.*\n\n**Effect:** Damage.",
+			`<p class="sb__feat-trailing">*It watches.*</p>`},
+		"space inside the stars": {"* a *\n\n" + table,
+			`<p class="sb__feat-trailing">* a *</p>`},
 		"after prose above the table": {"It waits.\n\n*It watches.*\n\n" + table,
 			`<p class="sb__feat-trailing">*It watches.*</p>`},
 		"two italic runs": {"*One* and *two*\n\n" + table,
@@ -220,6 +227,31 @@ func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
 		got := renderStatblockFeature(f)
 		if strings.Contains(got, "sc-ability__flavor") || strings.Count(got, tc.want) != 1 {
 			t.Errorf("%s: want %q once and no flavor line:\n%s", name, tc.want, got)
+		}
+	}
+}
+
+// A flavor line may hold bold, and a second italic paragraph above the table
+// does not replace the first.
+func TestParseStatblockIslandFeature_FlavorLineEdges(t *testing.T) {
+	for name, tc := range map[string]struct {
+		body  string
+		wants []string
+	}{
+		"bold inside": {"*a **b** c*\n\n" + flavorTestTable,
+			[]string{`<p class="sc-ability__flavor">a <b>b</b> c</p>`}},
+		"second italic paragraph": {"*One.*\n\n*Two.*\n\n" + flavorTestTable,
+			[]string{`<p class="sc-ability__flavor">One.</p>`, `<p class="sb__feat-trailing">*Two.*</p>`}},
+	} {
+		f, ok := parseStatblockIslandFeature("• **Watcher**\n\n" + tc.body)
+		if !ok {
+			t.Fatalf("%s: not parsed", name)
+		}
+		got := renderStatblockFeature(f)
+		for _, want := range tc.wants {
+			if strings.Count(got, want) != 1 {
+				t.Errorf("%s: want %q once:\n%s", name, want, got)
+			}
 		}
 	}
 }
