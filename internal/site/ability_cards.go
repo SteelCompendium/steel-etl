@@ -83,6 +83,10 @@ func bodyHasStandaloneDescendant(body string, standalone map[string]bool) bool {
 // glyph values are DrawSteelGlyphs codepoints — PLACEHOLDERS until the official
 // action glyphs land (mirror the ACTIONS map in steel-ability-cards.js). Swap
 // them here in one place. The accent COLOR for each key is final, set in CSS.
+//
+// key is the filter group (accent, glyph, Action facet); label is what both the
+// ability page and its preview card print, and may be narrower than the group's
+// own label in actionByKey ("Free Triggered Action", "Free Maneuver").
 type actionMeta struct{ key, label, glyph string }
 
 func actionInfo(actionType, contentType string) actionMeta {
@@ -92,6 +96,8 @@ func actionInfo(actionType, contentType string) actionMeta {
 		return actionMeta{"triggered", "Free Triggered Action", ")"}
 	case strings.Contains(a, "trigger"):
 		return actionMeta{"triggered", "Triggered Action", ")"}
+	case strings.Contains(a, "free") && strings.Contains(a, "maneuver"):
+		return actionMeta{"maneuver", "Free Maneuver", "f"}
 	case strings.Contains(a, "maneuver"):
 		return actionMeta{"maneuver", "Maneuver", "f"}
 	case strings.Contains(a, "move"):

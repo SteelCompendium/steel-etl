@@ -310,6 +310,7 @@ type browseItem struct {
 	Source        string   `json:"source,omitempty"`         // class | ancestry | kit | other
 	Level         int      `json:"level"`
 	Action        string   `json:"action,omitempty"`
+	ActionLabel   string   `json:"action_label,omitempty"` // only when it differs from the Action group's label
 	Cost          string   `json:"cost,omitempty"`
 	Keywords      []string `json:"keywords,omitempty"`
 	// Conditions is the SC-90 facet: the Draw Steel conditions this ability's
@@ -352,7 +353,11 @@ func extractPreviewItem(fm, body, kind, klassFallback string) browseItem {
 	it.Level, _ = strconv.Atoi(it.levelStr)
 
 	if it.Kind == "ability" {
-		it.Action = actionInfo(parseFrontmatterField(fm, "action_type"), "ability").key
+		act := actionInfo(parseFrontmatterField(fm, "action_type"), "ability")
+		it.Action = act.key
+		if act.label != actionByKey[act.key][0] {
+			it.ActionLabel = act.label
+		}
 		it.Cost = strings.TrimSpace(parseFrontmatterField(fm, "cost"))
 		if it.Cost == "" && parseFrontmatterField(fm, "subtype") == "signature" {
 			it.Cost = "Signature"
@@ -431,8 +436,10 @@ func plainInline(s string) string {
 	return mdLinkRe.ReplaceAllString(s, "$1")
 }
 
-// actionByKey maps an action key → {eyebrow label, crest glyph}, mirroring the
-// ACTIONS map in steel-feature-browser.js / actionInfo() here.
+// actionByKey maps an action key (filter group) → {group label, crest glyph},
+// mirroring the ACTIONS map in steel-feature-browser.js. A card prints the
+// group label only when browseItem.ActionLabel is empty; otherwise it prints
+// ActionLabel, which comes from actionInfo() like the ability page's own label.
 var actionByKey = map[string][2]string{
 	"main":      {"Main Action", "l"},
 	"maneuver":  {"Maneuver", "f"},
@@ -509,6 +516,10 @@ func renderAbilityPrev(it browseItem, ctx bool) string {
 	if !ok {
 		meta = actionByKey["main"]
 	}
+	label := meta[0]
+	if it.ActionLabel != "" {
+		label = it.ActionLabel
+	}
 	origin := strings.TrimSpace(html.EscapeString(it.Klass))
 	if it.Subclass != "" {
 		if origin != "" {
@@ -528,7 +539,7 @@ func renderAbilityPrev(it browseItem, ctx bool) string {
 		LeftDeck:     hLine(origin),
 		RightEyebrow: hChip(level),
 		RightPrimary: hMini(html.EscapeString(it.Cost)),
-		RightDeck:    hChip(html.EscapeString(meta[0])),
+		RightDeck:    hChip(html.EscapeString(label)),
 	})
 	// keyword chips, then condition chips (SC-90) — so a card filtered to
 	// "prone" shows on its face why it matched. Mirrors abilityCard() in

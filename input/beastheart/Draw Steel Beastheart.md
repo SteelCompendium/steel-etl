@@ -1531,7 +1531,7 @@ While a creature is [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to yo
 
 Once per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you or your companion can use the following free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
 
-<!-- @type: ability | @id: this-ones-yours | @level: 2 | @action: Triggered Action | @subclass: punisher -->
+<!-- @type: ability | @id: this-ones-yours | @level: 2 | @action: Free Triggered Action | @subclass: punisher -->
 ###### This One's Yours
 
 When someone is pushed into you, you reach out to steady an ally or send a foe careening off in another direction.

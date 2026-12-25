@@ -696,3 +696,42 @@ func TestExtractPreviewItem_TraitCardText(t *testing.T) {
 		}
 	}
 }
+
+// SC-782: the list card and the Search & Filter JSON name the same action type
+// as the ability page. The group key (accent, glyph, Action facet) is unchanged,
+// and action_label is written only when it differs from the group's label.
+func TestExtractPreviewItem_ActionLabel(t *testing.T) {
+	cases := []struct{ actionType, key, label, jsonLabel string }{
+		{"Free [triggered](../../../../rule/combat/triggered-action.md)", "triggered", "Free Triggered Action", "Free Triggered Action"},
+		{"'[Free maneuver](../../../../rule/combat/free-maneuver.md)'", "maneuver", "Free Maneuver", "Free Maneuver"},
+		{"'[Triggered](../../../../rule/combat/triggered-action.md)'", "triggered", "Triggered Action", ""},
+	}
+	for _, c := range cases {
+		fm, body := splitFrontmatter(abilityLeaf("Sample", c.actionType, ""))
+		it := extractPreviewItem(fm, body, "ability", "Censor")
+		if it.Action != c.key {
+			t.Errorf("%s: action=%q want %q", c.actionType, it.Action, c.key)
+		}
+		card := renderPrevCard(it, false)
+		for _, want := range []string{`data-action="` + c.key + `"`, ">" + c.label + "</div>"} {
+			if !strings.Contains(card, want) {
+				t.Errorf("%s: card missing %q\n%s", c.actionType, want, card)
+			}
+		}
+		raw, err := json.Marshal(it)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got map[string]any
+		if err := json.Unmarshal(raw, &got); err != nil {
+			t.Fatal(err)
+		}
+		if got["action"] != c.key {
+			t.Errorf("%s: JSON action=%v want %q", c.actionType, got["action"], c.key)
+		}
+		label, present := got["action_label"]
+		if present != (c.jsonLabel != "") || (present && label != c.jsonLabel) {
+			t.Errorf("%s: JSON action_label=%v (present=%v) want %q", c.actionType, label, present, c.jsonLabel)
+		}
+	}
+}

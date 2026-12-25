@@ -525,3 +525,36 @@ func TestRenderAbilityCard_MinionBridgeEssenceCost(t *testing.T) {
 		}
 	}
 }
+
+// SC-782: every action_type shape the generated pages carry, linked and plain.
+// The label is what the ability page AND its preview card print; the key is the
+// filter group.
+func TestActionInfo_GeneratedActionTypes(t *testing.T) {
+	const turn = "(../../../../rule/combat/turn.md)"
+	const trig = "(../../../../rule/combat/triggered-action.md)"
+	const freeMan = "(../../../../rule/combat/free-maneuver.md)"
+	cases := []struct{ in, key, label, glyph string }{
+		{"Main action", "main", "Main Action", "l"},
+		{"[Main action]" + turn, "main", "Main Action", "l"},
+		{"Maneuver", "maneuver", "Maneuver", "f"},
+		{"[Maneuver]" + turn, "maneuver", "Maneuver", "f"},
+		{"Free maneuver", "maneuver", "Free Maneuver", "f"},
+		{"[Free maneuver]" + freeMan, "maneuver", "Free Maneuver", "f"},
+		{"[Move]" + turn, "move", "Move Action", "o"},
+		{"[No action]" + turn, "none", "No Action", "*"},
+		{"Triggered", "triggered", "Triggered Action", ")"},
+		{"[Triggered]" + trig, "triggered", "Triggered Action", ")"},
+		{"Triggered Action", "triggered", "Triggered Action", ")"},
+		{"[Triggered Action]" + trig, "triggered", "Triggered Action", ")"},
+		{"Free triggered", "triggered", "Free Triggered Action", ")"},
+		{"Free [triggered]" + trig, "triggered", "Free Triggered Action", ")"},
+		{"Free Triggered Action", "triggered", "Free Triggered Action", ")"},
+	}
+	for _, c := range cases {
+		got := actionInfo(c.in, "ability")
+		if got.key != c.key || got.label != c.label || got.glyph != c.glyph {
+			t.Errorf("actionInfo(%q) = %q / %q / %q, want %q / %q / %q",
+				c.in, got.key, got.label, got.glyph, c.key, c.label, c.glyph)
+		}
+	}
+}
