@@ -182,7 +182,7 @@ Its output is a list of candidates: judge each one by the rules below.
 
 ### Link when
 
-- The term refers to a game mechanic (a class, career, ancestry, kit, condition, skill, etc.) and the Heroes book links it in that use. Heroes usage decides: where it mostly leaves a use plain ("damage", "save ends", "maneuver" in prose), leave it plain
+- The term refers to a game mechanic (a class, career, ancestry, kit, condition, skill, etc.) and the Heroes book links it in that use. Heroes usage decides: where it mostly leaves a use plain ("damage", "save ends", "maneuver" in prose), leave it plain. This and the next rule are about Heroes terms; a book's own terms follow that book's term table.
 - Link EVERY instance of a use that links — density filtering is handled by the pipeline at build time
 - Bolded terms that reference game mechanics (e.g., glossary: `**Criminal:** a career choice...` should become `**[Criminal](scc.v1:mcdm.heroes.v1/career/criminal):** a career choice...`)
 - Terms inside nested child sections of their own parent definition (e.g., "Fury" mentioned in a Fury ability description — when extracted, the ability page needs a link back to its class)
