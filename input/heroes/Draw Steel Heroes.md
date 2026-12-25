@@ -6367,7 +6367,9 @@ Each time you finish a [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite), y
 
 **Clear:** You and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the Search or Navigate skills.
 
-**Foggy:** You and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the Hide skill. **Overcast:** You and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the [Endurance](scc.v1:mcdm.heroes.v1/skill.exploration/endurance) skill.
+**Foggy:** You and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the Hide skill.
+
+**Overcast:** You and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the [Endurance](scc.v1:mcdm.heroes.v1/skill.exploration/endurance) skill.
 
 **Precipitation:** When the ground is muddy or snowy, you and your allies gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [tests](scc.v1:mcdm.heroes.v1/rule.test/test) that use the [Track](scc.v1:mcdm.heroes.v1/skill.intrigue/track) skill.
 
@@ -25777,7 +25779,9 @@ For combat-focused heroes, weapons channeling magic and psionic power can easily
 
 **Project Goal:** 450
 
-**1st Level:** Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 psychic damage. Additionally, any damage-dealing weapon ability using the weapon that achieves a tier 3 outcome also leaves the target [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn). **5th Level:** The weapon's extra psychic damage increases to 2. Additionally, whenever a creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon free strike uses a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), you can use a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) after their [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) resolves to make a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon free strike using this weapon against the creature.
+**1st Level:** Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 psychic damage. Additionally, any damage-dealing weapon ability using the weapon that achieves a tier 3 outcome also leaves the target [dazed](scc.v1:mcdm.heroes.v1/condition/dazed) until the end of their next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+
+**5th Level:** The weapon's extra psychic damage increases to 2. Additionally, whenever a creature within [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance) of your [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon free strike uses a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), you can use a [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) after their [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) resolves to make a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon free strike using this weapon against the creature.
 
 **9th Level:** The weapon's extra psychic damage increases to 3. Additionally, you have a double [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on weapon abilities that use the weapon against creatures who have used a psionic ability since the end of your last [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
