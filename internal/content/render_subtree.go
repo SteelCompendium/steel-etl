@@ -25,8 +25,9 @@ import (
 // affecting the toc-generated heading id.
 //
 // The heading also carries facts about the child that its body may not show, for
-// the site's nested cards: data-cost (the "(N Point)" suffix stripped from the
-// heading text), data-subclass (@subclass) and data-action-type (@action).
+// the site's nested cards: data-cost (@cost, else the "(N Point)" suffix stripped
+// from the heading text), data-subclass (@subclass), data-action-type (@action)
+// and data-subtype (@subtype).
 //
 // An unclassified inline statblock (a `@type: statblock | @classify: false`
 // descendant — has no SCC code, so never appears in sccBySection) instead gets a
@@ -65,10 +66,10 @@ func renderSubtree(section *parser.Section, rootLevel int, sccBySection map[*par
 			// the v2 embed_cards post-pass upgrades the marked region to a .sb-wrap card.
 			attrs = append(attrs, `data-sb-inline="true"`)
 		}
-		// Preserve the point cost CleanHeading strips (ancestry purchased traits:
-		// "(1 Point)") so embedded card renders (ancestry/Read pages) can show it;
-		// the standalone leaf reads it from frontmatter instead.
-		if cost := extractCostSuffix(child.Heading); cost != "" {
+		// The cost (@cost, or the heading parenthetical CleanHeading strips, as on
+		// ancestry purchased traits: "(1 Point)") for embedded card renders; the
+		// standalone leaf reads it from frontmatter instead.
+		if cost := sectionCost(child); cost != "" {
 			attrs = append(attrs, `data-cost="`+cost+`"`)
 		}
 		if sub := strings.TrimSpace(child.Annotation["subclass"]); sub != "" {
@@ -78,6 +79,11 @@ func renderSubtree(section *parser.Section, rootLevel int, sccBySection map[*par
 		// action type; it also wins over a table, as on the ability's own page.
 		if act := strings.TrimSpace(child.Annotation["action"]); act != "" {
 			attrs = append(attrs, `data-action-type="`+act+`"`)
+		}
+		// The subtype is in no body text; "signature" is the cost badge of an
+		// ability that has no cost.
+		if st := strings.TrimSpace(child.Annotation["subtype"]); st != "" {
+			attrs = append(attrs, `data-subtype="`+st+`"`)
 		}
 		if len(attrs) > 0 {
 			heading += ` {` + strings.Join(attrs, " ") + `}`

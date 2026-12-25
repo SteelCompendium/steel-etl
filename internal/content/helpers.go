@@ -83,6 +83,17 @@ func extractCostSuffix(s string) string {
 	return ""
 }
 
+// sectionCost returns a section's cost: the @cost annotation, else the cost in
+// its heading's trailing parenthetical ("" when it has neither). The ability and
+// feature parsers and RenderSubtree's data-cost all use it, so a nested card
+// shows the cost that the section's own page shows.
+func sectionCost(s *parser.Section) string {
+	if v := s.Annotation["cost"]; v != "" {
+		return v
+	}
+	return extractCostSuffix(s.Heading)
+}
+
 // SplitCostSuffix splits a heading into its bare name and the cost in its
 // trailing parenthetical ("" when the heading has none).
 func SplitCostSuffix(s string) (name, cost string) {

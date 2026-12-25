@@ -118,9 +118,9 @@ func dropForeignSCCTail(html, ownSCC string) string {
 //
 // SC-174: the attr list may carry FURTHER attributes after the code
 // (`{data-scc="…" data-subclass="earth"}` — RenderSubtree stamps data-subclass /
-// data-cost / data-action-type on annotated headings), so the pattern tolerates
-// anything up to the closing brace. The original required `}` IMMEDIATELY after
-// the code, which silently skipped every such heading: the item was never carded
+// data-cost / data-action-type / data-subtype on annotated headings), so the
+// pattern tolerates anything up to the closing brace. The original required `}`
+// IMMEDIATELY after the code, which silently skipped every such heading: the item was never carded
 // and its inlined markdown rendered as raw prose (60 headings across
 // Beastheart/Summoner/Fury, plus the Elementalist 8th-level subtree once SC-180
 // put it on the descend path).

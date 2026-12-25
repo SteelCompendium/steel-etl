@@ -9,11 +9,11 @@ package site
 //
 // The page body is a book-faithful subtree render (RenderSubtree), so the trait's
 // children arrive as a flat run of markdown headings (H2..H6) carrying
-// `{data-scc="…"}` attrs (plus data-cost / data-subclass / data-action-type where
-// the child has them): a `feature.ability.*` scc marks a nested ability, any
-// other (or none) marks a nested sub-trait. We rebuild that heading tree by level
-// and render each node — abilities via renderAbilityCard (reused, `ops`-free),
-// sub-traits via renderTraitNode (recursive). Styled by
+// `{data-scc="…"}` attrs (plus data-cost / data-subclass / data-action-type /
+// data-subtype where the child has them): a `feature.ability.*` scc marks a
+// nested ability, any other (or none) marks a nested sub-trait. We rebuild that
+// heading tree by level and render each node — abilities via renderAbilityCard
+// (reused, `ops`-free), sub-traits via renderTraitNode (recursive). Styled by
 // docs/stylesheets/steel-traits.css. SITE-ONLY, like ability_cards.go.
 
 import (
@@ -32,6 +32,7 @@ var (
 	traitCostRe     = regexp.MustCompile(`data-cost="([^"]+)"`)
 	traitSubclassRe = regexp.MustCompile(`data-subclass="([^"]+)"`)
 	traitActionRe   = regexp.MustCompile(`data-action-type="([^"]+)"`)
+	traitSubtypeRe  = regexp.MustCompile(`data-subtype="([^"]+)"`)
 	// a **Benefit:** / **Drawback:** lead-labeled paragraph → titled segment
 	segLabelRe = regexp.MustCompile(`(?is)^\*\*\s*(benefit|drawback)s?\s*:?\s*\*\*\s*(.+)$`)
 	// a markdown table's header-separator row: only | : - and spaces
@@ -66,6 +67,7 @@ type traitNode struct {
 	scc        string
 	subclass   string
 	actionType string // the @action annotation (else "": read the spec table)
+	subtype    string // the @subtype annotation, e.g. "signature" (else "")
 	isAbility  bool
 	content    string
 	children   []*traitNode
@@ -228,7 +230,6 @@ func wrapTraitSection(cls, attrs, crest, noun, origin, name, level, cost, bodyHT
 func renderTraitBody(intro string, children []*traitNode, prefix string) (body string, leadProse bool) {
 	var b strings.Builder
 	first := true
-	signatureHint := strings.Contains(strings.ToLower(intro), "signature")
 
 	blocks := paraSplitRe.Split(intro, -1)
 	for i := 0; i < len(blocks); i++ {
@@ -292,7 +293,7 @@ func renderTraitBody(intro string, children []*traitNode, prefix string) (body s
 				// A nested ability is rendered from synthesized frontmatter (it has no
 				// class/subclass of its own), so pass the provenance explicitly: the
 				// parent's source prefix + the ability's own subclass (data-subclass).
-				b.WriteString(renderAbilityCard(synthAbilityFM(c, signatureHint), c.content, subclassOrigin(prefix, c.subclass)))
+				b.WriteString(renderAbilityCard(synthAbilityFM(c), c.content, subclassOrigin(prefix, c.subclass)))
 			} else {
 				b.WriteString(renderTraitNode(c, prefix))
 			}
@@ -542,15 +543,14 @@ func renderTraitSegment(tp string) string {
 }
 
 // synthAbilityFM builds minimal frontmatter for a nested ability parsed from a
-// heading (renderAbilityCard reads name/type/cost/level/action type here; power
-// roll comes from the body, as does the action type of a node with no
-// data-action-type stamp). The node's resource cost (RenderSubtree stamps it as
-// data-cost, e.g. "5 Focus") and level (the level-N segment of its scc, mirroring
+// heading (renderAbilityCard reads name/type/cost/level/action type/subtype here;
+// power roll comes from the body, as does the action type of a node with no
+// data-action-type stamp). The node's cost (RenderSubtree stamps it as data-cost,
+// e.g. "5 Focus"), subtype (data-subtype; "signature" is the cost badge of a node
+// with no cost) and level (the level-N segment of its scc, mirroring
 // renderTraitNode) are carried through so the nested card surfaces the same
-// right-rail slots its standalone page does — without them those slots rendered
-// blank. A "signature ability" lead-in upgrades it to a Signature cost badge when
-// the node carries no explicit cost.
-func synthAbilityFM(n *traitNode, signature bool) string {
+// right-rail slots its standalone page does.
+func synthAbilityFM(n *traitNode) string {
 	fm := "name: " + n.name + "\ntype: ability"
 	if cost := strings.TrimSpace(n.cost); cost != "" {
 		fm += "\ncost: " + cost
@@ -561,8 +561,8 @@ func synthAbilityFM(n *traitNode, signature bool) string {
 	if m := sccLevelRe.FindStringSubmatch(n.scc); m != nil {
 		fm += "\nlevel: " + m[1]
 	}
-	if signature {
-		fm += "\nsubtype: signature"
+	if n.subtype != "" {
+		fm += "\nsubtype: " + n.subtype
 	}
 	return fm
 }
@@ -632,6 +632,7 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 		scc := ""
 		sub := ""
 		act := ""
+		subtype := ""
 		if loc[6] >= 0 {
 			attrs := body[loc[6]:loc[7]]
 			if m := traitSCCRe.FindStringSubmatch(attrs); m != nil {
@@ -648,6 +649,9 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 			if m := traitActionRe.FindStringSubmatch(attrs); m != nil {
 				act = m[1]
 			}
+			if m := traitSubtypeRe.FindStringSubmatch(attrs); m != nil {
+				subtype = m[1]
+			}
 		}
 		contentStart := loc[1]
 		contentEnd := len(body)
@@ -661,6 +665,7 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 			scc:        scc,
 			subclass:   sub,
 			actionType: act,
+			subtype:    subtype,
 			isAbility:  strings.Contains(scc, "feature.ability."),
 			content:    strings.TrimSpace(body[contentStart:contentEnd]),
 		})

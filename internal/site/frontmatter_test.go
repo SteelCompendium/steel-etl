@@ -59,7 +59,7 @@ func TestScalarValue_TextAfterClosingQuoteIsKept(t *testing.T) {
 		if got := scalarValue(raw); got != raw {
 			t.Errorf("scalarValue(%q) = %q, want it unchanged", raw, got)
 		}
-		card := renderAbilityCard(synthAbilityFM(&traitNode{name: raw}, false), "Text.", "")
+		card := renderAbilityCard(synthAbilityFM(&traitNode{name: raw}), "Text.", "")
 		if want := ">" + html.EscapeString(raw) + "</h3>"; !strings.Contains(card, want) {
 			t.Errorf("card for heading %q lost part of the name, want %q in:\n%s", raw, want, card)
 		}

@@ -156,6 +156,47 @@ func TestRenderSubtree_StampsActionTypeOnChildHeadings(t *testing.T) {
 	}
 }
 
+// data-cost follows the rule of the ability's own page: @cost, else the heading's
+// trailing parenthetical. In the Beastheart book only @cost carries the cost.
+func TestRenderSubtree_StampsCostOnChildHeadings(t *testing.T) {
+	cases := []struct {
+		name, heading, cost, want string
+	}{
+		{"@cost alone", "Rain of Fire", "5 Ferocity", `## Rain of Fire {data-cost="5 Ferocity"}`},
+		{"@cost over the heading text", "Gouge (3 Ferocity)", "5 Ferocity", `## Gouge {data-cost="5 Ferocity"}`},
+		{"heading text alone", "Barbed Tail (1 Point)", "", `## Barbed Tail {data-cost="1 Point"}`},
+		{"neither", "Feral Strike", "", "## Feral Strike"},
+	}
+	for _, c := range cases {
+		container := &parser.Section{
+			Heading:      "Abilities",
+			HeadingLevel: 4,
+			Children: []*parser.Section{{Heading: c.heading, HeadingLevel: 5,
+				Annotation: map[string]string{"type": "ability", "cost": c.cost}}},
+		}
+		if got := RenderSubtree(container, nil); got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
+	}
+}
+
+func TestRenderSubtree_StampsSubtypeOnChildHeadings(t *testing.T) {
+	container := &parser.Section{
+		Heading:      "Abilities",
+		HeadingLevel: 4,
+		Children: []*parser.Section{
+			{Heading: "Shadowmeld", HeadingLevel: 5,
+				Annotation: map[string]string{"type": "ability", "subtype": "signature"}},
+			{Heading: "Plain Child", HeadingLevel: 5,
+				Annotation: map[string]string{"type": "ability"}},
+		},
+	}
+	want := "## Shadowmeld {data-subtype=\"signature\"}\n\n## Plain Child"
+	if got := RenderSubtree(container, nil); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestRenderSubtree_DemotesOverflowHeadings(t *testing.T) {
 	// Retainer statblocks carry H8 "Level N … Advancement Ability" sub-labels,
 	// which are NOT collected as sections and would otherwise leak as literal

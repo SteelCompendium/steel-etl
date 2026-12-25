@@ -50,7 +50,8 @@ func TestPageBody_SubheadingsCarryDataSCC(t *testing.T) {
 	if !strings.Contains(body, `Gouge {data-scc="`) {
 		t.Errorf("Gouge heading missing data-scc marker:\n%s", body)
 	}
-	if !strings.Contains(body, `/gouge"}`) {
+	// other attributes (Gouge's @cost → data-cost) may follow the code
+	if !strings.Contains(body, `/gouge"`) {
 		t.Errorf("Gouge data-scc value should end in /gouge:\n%s", body)
 	}
 }

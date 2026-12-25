@@ -138,7 +138,7 @@ func renderProjectNodes(nodes []*traitNode) string {
 		}
 		fmt.Fprintf(&out, "<h%d id=\"%s\"%s>%s</h%d>\n", level, content.Slugify(n.name), attrs, traitInline(n.name), level)
 		if n.isAbility {
-			out.WriteString(renderAbilityCard(synthAbilityFM(n, false), n.content, ""))
+			out.WriteString(renderAbilityCard(synthAbilityFM(n), n.content, ""))
 		} else {
 			out.WriteString(projectProse(n.content))
 			out.WriteString(renderProjectNodes(n.children))
@@ -217,7 +217,7 @@ func projectGrant(n *traitNode) string {
 	if n.scc != "" {
 		anchor += ` data-scc="` + html.EscapeString(n.scc) + `"`
 	}
-	return `<div class="pj__grant"` + anchor + `><div class="pj__grant-cap">Grants ability</div>` + renderAbilityCard(synthAbilityFM(n, false), n.content, "") + "</div>\n"
+	return `<div class="pj__grant"` + anchor + `><div class="pj__grant-cap">Grants ability</div>` + renderAbilityCard(synthAbilityFM(n), n.content, "") + "</div>\n"
 }
 
 func renderProjectGrantBody(body string) string {

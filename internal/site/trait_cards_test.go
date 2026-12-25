@@ -3,6 +3,9 @@ package site
 import (
 	"strings"
 	"testing"
+
+	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/parser"
 )
 
 // A plain feature (type: feature) shares the recessed .sc-trait visual with real
@@ -103,6 +106,44 @@ func TestRenderTraitCard_NestedAbilityShowsCostAndLevel(t *testing.T) {
 	}
 	if !strings.Contains(got, `sc-head__right-eyebrow sc-head__slot--chip">Level 2</div>`) {
 		t.Errorf("nested ability should surface its \"Level 2\" chip:\n%s", got)
+	}
+}
+
+// A nested ability's cost badge is its own page's: its cost, else "Signature" for
+// the signature subtype. Both reach the card on the heading that RenderSubtree
+// writes; the words of the text above it decide nothing.
+func TestRenderTraitCard_NestedAbilityCostBadge(t *testing.T) {
+	const plain = "You have the following ability."
+	cases := []struct {
+		name, intro, cost, subtype, want string
+	}{
+		{"annotated cost", plain, "5 Ferocity", "", "5 Ferocity"},
+		{"signature subtype", plain, "", "signature", "Signature"},
+		{"cost wins over signature", plain, "5 Ferocity", "signature", "5 Ferocity"},
+		{"neither", plain, "", "", ""},
+		{"only the text above says signature", "You have the following signature ability.", "", "", ""},
+	}
+	for _, c := range cases {
+		child := &parser.Section{Heading: "Shadowmeld", HeadingLevel: 5,
+			Annotation: map[string]string{"type": "ability", "cost": c.cost, "subtype": c.subtype},
+			BodySource: "> **Effect:** You flatten yourself into a shadow."}
+		body := content.RenderSubtree(&parser.Section{
+			Heading: "Shadowmeld", HeadingLevel: 4, BodySource: c.intro, Children: []*parser.Section{child},
+		}, map[*parser.Section]string{child: "mcdm.heroes.v1/feature.ability.polder/shadowmeld"})
+
+		got := renderTraitCard("name: Shadowmeld\ntype: trait", "\n"+body+"\n")
+
+		_, card, ok := strings.Cut(got, `<article class="sc-ability`)
+		if !ok {
+			t.Fatalf("%s: no nested ability card:\n%s", c.name, got)
+		}
+		badge := ""
+		if _, rest, found := strings.Cut(card, `sc-head__right-primary sc-head__slot--mini">`); found {
+			badge, _, _ = strings.Cut(rest, "<")
+		}
+		if badge != c.want {
+			t.Errorf("%s: badge %q, want %q in:\n%s", c.name, badge, c.want, got)
+		}
 	}
 }
 
@@ -337,13 +378,13 @@ func TestRenderTraitCard_ProseOnly(t *testing.T) {
 }
 
 // A trait that grants a signature ability → lead-in + a nested .sc-ability inside
-// a single nest rail, with the Signature cost badge propagated from the lead-in.
+// a single nest rail, with the Signature cost badge from the data-subtype stamp.
 func TestRenderTraitCard_GrantsAbility(t *testing.T) {
 	fm := "ancestry: dragon-knight\nname: Dragon Breath\ntype: trait\nlevel: \"1\""
 	body := `
 You have the following signature ability.
 
-## Dragon Breath {data-scc="mcdm.heroes.v1/feature.ability.dragon-knight/dragon-breath"}
+## Dragon Breath {data-scc="mcdm.heroes.v1/feature.ability.dragon-knight/dragon-breath" data-subtype="signature"}
 
 *A furious exhalation of energy washes over your foes.*
 
@@ -366,7 +407,7 @@ You have the following signature ability.
 		`<p class="sc-trait__leadin"><span class="sc-trait__dia"></span>You have the following signature ability.</p>`,
 		`<div class="sc-trait__nest">`,
 		`<article class="sc-ability sc-fil" data-action="main">`,      // nested ability plate
-		`sc-head__right-primary sc-head__slot--mini">Signature</div>`, // signature hint propagated
+		`sc-head__right-primary sc-head__slot--mini">Signature</div>`, // from data-subtype
 		`<span class="chars">Might or Presence</span>`,
 	}
 	for _, w := range wants {

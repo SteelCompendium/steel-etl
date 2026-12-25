@@ -130,10 +130,8 @@ func (p *FeatureParser) Parse(ctx *context.ContextStack, section *parser.Section
 
 	// Capture a cost embedded in the heading's trailing parenthetical — ancestry
 	// purchased traits encode their ancestry-point cost there (e.g. "Barbed Tail
-	// (1 Point)"). An explicit @cost annotation wins, mirroring ability.go.
-	if v, ok := section.Annotation["cost"]; ok && v != "" {
-		fm["cost"] = v
-	} else if cost := extractCostSuffix(section.Heading); cost != "" {
+	// (1 Point)"). An explicit @cost annotation wins.
+	if cost := sectionCost(section); cost != "" {
 		fm["cost"] = cost
 	}
 
