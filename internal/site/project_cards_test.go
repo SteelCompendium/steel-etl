@@ -220,7 +220,7 @@ func buildIndexPages(t *testing.T, files map[string]string) string {
 		}
 	}
 	result, err := Build(&Config{SourceDir: src, DocsDir: docs, Sections: []SectionConfig{
-		{Name: "Browse", Include: []string{"project/", "rule/"}},
+		{Name: "Browse", Include: []string{"project/", "rule/", "treasure/"}},
 	}})
 	if err != nil {
 		t.Fatal(err)

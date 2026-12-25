@@ -803,6 +803,9 @@ func statsCells(cells []statCell) string {
 	return sb.String()
 }
 
+// tagsBlock renders short values as plain-text tags. A value can be a
+// cross-reference link in the book source (a treasure keyword), so markdown is
+// stripped first (SC-781).
 func tagsBlock(tags []string) string {
 	if len(tags) == 0 {
 		return ""
@@ -810,7 +813,7 @@ func tagsBlock(tags []string) string {
 	var sb strings.Builder
 	sb.WriteString("  <div class=\"sc-card__tags\">")
 	for _, t := range tags {
-		sb.WriteString("<span class=\"sc-tag\">" + html.EscapeString(t) + "</span>")
+		sb.WriteString("<span class=\"sc-tag\">" + html.EscapeString(stripMD(t)) + "</span>")
 	}
 	sb.WriteString("</div>\n")
 	return sb.String()

@@ -186,6 +186,28 @@ func TestTreasureCardPrerequisiteAndSource(t *testing.T) {
 	}
 }
 
+// SC-781: a keyword that is a cross-reference link shows as its text on the index card.
+func TestTreasureIndexCardLinkedKeywordTag(t *testing.T) {
+	docs := buildIndexPages(t, map[string]string{
+		"treasure/leveled/implement/abjurers-bastion.md": "---\nname: Abjurer's Bastion\ntype: treasure\n" +
+			"keywords:\n    - '[Implement](../../../rule/treasure/implement.md)'\n    - Magic\n---\n\nA ring.\n",
+	})
+	index := readFile(filepath.Join(docs, "Browse/treasure/leveled/implement/index.md"))
+	want := `<div class="sc-card__tags"><span class="sc-tag">Implement</span><span class="sc-tag">Magic</span></div>`
+	if !strings.Contains(index, want) || strings.Contains(index, "](") {
+		t.Errorf("want %s and no raw link in:\n%s", want, index)
+	}
+}
+
+func TestTagsBlockPlainTags(t *testing.T) {
+	got := tagsBlock([]string{"Magic", "Sword & Board", "Devil's"})
+	want := "  <div class=\"sc-card__tags\"><span class=\"sc-tag\">Magic</span>" +
+		"<span class=\"sc-tag\">Sword &amp; Board</span><span class=\"sc-tag\">Devil&#39;s</span></div>\n"
+	if got != want {
+		t.Errorf("tagsBlock = %q, want %q", got, want)
+	}
+}
+
 // kitCard shows raw equipment text, the per-echelon stamina label, and all four
 // offense stats (melee/ranged damage + melee/ranged distance).
 func TestKitCardStatsAndEquipment(t *testing.T) {
