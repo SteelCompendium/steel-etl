@@ -406,6 +406,54 @@ func TestRichInline_LinksAndBold(t *testing.T) {
 	}
 }
 
+// Trait cards share the italic pattern, so both inline renderers are held to it
+// (SC-783).
+func TestRichInline_Italics(t *testing.T) {
+	cases := []struct{ name, in, want string }{
+		{"book title", "(see *Draw Steel: Monsters*)", "(see <em>Draw Steel: Monsters</em>)"},
+		{"one character", "an *x* mark", "an <em>x</em> mark"},
+		{"beside bold", "**2 Malice** in *Monsters*", "<b>2 Malice</b> in <em>Monsters</em>"},
+		{"around bold", "***Monsters***", "<em><b>Monsters</b></em>"},
+		{"around a link", "*the [edge](edge.md) rules*", `<em>the <a href="../edge/">edge</a> rules</em>`},
+		{"inside a link", "[*Monsters*](m.md)", `<a href="../m/"><em>Monsters</em></a>`},
+		{"lone", "a 5* rating", "a 5* rating"},
+		{"spaced", "2 * 3 * 4", "2 * 3 * 4"},
+		{"space inside opening", "a * b* c", "a * b* c"},
+		{"space inside closing", "a *b * c", "a *b * c"},
+	}
+	for _, c := range cases {
+		if got := richInline(c.in); got != c.want {
+			t.Errorf("%s: richInline(%q) = %q, want %q", c.name, c.in, got, c.want)
+		}
+		if got := traitInline(c.in); got != c.want {
+			t.Errorf("%s: traitInline(%q) = %q, want %q", c.name, c.in, got, c.want)
+		}
+	}
+}
+
+func TestRenderAbilityCard_ItalicBookTitle(t *testing.T) {
+	fm := "action_type: Main action\nname: Muse of Fire\ntype: ability"
+	body := `
+**Power Roll + Reason:**
+
+- **≤11:** 7 fire damage; the Director loses 2 Malice (see *Draw Steel: Monsters*)
+- **12-16:** 10 fire damage
+- **17+:** 13 fire damage
+
+**Effect:** This ability gains an edge against a target with a soul (see *Draw Steel: Monsters*).
+`
+	got := renderAbilityCard(fm, body, "")
+	wants := []string{
+		`<span class="res">7 fire damage; the Director loses 2 Malice (see <em>Draw Steel: Monsters</em>)</span>`,
+		`<p>This ability gains an edge against a target with a soul (see <em>Draw Steel: Monsters</em>).</p>`,
+	}
+	for _, w := range wants {
+		if !strings.Contains(got, w) {
+			t.Errorf("card missing %q\n--- got ---\n%s", w, got)
+		}
+	}
+}
+
 func TestRenderAbilityCard_MultiParagraphEffectOneContainer(t *testing.T) {
 	fm := "action_type: Maneuver\nname: Judgment\ntype: ability"
 	body := `

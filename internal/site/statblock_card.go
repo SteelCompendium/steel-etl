@@ -20,7 +20,8 @@ package site
 // JS renderer's esc()/rich() exactly — sbEsc escapes only & < > " (NOT ', which
 // html.EscapeString would) and emits the sb-term anchor class. Like richInline,
 // richSb resolves the link target through cardHref; the model carries raw `.md`
-// targets. Equality with the captured golden depends on the esc()/class divergence.
+// targets. Unlike richInline it renders no *italics*. Equality with the captured
+// golden depends on the esc()/class divergence.
 
 import (
 	"fmt"
@@ -66,7 +67,8 @@ func sbEsc(s string) string {
 // longer pre-resolves them), so — like richInline (ability_cards.go) — we resolve
 // the target to its served directory-URL via cardHref here, at the single render
 // point. sbEsc (not html.EscapeString) and the sb-term class are the deliberate
-// JS-port divergences locked by the golden test; do NOT unify with richInline.
+// JS-port divergences locked by the golden test, and single-asterisk italics
+// stay as written (richInline renders them); do NOT unify with richInline.
 func richSb(s string) string {
 	s = sbEsc(s)
 	s = sbRichLinkRe.ReplaceAllStringFunc(s, func(m string) string {

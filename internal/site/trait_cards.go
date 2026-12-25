@@ -32,8 +32,6 @@ var (
 	traitSubclassRe = regexp.MustCompile(`data-subclass="([^"]+)"`)
 	// a **Benefit:** / **Drawback:** lead-labeled paragraph → titled segment
 	segLabelRe = regexp.MustCompile(`(?is)^\*\*\s*(benefit|drawback)s?\s*:?\s*\*\*\s*(.+)$`)
-	// single-* italic, run AFTER bold has consumed every **…** pair
-	traitItalicRe = regexp.MustCompile(`\*([^*\n]+)\*`)
 	// a markdown table's header-separator row: only | : - and spaces
 	tableSepRe = regexp.MustCompile(`^[|:\- ]+$`)
 	// a <br> escaped by html.EscapeString — the one inline HTML tag body prose
@@ -42,13 +40,13 @@ var (
 )
 
 // traitInline renders the inline markdown trait prose carries — **bold**,
-// *italic*, and [text](url) links — mirroring the JS rich() contract (the
-// ability card's richInline deliberately omits italics, so traits get their own).
+// *italic*, and [text](url) links — mirroring the JS rich() contract. It is the
+// ability card's richInline plus one thing: an escaped <br> becomes a real one.
 func traitInline(s string) string {
 	s = html.EscapeString(s)
 	s = escapedBrRe.ReplaceAllString(s, "<br>")
 	s = mdBoldRe.ReplaceAllString(s, "<b>$1</b>")
-	s = traitItalicRe.ReplaceAllString(s, "<em>$1</em>")
+	s = mdItalicRe.ReplaceAllString(s, "<em>$1</em>")
 	s = mdLinkRe.ReplaceAllStringFunc(s, func(m string) string {
 		sub := mdLinkRe.FindStringSubmatch(m)
 		return fmt.Sprintf(`<a href="%s">%s</a>`, cardHref(sub[2]), sub[1])

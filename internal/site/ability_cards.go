@@ -129,10 +129,13 @@ var (
 	// r3, I-1). In practice the SITE parser reads already-link-swept md-linked
 	// pages (relative-path links, no colon) so this rarely fires here, but the
 	// class stays consistent with the content-package copy.
-	labelRe     = regexp.MustCompile(`(?s)^\*\*((?:\[[^\]]*\]\([^)]*\)|[^*:])+?):\*\*\s*(.+)$`)
-	tierLineRe  = regexp.MustCompile(`^\s*[-*]?\s*\*\*([^*]+?):\*\*\s*(.+?)\s*$`)
-	mdLinkRe    = regexp.MustCompile(`\[([^\]]*)\]\(([^)]*)\)`)
-	mdBoldRe    = regexp.MustCompile(`\*\*([^*]+)\*\*`)
+	labelRe    = regexp.MustCompile(`(?s)^\*\*((?:\[[^\]]*\]\([^)]*\)|[^*:])+?):\*\*\s*(.+)$`)
+	tierLineRe = regexp.MustCompile(`^\s*[-*]?\s*\*\*([^*]+?):\*\*\s*(.+?)\s*$`)
+	mdLinkRe   = regexp.MustCompile(`\[([^\]]*)\]\(([^)]*)\)`)
+	mdBoldRe   = regexp.MustCompile(`\*\*([^*]+)\*\*`)
+	// single-* italic, run AFTER bold has consumed every **…** pair. The text
+	// must touch both asterisks, so a lone or spaced one ("2 * 3 * 4") stays.
+	mdItalicRe  = regexp.MustCompile(`\*([^*\s](?:[^*\n]*[^*\s])?)\*`)
 	railEmojiRe = regexp.MustCompile(`[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}]\s*`)
 	paraSplitRe = regexp.MustCompile(`\n[ \t]*\n`)
 	costNumRe   = regexp.MustCompile(`^(\d+)\s+(.*)$`)
@@ -670,12 +673,13 @@ func railValue(s string) string {
 }
 
 // richInline escapes text for HTML and renders the small bit of inline markdown
-// rules text carries: **bold** → <b>, and [text](url) → a real <a> link. The
-// card is raw HTML MkDocs never post-processes, so we resolve the link target
-// ourselves (cardHref) instead of leaving a dead ".md" href.
+// rules text carries: **bold** → <b>, *italic* → <em>, and [text](url) → a real
+// <a> link. The card is raw HTML MkDocs never post-processes, so we resolve the
+// link target ourselves (cardHref) instead of leaving a dead ".md" href.
 func richInline(s string) string {
 	s = html.EscapeString(s)
 	s = mdBoldRe.ReplaceAllString(s, "<b>$1</b>")
+	s = mdItalicRe.ReplaceAllString(s, "<em>$1</em>")
 	s = mdLinkRe.ReplaceAllStringFunc(s, func(m string) string {
 		sub := mdLinkRe.FindStringSubmatch(m)
 		return fmt.Sprintf(`<a href="%s">%s</a>`, cardHref(sub[2]), sub[1])
