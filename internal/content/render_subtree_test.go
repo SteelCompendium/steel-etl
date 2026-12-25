@@ -127,6 +127,35 @@ func TestRenderSubtree_StampsSubclassOnChildHeadings(t *testing.T) {
 	}
 }
 
+func TestRenderSubtree_StampsActionTypeOnChildHeadings(t *testing.T) {
+	// This One's Yours has no spec table, so its @action annotation is the only
+	// place a container page can learn the action from.
+	container := &parser.Section{
+		Heading:      "This One's Yours",
+		HeadingLevel: 4,
+		Annotation:   map[string]string{"type": "feature"},
+		BodySource:   "You can use the following ability.",
+		Children: []*parser.Section{
+			{Heading: "Annotated", HeadingLevel: 5,
+				Annotation: map[string]string{"type": "ability", "action": "Free Triggered Action"},
+				BodySource: "> **Effect:** You end it."},
+			{Heading: "Plain Child", HeadingLevel: 5,
+				Annotation: map[string]string{"type": "ability"},
+				BodySource: "> **Effect:** No action annotation."},
+		},
+	}
+	got := RenderSubtree(container, nil)
+
+	if !strings.Contains(got, `# Annotated {data-action-type="Free Triggered Action"}`) {
+		t.Errorf("child with @action should stamp data-action-type:\n%s", got)
+	}
+	for _, line := range strings.Split(got, "\n") {
+		if strings.Contains(line, "Plain Child") && strings.Contains(line, "data-action-type") {
+			t.Errorf("child without @action must not get data-action-type:\n%s", line)
+		}
+	}
+}
+
 func TestRenderSubtree_DemotesOverflowHeadings(t *testing.T) {
 	// Retainer statblocks carry H8 "Level N … Advancement Ability" sub-labels,
 	// which are NOT collected as sections and would otherwise leak as literal

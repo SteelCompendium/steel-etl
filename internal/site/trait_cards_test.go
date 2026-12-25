@@ -106,6 +106,41 @@ func TestRenderTraitCard_NestedAbilityShowsCostAndLevel(t *testing.T) {
 	}
 }
 
+// A nested ability's action comes from the data-action-type stamp (the source's
+// @action) when there is one, as on its own page, and from its spec table when
+// there is not. Both the nested card and the parent's grant phrase follow it.
+func TestRenderTraitCard_NestedAbilityActionType(t *testing.T) {
+	fm := "name: This One's Yours\ntype: feature\nclass: beastheart\nscc: mcdm.beastheart.v1/feature.beastheart.level-2/this-ones-yours"
+	const stamp = ` data-action-type="Free Triggered Action"`
+	table := func(action string) string {
+		return "| **Magic** | **" + action + "** |\n|---|---:|\n| **📏 Self** | **🎯 Self** |\n\n"
+	}
+	cases := []struct {
+		name, attr, table, label, key, grant string
+	}{
+		{"stamp, no table", stamp, "", "Free Triggered Action", "triggered", "free triggered action"},
+		{"stamp wins over table", stamp, table("Main action"), "Free Triggered Action", "triggered", "free triggered action"},
+		{"table only", "", table("Maneuver"), "Maneuver", "maneuver", "maneuver"},
+	}
+	for _, c := range cases {
+		body := "\nYou can use the following ability.\n\n" +
+			"## This One's Yours {data-scc=\"mcdm.beastheart.v1/feature.ability.beastheart.level-2/this-ones-yours\"" + c.attr + "}\n\n" +
+			c.table +
+			"**Effect:** You end the forced movement.\n"
+		got := renderTraitCard(fm, body)
+
+		for _, want := range []string{
+			`sc-head__right-deck sc-head__slot--chip">` + c.label + `</div>`,
+			`<article class="sc-ability sc-fil" data-action="` + c.key + `"`,
+			`data-grant="the This One&#39;s Yours ` + c.grant + `"`,
+		} {
+			if !strings.Contains(got, want) {
+				t.Errorf("%s: missing %q in:\n%s", c.name, want, got)
+			}
+		}
+	}
+}
+
 // A real ancestry trait (type: trait) keeps the "<Ancestry> Trait" eyebrow.
 func TestTraitEyebrow_AncestryTraitSaysTrait(t *testing.T) {
 	fm := "ancestry: dragon-knight\nname: Prismatic Scales\ntype: trait"

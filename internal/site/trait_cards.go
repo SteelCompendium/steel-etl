@@ -9,7 +9,8 @@ package site
 //
 // The page body is a book-faithful subtree render (RenderSubtree), so the trait's
 // children arrive as a flat run of markdown headings (H2..H6) carrying
-// `{data-scc="…"}` attrs: a `feature.ability.*` scc marks a nested ability, any
+// `{data-scc="…"}` attrs (plus data-cost / data-subclass / data-action-type where
+// the child has them): a `feature.ability.*` scc marks a nested ability, any
 // other (or none) marks a nested sub-trait. We rebuild that heading tree by level
 // and render each node — abilities via renderAbilityCard (reused, `ops`-free),
 // sub-traits via renderTraitNode (recursive). Styled by
@@ -30,6 +31,7 @@ var (
 	traitSCCRe      = regexp.MustCompile(`data-scc="([^"]+)"`)
 	traitCostRe     = regexp.MustCompile(`data-cost="([^"]+)"`)
 	traitSubclassRe = regexp.MustCompile(`data-subclass="([^"]+)"`)
+	traitActionRe   = regexp.MustCompile(`data-action-type="([^"]+)"`)
 	// a **Benefit:** / **Drawback:** lead-labeled paragraph → titled segment
 	segLabelRe = regexp.MustCompile(`(?is)^\*\*\s*(benefit|drawback)s?\s*:?\s*\*\*\s*(.+)$`)
 	// a markdown table's header-separator row: only | : - and spaces
@@ -58,14 +60,15 @@ func traitInline(s string) string {
 // (recursive) sub-trait. content is the raw markdown between this heading and its
 // first child (the node's own prose/lists); children are deeper headings.
 type traitNode struct {
-	level     int
-	name      string
-	cost      string // trailing parenthetical point cost, e.g. "1 Point" (else "")
-	scc       string
-	subclass  string
-	isAbility bool
-	content   string
-	children  []*traitNode
+	level      int
+	name       string
+	cost       string // trailing parenthetical point cost, e.g. "1 Point" (else "")
+	scc        string
+	subclass   string
+	actionType string // the @action annotation (else "": read the spec table)
+	isAbility  bool
+	content    string
+	children   []*traitNode
 }
 
 // traitGlyph is the DrawSteelGlyphs codepoint for the trait crest — a
@@ -174,16 +177,21 @@ func traitFeatureAttrs(children []*traitNode) string {
 }
 
 // singleGrantPhrase builds "the <Name> <action-type>" for a trait that grants a
-// single ability, reading the action from the ability's 2×2 spec table.
+// single ability. The action is the ability's data-action-type stamp, else the one
+// in its 2×2 spec table.
 func singleGrantPhrase(child *traitNode) string {
-	label := "ability"
-	for _, p := range paraSplitRe.Split(child.content, -1) {
-		if strings.HasPrefix(strings.TrimSpace(p), "|") {
-			if _, act, _, _ := parseAbilityTable(p); act != "" {
-				label = strings.ToLower(actionInfo(act, "ability").label)
+	act := child.actionType
+	if act == "" {
+		for _, p := range paraSplitRe.Split(child.content, -1) {
+			if strings.HasPrefix(strings.TrimSpace(p), "|") {
+				_, act, _, _ = parseAbilityTable(p)
+				break
 			}
-			break
 		}
+	}
+	label := "ability"
+	if act != "" {
+		label = strings.ToLower(actionInfo(act, "ability").label)
 	}
 	return "the " + strings.TrimSpace(child.name) + " " + label
 }
@@ -534,8 +542,9 @@ func renderTraitSegment(tp string) string {
 }
 
 // synthAbilityFM builds minimal frontmatter for a nested ability parsed from a
-// heading (renderAbilityCard reads name/type/cost/level here; action type + power
-// roll come from the body). The node's resource cost (RenderSubtree stamps it as
+// heading (renderAbilityCard reads name/type/cost/level/action type here; power
+// roll comes from the body, as does the action type of a node with no
+// data-action-type stamp). The node's resource cost (RenderSubtree stamps it as
 // data-cost, e.g. "5 Focus") and level (the level-N segment of its scc, mirroring
 // renderTraitNode) are carried through so the nested card surfaces the same
 // right-rail slots its standalone page does — without them those slots rendered
@@ -545,6 +554,9 @@ func synthAbilityFM(n *traitNode, signature bool) string {
 	fm := "name: " + n.name + "\ntype: ability"
 	if cost := strings.TrimSpace(n.cost); cost != "" {
 		fm += "\ncost: " + cost
+	}
+	if n.actionType != "" {
+		fm += "\naction_type: " + n.actionType
 	}
 	if m := sccLevelRe.FindStringSubmatch(n.scc); m != nil {
 		fm += "\nlevel: " + m[1]
@@ -619,6 +631,7 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 		name, cost := content.SplitCostSuffix(strings.TrimSpace(body[loc[4]:loc[5]]))
 		scc := ""
 		sub := ""
+		act := ""
 		if loc[6] >= 0 {
 			attrs := body[loc[6]:loc[7]]
 			if m := traitSCCRe.FindStringSubmatch(attrs); m != nil {
@@ -632,6 +645,9 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 			if m := traitSubclassRe.FindStringSubmatch(attrs); m != nil {
 				sub = m[1]
 			}
+			if m := traitActionRe.FindStringSubmatch(attrs); m != nil {
+				act = m[1]
+			}
 		}
 		contentStart := loc[1]
 		contentEnd := len(body)
@@ -639,13 +655,14 @@ func parseTraitTree(body string) (intro string, roots []*traitNode) {
 			contentEnd = locs[i+1][0]
 		}
 		flat = append(flat, &traitNode{
-			level:     level,
-			name:      name,
-			cost:      cost,
-			scc:       scc,
-			subclass:  sub,
-			isAbility: strings.Contains(scc, "feature.ability."),
-			content:   strings.TrimSpace(body[contentStart:contentEnd]),
+			level:      level,
+			name:       name,
+			cost:       cost,
+			scc:        scc,
+			subclass:   sub,
+			actionType: act,
+			isAbility:  strings.Contains(scc, "feature.ability."),
+			content:    strings.TrimSpace(body[contentStart:contentEnd]),
 		})
 	}
 

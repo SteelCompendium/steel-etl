@@ -24,6 +24,10 @@ import (
 // turns the marker into a data-scc attribute on the rendered <hN> without
 // affecting the toc-generated heading id.
 //
+// The heading also carries facts about the child that its body may not show, for
+// the site's nested cards: data-cost (the "(N Point)" suffix stripped from the
+// heading text), data-subclass (@subclass) and data-action-type (@action).
+//
 // An unclassified inline statblock (a `@type: statblock | @classify: false`
 // descendant — has no SCC code, so never appears in sccBySection) instead gets a
 // `{data-sb-inline="true"}` marker. The v2 embed_cards post-pass keys off it to
@@ -69,6 +73,11 @@ func renderSubtree(section *parser.Section, rootLevel int, sccBySection map[*par
 		}
 		if sub := strings.TrimSpace(child.Annotation["subclass"]); sub != "" {
 			attrs = append(attrs, `data-subclass="`+sub+`"`)
+		}
+		// Some abilities have no spec table, so @action is the only record of the
+		// action type; it also wins over a table, as on the ability's own page.
+		if act := strings.TrimSpace(child.Annotation["action"]); act != "" {
+			attrs = append(attrs, `data-action-type="`+act+`"`)
 		}
 		if len(attrs) > 0 {
 			heading += ` {` + strings.Join(attrs, " ") + `}`
