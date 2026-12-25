@@ -14,6 +14,11 @@ same use, to the same target. When Heroes mostly leaves a term plain, it stays p
 here: "damage" and "save ends" (the Summoner book differs on both), "main action",
 "maneuver" and "move action" in prose, "creature", "target", "ally", "enemy",
 "ability", "level", "space", "square", "area", "immunity" and "weakness" on their own.
+Write the link as Heroes does: `free [triggered action](…)`, `double [edge](…)`,
+`vertical [push](…)`.
+
+**The size of an area stays plain** ("the size of the burst", "the size of the cube"):
+the size page is about creatures. "burst" and "cube" still link.
 
 **Ability blocks** follow the Heroes class abilities: Melee, Ranged and Strike in the
 keyword cell, Melee, Ranged and the area shape in the distance cell, the action type

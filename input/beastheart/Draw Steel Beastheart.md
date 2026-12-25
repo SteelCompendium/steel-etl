@@ -827,7 +827,7 @@ While the lightbender is [rampaging](scc.v1:mcdm.beastheart.v1/feature.beasthear
 
 **Effect:** The target takes damage equal to 3 + the panther's [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score, and if they have M < AVERAGE, they are knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
-**Spend 1 Ferocity:** The panther can jump up to a number of squares equal to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) before using this ability. If they jump at least 1 square in this way, a target who has M < STRONG is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
+**Spend 1 Ferocity:** The panther can [jump](scc.v1:mcdm.heroes.v1/movement/jump) up to a number of squares equal to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) before using this ability. If they jump at least 1 square in this way, a target who has M < STRONG is knocked [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 
 <!-- @type: feature | @id: mighty-spring -->
 ##### Mighty Spring
@@ -1100,7 +1100,7 @@ Your companion doesn't spend rampage to activate abilities. Instead, when your c
 | 8               | At the end of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), your companion must use their [Feral Strike](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/feral-strike) ability as a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver). You can’t willingly decrease the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) outcome to a lower tier. For each ally damaged this way, you gain 2 [surges](scc.v1:mcdm.heroes.v1/rule.resource/surge), which you can use on this [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike).                                                                                                                                                                                                |
 | 12              | Your companion has [damage immunity](scc.v1:mcdm.heroes.v1/rule.damage/damage-immunity) equal to their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 16 (4th level)  | When your companion uses their [Feral Strike](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/feral-strike) ability, they deal extra damage equal to their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score to each target. You gain 1 additional [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge) for each ally damaged this way.                                                                                                                                                                                                                                                                            |
-| 20 (7th level)  | As a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver), your companion can increase their [size](scc.v1:mcdm.heroes.v1/rule.character/size) up to [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2, or increase their [size](scc.v1:mcdm.heroes.v1/rule.character/size) by 1 if their original [size](scc.v1:mcdm.heroes.v1/rule.character/size) is already 2 or larger. This [size](scc.v1:mcdm.heroes.v1/rule.character/size) increase lasts until your companion’s rampage ends or they use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to end it. While your companion’s [size](scc.v1:mcdm.heroes.v1/rule.character/size) is increased, they gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and [stability](scc.v1:mcdm.heroes.v1/rule.character/stability), the [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) of their abilities increase by 1, and the [size](scc.v1:mcdm.heroes.v1/rule.character/size) of their [Feral Strike](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/feral-strike) ability’s [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst) increases by 1. |
+| 20 (7th level)  | As a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver), your companion can increase their [size](scc.v1:mcdm.heroes.v1/rule.character/size) up to [size](scc.v1:mcdm.heroes.v1/rule.character/size) 2, or increase their [size](scc.v1:mcdm.heroes.v1/rule.character/size) by 1 if their original [size](scc.v1:mcdm.heroes.v1/rule.character/size) is already 2 or larger. This [size](scc.v1:mcdm.heroes.v1/rule.character/size) increase lasts until your companion’s rampage ends or they use a [free maneuver](scc.v1:mcdm.heroes.v1/rule.combat/free-maneuver) to end it. While your companion’s [size](scc.v1:mcdm.heroes.v1/rule.character/size) is increased, they gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and [stability](scc.v1:mcdm.heroes.v1/rule.character/stability), the [potencies](scc.v1:mcdm.heroes.v1/rule.character/potency) of their abilities increase by 1, and the size of their [Feral Strike](scc.v1:mcdm.beastheart.v1/feature.ability.beastheart.level-1/feral-strike) ability’s [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst) increases by 1. |
 | 24 (10th level) | When your companion increases their [size](scc.v1:mcdm.heroes.v1/rule.character/size), they can increase it up to [size](scc.v1:mcdm.heroes.v1/rule.character/size) 3, or increase their [size](scc.v1:mcdm.heroes.v1/rule.character/size) by 1 if their original [size](scc.v1:mcdm.heroes.v1/rule.character/size) is already 3 or larger. Whenever they make a [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) while their [size](scc.v1:mcdm.heroes.v1/rule.character/size) is increased this way, they can roll 3d10 and discard the lowest roll.                                                                                                                                                                                                                                                             |
 
 <!-- @type: feature | @id: wild-nature-maneuver | @level: 1 -->
@@ -1141,7 +1141,7 @@ You can move up to 3 squares before and after you use this ability. During this 
 
 **Effect:** Each target takes cold, fire, lightning, or sonic damage (your choice) equal to your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score.
 
-**Spend 1 Ferocity:** The [size](scc.v1:mcdm.heroes.v1/rule.character/size) of the [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) increases by 1.
+**Spend 1 Ferocity:** The size of the [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) increases by 1.
 
 <!-- @type: ability | @id: lightning-leap | @level: 1 | @subclass: prowler -->
 ##### Lightning Leap
@@ -1326,7 +1326,7 @@ Choose one [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-abili
 - **12-16:** 4 + I damage
 - **17+:** 6 + I damage
 
-**Effect:** If the target is not [prone](scc.v1:mcdm.heroes.v1/condition/prone), they must use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to fall [prone](scc.v1:mcdm.heroes.v1/condition/prone) or take extra damage equal to twice your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score. Your companion can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
+**Effect:** If the target is not [prone](scc.v1:mcdm.heroes.v1/condition/prone), they must use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to fall [prone](scc.v1:mcdm.heroes.v1/condition/prone) or take extra damage equal to twice your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score. Your companion can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to a number of squares equal to their [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score.
 
 <!-- @type: ability | @subtype: signature | @id: stormrage -->
 ##### Stormrage
@@ -1343,7 +1343,7 @@ Choose one [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-abili
 - **12-16:** 4 + M cold, fire, lightning, or sonic damage
 - **17+:** 6 + M cold, fire, lightning, or sonic damage
 
-**Effect:** You can spend 1 [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge) without gaining its benefits. If you do, your companion can use this ability as a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), targeting a different creature or object with the same [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), but they don't trigger this effect.
+**Effect:** You can spend 1 [surge](scc.v1:mcdm.heroes.v1/rule.resource/surge) without gaining its benefits. If you do, your companion can use this ability as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), targeting a different creature or object with the same [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), but they don't trigger this effect.
 
 #### Heroic Abilities
 
@@ -1529,7 +1529,7 @@ While a creature is [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to yo
 <!-- @type: feature | @id: this-ones-yours | @level: 2 | @subclass: punisher -->
 ##### This One's Yours
 
-Once per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you or your companion can use the following [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
+Once per [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn), you or your companion can use the following free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
 
 <!-- @type: ability | @id: this-ones-yours | @level: 2 | @action: Triggered Action | @subclass: punisher -->
 ###### This One's Yours
@@ -1540,7 +1540,7 @@ When someone is pushed into you, you reach out to steady an ally or send a foe c
 
 **Effect:** You end the [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement). You can then [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) the creature up to a number of squares equal to 1 + your [Might](scc.v1:mcdm.heroes.v1/rule.character/might) score. The creature takes 1 damage for each square they are [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement) this way.
 
-**Spend 1 Ferocity:** You and your companions can each use this [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) on the same [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
+**Spend 1 Ferocity:** You and your companions can each use this free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) on the same [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: feature | @id: watchdog | @level: 2 | @subclass: guardian -->
 ##### Watchdog
@@ -1772,7 +1772,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 - **12-16:** 10 + I damage; P < AVERAGE [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 - **17+:** 14 + I damage; P < STRONG [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 
-**Effect:** Whenever a target more than 3 squares away from you fails the [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) while [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) this way, you can [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target up to a number of squares equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score as a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
+**Effect:** Whenever a target more than 3 squares away from you fails the [saving throw](scc.v1:mcdm.heroes.v1/rule.general/saving-throw) while [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) this way, you can [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target up to a number of squares equal to your [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action).
 
 <!-- @type: ability | @id: shieldbreaker | @level: 3 | @cost: 7 Ferocity -->
 ##### Shieldbreaker
@@ -1896,7 +1896,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 - **12-16:** 15 + M damage; M < AVERAGE [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 - **17+:** 20 + M damage; M < STRONG [grabbed](scc.v1:mcdm.heroes.v1/condition/grabbed) and [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
-**Effect:** Each ally [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target can use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to deal damage to the target equal to their highest [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) score.
+**Effect:** Each ally [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to the target can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to deal damage to the target equal to their highest [characteristic](scc.v1:mcdm.heroes.v1/rule.character/characteristic) score.
 
 <!-- @type: ability | @id: one-two-three-heave | @level: 5 | @cost: 9 Ferocity -->
 ##### One, Two, Three, Heave
@@ -2035,7 +2035,7 @@ Choose one of the following abilities.
 |---------------|---------------:|
 | **📏 Self**   | **🎯 Self**    |
 
-**Effect:** Your companion [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and can make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike). As a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), you and up to 10 allies within 10 squares of your companion's starting position can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and make [free strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
+**Effect:** Your companion [shifts](scc.v1:mcdm.heroes.v1/movement/shifting) up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and can make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike). As a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action), you and up to 10 allies within 10 squares of your companion's starting position can [shift](scc.v1:mcdm.heroes.v1/movement/shifting) up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) and make [free strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
 
 <!-- @type: ability | @id: rolling-thunder | @level: 6 | @cost: 9 Ferocity | @subclass: punisher -->
 ##### Rolling Thunder
@@ -2229,7 +2229,7 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 - **12-16:** 18 cold, fire, lightning, or sonic damage
 - **17+:** 26 cold, fire, lightning, or sonic damage
 
-**Spend 2+ Ferocity:** You can spend up to 6 ferocity. For every 2 ferocity spent, the [size](scc.v1:mcdm.heroes.v1/rule.character/size) of the [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst) increases by 1, you gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), and you take 5 damage that can't be reduced in any way. You can choose how much ferocity you spend after you make the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
+**Spend 2+ Ferocity:** You can spend up to 6 ferocity. For every 2 ferocity spent, the size of the [burst](scc.v1:mcdm.heroes.v1/rule.combat/burst) increases by 1, you gain a +2 [bonus](scc.v1:mcdm.heroes.v1/rule.dice/bonuses-and-penalties) to the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll), and you take 5 damage that can't be reduced in any way. You can choose how much ferocity you spend after you make the [power roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll).
 
 <!-- @type: feature-group | @level: 9 -->
 ### 9th-Level Features
@@ -2345,7 +2345,7 @@ Choose one of the following abilities.
 
 **Effect:** If a target resists the [potency](scc.v1:mcdm.heroes.v1/rule.character/potency), they can choose to become battle-frenzied.
 
-A battle-frenzied creature must use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) against themself or a creature [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to them. You choose each creature's target. After making this [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), they are no longer battle frenzied.
+A battle-frenzied creature must use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) against themself or a creature [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to them. You choose each creature's target. After making this [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), they are no longer battle frenzied.
 
 <!-- @type: ability | @id: juggernaut | @level: 9 | @cost: 11 Ferocity | @subclass: punisher -->
 ##### Juggernaut
@@ -2373,7 +2373,7 @@ Choose one of the following abilities.
 
 *They'd tell stories in hushed tones of your companion's last stand—if any of them lived to tell the tale.*
 
-| **Area, Companion, Magic** | **[Free Triggered Action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action)** |
+| **Area, Companion, Magic** | **Free [Triggered Action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action)** |
 |----------------------------|--------------------------:|
 | **📏 Self**                | **🎯 Self**               |
 
@@ -2680,7 +2680,7 @@ The following [leveled weapon treasures](scc.v1:mcdm.heroes.v1/rule.treasure/lev
 
 **Project Goal:** 450
 
-**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this bow. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 damage. Additionally, you can target your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) with a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) using this bow, making a glancing shot. The companion can use a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to redirect the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) to another target as if the companion were the source of the ability, using the ability's original [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). You can't make more than one glancing shot as part of the same ability.
+**1st Level:** Only a [beastheart](scc.v1:mcdm.beastheart.v1/class/beastheart) can wield this bow. Any weapon ability that deals [rolled damage](scc.v1:mcdm.heroes.v1/rule.damage/rolled-damage) using this weapon deals an extra 1 damage. Additionally, you can target your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) with a [ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged) weapon [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) using this bow, making a glancing shot. The companion can use a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action) to redirect the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) to another target as if the companion were the source of the ability, using the ability's original [distance](scc.v1:mcdm.heroes.v1/rule.combat/distance). You can't make more than one glancing shot as part of the same ability.
 
 **5th Level:** The weapon's extra damage increases to 2. When your companion redirects your glancing shot, the [strike](scc.v1:mcdm.heroes.v1/rule.combat/strike) gains an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) if the target is within 5 squares of your companion.
 
@@ -2822,7 +2822,7 @@ This section presents interpersonal perks in alphabetical order.
 <!-- @type: perk | @id: people-sense | @perk-group: Interpersonal -->
 ### People Sense
 
-Whenever you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) makes a [test](scc.v1:mcdm.heroes.v1/rule.test/test) to determine a creature's motives, emotions, or body language while within 5 squares of each other, your partner can make the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) as a [free triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action). You both use the higher result.
+Whenever you or your [companion](scc.v1:mcdm.beastheart.v1/feature.beastheart.level-1/companion) makes a [test](scc.v1:mcdm.heroes.v1/rule.test/test) to determine a creature's motives, emotions, or body language while within 5 squares of each other, your partner can make the same [test](scc.v1:mcdm.heroes.v1/rule.test/test) as a free [triggered action](scc.v1:mcdm.heroes.v1/rule.combat/triggered-action). You both use the higher result.
 
 <!-- @type: perk | @id: voice-of-the-wild | @perk-group: Interpersonal -->
 ### Voice of the Wild
