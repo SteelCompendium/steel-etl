@@ -70,19 +70,15 @@ func TestCompanionFeatures_Panther(t *testing.T) {
 	if pounce.Distance != "Melee 1" || pounce.Target != "One enemy" {
 		t.Errorf("pounce dist/target = %q/%q", pounce.Distance, pounce.Target)
 	}
-	// The italic flavor line ("*The panther bunches up…*") precedes the spec
-	// table as bare prose, so it becomes its own effects[0] entry (a
-	// pre-existing quirk — the text wasn't lost before either, just silently
-	// joined into Trailing; SC-308 round 3b's document-order model makes it a
-	// visible, separate entry instead).
-	if len(pounce.Effects) != 3 {
-		t.Fatalf("pounce effects = %+v, want 3 entries (flavor, Effect, Spend enhancement)", pounce.Effects)
+	// The italic flavor line above the spec table is not an effects entry.
+	if len(pounce.Effects) != 2 {
+		t.Fatalf("pounce effects = %+v, want 2 entries (Effect, Spend enhancement)", pounce.Effects)
 	}
-	if pounce.Effects[1].Name != "Effect" {
-		t.Errorf("pounce effects[1] = %+v, want the Effect entry", pounce.Effects[1])
+	if pounce.Effects[0].Name != "Effect" {
+		t.Errorf("pounce effects[0] = %+v, want the Effect entry", pounce.Effects[0])
 	}
-	if !strings.Contains(pounce.Effects[2].Cost, "Spend 1 Ferocity") {
-		t.Errorf("pounce effects[2] = %+v, want the Spend cost entry", pounce.Effects[2])
+	if !strings.Contains(pounce.Effects[1].Cost, "Spend 1 Ferocity") {
+		t.Errorf("pounce effects[1] = %+v, want the Spend cost entry", pounce.Effects[1])
 	}
 	spring := feats[1]
 	if spring.Name != "Mighty Spring" || spring.Kind != "passive" || spring.Body == "" {
@@ -166,6 +162,65 @@ Whenever the panther makes a strike while rampaging, the panther can knock the t
 	}
 	if _, hit := companionStatblockCache["mcdm.beastheart.v1/monster.companion.beastheart.statblock/panther"]; !hit {
 		t.Error("companion island not cached by scc")
+	}
+}
+
+// SC-779: the italic line under an ability's name is its flavor line. The card
+// prints it as the class ability cards do, without stars and above the keywords.
+func TestBuildCompanionStatblockPage_FlavorLine(t *testing.T) {
+	const plain = "The panther bunches up, then uncoils into a deadly leap."
+	const linked = "The [panther](../../../rule/panther.md) bunches up, then uncoils."
+	for name, tc := range map[string]struct{ source, want string }{
+		"plain": {plain, plain},
+		"with a link": {linked, `The <a class="sb-term" href="` + cardHref("../../../rule/panther.md") +
+			`">panther</a> bunches up, then uncoils.`},
+	} {
+		body := strings.Replace(pantherCompanionBody, plain, tc.source, 1)
+		out, ok := buildCompanionStatblockPage([]byte("---\n" + pantherCompanionFM + "\n---\n\n" + body))
+		if !ok {
+			t.Fatalf("%s: not treated as a companion page", name)
+		}
+		s := string(out)
+		flavor := `<p class="sc-ability__flavor">` + tc.want + `</p>`
+		if n := strings.Count(s, flavor); n != 1 {
+			t.Errorf("%s: %q found %d times, want once:\n%s", name, flavor, n, s)
+			continue
+		}
+		if strings.Contains(s, "*The") || strings.Contains(s, ".*") {
+			t.Errorf("%s: literal asterisks left in the card:\n%s", name, s)
+		}
+		if strings.Index(s, flavor) > strings.Index(s, `<div class="sb__ku">`) {
+			t.Errorf("%s: flavor line is not above the keywords:\n%s", name, s)
+		}
+	}
+}
+
+// Only a wholly italic paragraph above a feature's keyword table, with nothing
+// before it, is a flavor line. Anything else prints where and as it did before.
+func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
+	const table = "| **Melee** | **Maneuver** |\n|---|---:|\n| **📏 Melee 1** | **🎯 One enemy** |"
+	for name, tc := range map[string]struct{ body, want string }{
+		"trait without a table": {"*It watches.*",
+			`<p class="sb__feat-body">*It watches.*</p>`},
+		"after an effect": {table + "\n\n**Effect:** Damage.\n\n*It watches.*",
+			`<p class="sb__feat-trailing">*It watches.*</p>`},
+		"after prose above the table": {"It waits.\n\n*It watches.*\n\n" + table,
+			`<p class="sb__feat-trailing">*It watches.*</p>`},
+		"two italic runs": {"*One* and *two*\n\n" + table,
+			`<p class="sb__feat-trailing">*One* and *two*</p>`},
+		"italic then bold": {"*One* and **two**\n\n" + table,
+			`<p class="sb__feat-trailing">*One* and <b>two</b></p>`},
+		"bullet ending in italics": {"* one *two*\n\n" + table,
+			`<p class="sb__feat-trailing">* one *two*</p>`},
+	} {
+		f, ok := parseStatblockIslandFeature("• **Watcher**\n\n" + tc.body)
+		if !ok {
+			t.Fatalf("%s: not parsed", name)
+		}
+		got := renderStatblockFeature(f)
+		if strings.Contains(got, "sc-ability__flavor") || strings.Count(got, tc.want) != 1 {
+			t.Errorf("%s: want %q once and no flavor line:\n%s", name, tc.want, got)
+		}
 	}
 }
 

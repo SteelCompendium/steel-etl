@@ -256,6 +256,13 @@ archived at workspace `reference/design-system/handoff/redesign/statblocks/READM
 tiers (Summoner). Family Malice bands are spliced in separately by `augmentMonsterMaliceBands`
 (see below), not by this renderer. Site-only.
 
+**Flavor line.** In a feature with a keyword table, a wholly italic paragraph above the table,
+with nothing before it, is `sbFeature.Flavor`; the renderer prints it as
+`<p class="sc-ability__flavor">` under the feature's head, as the ability cards do (in the
+current books: the Beastheart companion abilities). Anywhere else the paragraph stays body
+prose, and `richSb` does not render single-asterisk italics there (SC-779). The compact
+preview rows do not show the flavor line.
+
 ### `internal/site/trait_cards.go`
 
 `renderTraitCard`: rewrites each `type: trait` *page body* into the recessed

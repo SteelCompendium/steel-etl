@@ -24,6 +24,7 @@ package site
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/SteelCompendium/steel-etl/internal/content"
@@ -77,6 +78,7 @@ type sbFeature struct {
 	Name     string     `json:"name"`
 	ID       string     `json:"-"` // SC-306: id minted by featID for this rendering pass, not sourced from JSON
 	Cost     string     `json:"cost,omitempty"`
+	Flavor   string     `json:"flavor,omitempty"` // the italic line above the keyword table, stars stripped
 	Usage    string     `json:"usage,omitempty"`
 	Keywords []string   `json:"keywords,omitempty"`
 	Distance string     `json:"distance,omitempty"`
@@ -449,6 +451,13 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		curIdx    = -1     // index into f.Effects eligible to receive the next tier list; -1 = none
 	)
 
+	// Only a feature with a keyword table has a flavor line: the book puts it
+	// between the ability's name and that table. In a trait, an italic paragraph
+	// is body prose.
+	hasTable := slices.ContainsFunc(paras[1:], func(p string) bool {
+		return strings.HasPrefix(strings.TrimSpace(p), "|")
+	})
+
 	// attach fills the tier list (formula/label + tiers) onto the entry at
 	// curIdx if one is pending, else appends a fresh roll-only entry. Label is
 	// derived HERE, at parse time, from the SAME entry's own accumulated text —
@@ -498,6 +507,14 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 			}
 			tableSeen = true
 			continue
+		}
+
+		// Flavor line: wholly italic, above the table, nothing before it.
+		if hasTable && !tableSeen && f.Flavor == "" && len(f.Effects) == 0 {
+			if line, ok := sbFlavorLine(tp); ok {
+				f.Flavor = line
+				continue
+			}
 		}
 
 		// Power-roll header → formula for the NEXT tier list; not itself a block.
@@ -592,6 +609,22 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		f.Usage = usage
 	}
 	return f, true
+}
+
+// sbFlavorLine returns the text of a paragraph that is one italic run, without
+// its stars. isItalicPara alone looks only at the two ends, so it also accepts
+// "*a* and *b*": a lone star left inside, once bold pairs are set aside, means
+// the paragraph is not one run.
+func sbFlavorLine(para string) (string, bool) {
+	p := collapseLines(para)
+	if !isItalicPara(p) {
+		return "", false
+	}
+	inner := p[1 : len(p)-1]
+	if inner != strings.TrimSpace(inner) || strings.Contains(strings.ReplaceAll(inner, "**", ""), "*") {
+		return "", false
+	}
+	return inner, true
 }
 
 // sbActionKind maps a parsed usage + cost to the renderer's action/kind. A

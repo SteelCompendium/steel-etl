@@ -150,6 +150,12 @@ func renderStatblockFeature(f sbFeature) string {
 	}))
 	b.WriteString(`</div>`)
 
+	// flavor: directly under the head, above the keywords, as in the book and on
+	// the class ability cards (ability_cards.go).
+	if f.Flavor != "" {
+		b.WriteString(`<p class="sc-ability__flavor">` + richSb(f.Flavor) + `</p>`)
+	}
+
 	// passive / malice → plain body paragraph, done.
 	if f.Body != "" {
 		b.WriteString(`<p class="sb__feat-body">` + richSb(f.Body) + `</p>`)
