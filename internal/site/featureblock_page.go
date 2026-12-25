@@ -480,14 +480,14 @@ func renderFbFeat(b *strings.Builder, f fbFeature) {
 		case e.Name != "":
 			b.WriteString("<div class=\"sc-ability__section\">")
 			fmt.Fprintf(b, "<div class=\"sc-ability__section-head\"><span class=\"sc-ability__dia\"></span><span class=\"tag\">%s</span></div>", html.EscapeString(e.Name))
-			fmt.Fprintf(b, "<div class=\"sc-ability__section-body\">%s</div>", renderSectionBlock(strings.TrimSpace(e.Effect)))
+			fmt.Fprintf(b, "<div class=\"sc-ability__section-body\">%s</div>", sectionBodyHTML(strings.TrimSpace(e.Effect), richInline))
 			if e.Roll != "" || e.Tier1 != "" || e.Tier2 != "" || e.Tier3 != "" {
 				b.WriteString(fbEffectRollHTML(e))
 			}
 			b.WriteString("</div>\n")
 		case e.Cost != "":
-			fmt.Fprintf(b, "<div class=\"sc-ability__enh\"><span class=\"cost\">%s</span><span class=\"txt\">%s</span></div>\n",
-				html.EscapeString(strings.TrimSpace(e.Cost)), richInline(strings.TrimSpace(e.Effect)))
+			fmt.Fprintf(b, "<div class=\"sc-ability__enh\"><span class=\"cost\">%s</span>%s</div>\n",
+				html.EscapeString(strings.TrimSpace(e.Cost)), cardTextEl("span", "txt", strings.TrimSpace(e.Effect), richInline))
 			if e.Roll != "" || e.Tier1 != "" || e.Tier2 != "" || e.Tier3 != "" {
 				b.WriteString(fbEffectRollHTML(e))
 			}
@@ -506,7 +506,7 @@ func renderFbFeat(b *strings.Builder, f fbFeature) {
 			if hasRoll {
 				class = "fb__feat-intro"
 			}
-			fmt.Fprintf(b, "<div class=\"%s\">%s</div>\n", class, richInline(strings.TrimSpace(e.Effect)))
+			b.WriteString(cardTextEl("div", class, strings.TrimSpace(e.Effect), richInline) + "\n")
 			if hasRoll {
 				b.WriteString(fbEffectRollHTML(e))
 			}
@@ -524,7 +524,7 @@ func renderFbFeat(b *strings.Builder, f fbFeature) {
 // its content instead of a bare heading.
 func renderFbFeatFlatFallback(b *strings.Builder, f fbFeature) {
 	if intro := strings.TrimSpace(f.Intro); intro != "" {
-		fmt.Fprintf(b, "<div class=\"fb__feat-intro\">%s</div>\n", richInline(intro))
+		b.WriteString(cardTextEl("div", "fb__feat-intro", intro, richInline) + "\n")
 	}
 	if f.PowerRoll != nil {
 		b.WriteString(fbFlatPowerRollHTML(*f.PowerRoll))
@@ -534,18 +534,18 @@ func renderFbFeatFlatFallback(b *strings.Builder, f fbFeature) {
 		if l := strings.TrimSpace(s.Label); l != "" {
 			fmt.Fprintf(b, "<div class=\"sc-ability__section-head\"><span class=\"sc-ability__dia\"></span><span class=\"tag\">%s</span></div>", html.EscapeString(l))
 		}
-		fmt.Fprintf(b, "<div class=\"sc-ability__section-body\">%s</div>", renderSectionBlock(strings.TrimSpace(s.Text)))
+		fmt.Fprintf(b, "<div class=\"sc-ability__section-body\">%s</div>", sectionBodyHTML(strings.TrimSpace(s.Text), richInline))
 		b.WriteString("</div>\n")
 	}
 	for _, e := range f.Enhancements {
-		fmt.Fprintf(b, "<div class=\"sc-ability__enh\"><span class=\"cost\">%s</span><span class=\"txt\">%s</span></div>\n",
-			html.EscapeString(strings.TrimSpace(e.Cost)), richInline(strings.TrimSpace(e.Text)))
+		fmt.Fprintf(b, "<div class=\"sc-ability__enh\"><span class=\"cost\">%s</span>%s</div>\n",
+			html.EscapeString(strings.TrimSpace(e.Cost)), cardTextEl("span", "txt", strings.TrimSpace(e.Text), richInline))
 	}
 	if body := strings.TrimSpace(f.Body); body != "" {
-		fmt.Fprintf(b, "<div class=\"fb__feat-body\">%s</div>\n", richInline(body))
+		b.WriteString(cardTextEl("div", "fb__feat-body", body, richInline) + "\n")
 	}
 	if tr := strings.TrimSpace(f.Trailing); tr != "" {
-		fmt.Fprintf(b, "<div class=\"fb__feat-trailing\">%s</div>\n", richInline(tr))
+		b.WriteString(cardTextEl("div", "fb__feat-trailing", tr, richInline) + "\n")
 	}
 }
 

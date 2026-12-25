@@ -1089,3 +1089,10 @@ func TestParseStatblockFeatures_MultiRoll_NoEscape(t *testing.T) {
 		t.Errorf("effects[1] roll/tiers = %+v, want the second roll's own header label", effects[1])
 	}
 }
+
+func TestParseStatblockEffects_ListItemsKeepTheirLines(t *testing.T) {
+	got, _ := parseStatblockEffects(strings.Split(listShapesBody, "\n"), "")
+	if want := wantListShapes(); !reflect.DeepEqual(got, want) {
+		t.Errorf("effects = %q, want %q", got, want)
+	}
+}

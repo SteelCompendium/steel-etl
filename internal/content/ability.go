@@ -317,10 +317,10 @@ func extractAbilityFields(body string, fm map[string]any) {
 // parseStatblockEffects exactly (the closest existing model: also a per-line,
 // not per-paragraph, walk). lastWasPlainProse folds a run of consecutive
 // non-blank, non-special lines with no intervening blank line into ONE bare
-// entry — the same mechanism that lets an ordinary (non-tier) bulleted list
-// join its preceding lead-in sentence into a single entry (e.g. Judgment's
-// "Additionally, you can spend 1 wrath…" + its four-item list) rather than
-// spawning one entry per physical line.
+// entry, rather than one entry per physical line. Within that entry each item of
+// a bulleted list keeps its own line and any other line joins with a space
+// (JoinProseLine), so a list directly under its lead-in stays in the lead-in's
+// entry; a list set off by a blank line (Judgment's) is an entry of its own.
 func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 	var effects []map[string]any
 	curIdx := -1
@@ -424,7 +424,7 @@ func extractOrderedEffects(lines []string, fm map[string]any) []map[string]any {
 		// lines (no intervening blank line) into the SAME entry.
 		if lastWasPlainProse && curIdx >= 0 {
 			if s, ok := effects[curIdx]["effect"].(string); ok {
-				effects[curIdx]["effect"] = s + " " + trimmed
+				effects[curIdx]["effect"] = JoinProseLine(s, trimmed)
 				continue
 			}
 		}

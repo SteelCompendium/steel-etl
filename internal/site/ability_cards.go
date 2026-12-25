@@ -630,6 +630,12 @@ func collapseLines(s string) string {
 // bullet list becomes a <ul>, anything else a <p>. Keeps a multi-paragraph
 // Effect (with optional bullet list) inside a single section container.
 func renderSectionBlock(block string) string {
+	return renderProseBlock(block, richInline)
+}
+
+// renderProseBlock is renderSectionBlock with the caller's inline renderer
+// (statblock cards use richSb).
+func renderProseBlock(block string, inline func(string) string) string {
 	if isListBlock(block) {
 		var sb strings.Builder
 		sb.WriteString("<ul>")
@@ -638,12 +644,64 @@ func renderSectionBlock(block string) string {
 			if t == "" {
 				continue
 			}
-			sb.WriteString("<li>" + richInline(strings.TrimSpace(t[1:])) + "</li>")
+			sb.WriteString("<li>" + inline(strings.TrimSpace(t[1:])) + "</li>")
 		}
 		sb.WriteString("</ul>")
 		return sb.String()
 	}
-	return "<p>" + richInline(collapseLines(block)) + "</p>"
+	return "<p>" + inline(collapseLines(block)) + "</p>"
+}
+
+// hasListLine reports whether any line of card text is a list item.
+func hasListLine(text string) bool {
+	for _, ln := range strings.Split(text, "\n") {
+		if content.IsListItemLine(strings.TrimSpace(ln)) {
+			return true
+		}
+	}
+	return false
+}
+
+// renderListText renders card text that holds a list: each run of prose becomes
+// a <p> and each run of items a <ul>, split at blank lines and where prose meets
+// a list. A wrapped line stays with the item or paragraph above it.
+func renderListText(text string, inline func(string) string) string {
+	var blocks []string
+	open := false
+	for _, ln := range strings.Split(text, "\n") {
+		t := strings.TrimSpace(ln)
+		switch {
+		case t == "":
+			open = false
+		case !open || (content.IsListItemLine(t) && !isListBlock(blocks[len(blocks)-1])):
+			blocks = append(blocks, t)
+			open = true
+		default:
+			blocks[len(blocks)-1] = content.JoinProseLine(blocks[len(blocks)-1], t)
+		}
+	}
+	var b strings.Builder
+	for _, blk := range blocks {
+		b.WriteString(renderProseBlock(blk, inline))
+	}
+	return b.String()
+}
+
+// cardTextEl wraps card text in <tag class="class">. Text that holds a list goes
+// in a <div> of the same class instead: neither <p> nor <span> can hold a <ul>.
+func cardTextEl(tag, class, text string, inline func(string) string) string {
+	if hasListLine(text) {
+		return `<div class="` + class + `">` + renderListText(text, inline) + `</div>`
+	}
+	return `<` + tag + ` class="` + class + `">` + inline(text) + `</` + tag + `>`
+}
+
+// sectionBodyHTML renders the whole text of a section-body container.
+func sectionBodyHTML(text string, inline func(string) string) string {
+	if hasListLine(text) {
+		return renderListText(text, inline)
+	}
+	return renderProseBlock(text, inline)
 }
 
 // isListBlock reports whether every non-empty line of a block is a "- "/"* "
@@ -655,7 +713,7 @@ func isListBlock(block string) bool {
 		if t == "" {
 			continue
 		}
-		if !strings.HasPrefix(t, "- ") && !strings.HasPrefix(t, "* ") {
+		if !content.IsListItemLine(t) {
 			return false
 		}
 		any = true

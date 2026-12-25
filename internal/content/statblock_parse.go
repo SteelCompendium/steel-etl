@@ -566,7 +566,7 @@ func parseStatblockEffects(rest []string, diceRoll string) (effects []map[string
 		}
 		if lastWasPlainProse && curIdx >= 0 {
 			if s, ok := effects[curIdx]["effect"].(string); ok {
-				effects[curIdx]["effect"] = s + " " + t
+				effects[curIdx]["effect"] = JoinProseLine(s, t)
 				continue
 			}
 		}

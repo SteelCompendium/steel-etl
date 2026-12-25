@@ -132,9 +132,54 @@ func IsCostLabel(label string) bool {
 	return fbCostLabelRe.MatchString(linkDisplay(label))
 }
 
-// fbCollapse joins a multi-line paragraph into one line.
+// IsListItemLine reports whether a trimmed source line opens a bullet-list item
+// ("- " or "* "). Numbered lists are not recognized.
+func IsListItemLine(line string) bool {
+	return strings.HasPrefix(line, "- ") || strings.HasPrefix(line, "* ")
+}
+
+// JoinProseLine appends a trimmed source line to the text read so far: a list
+// item starts a new line, any other (wrapped) line joins with a space. All three
+// effects[] parsers join source lines through this.
+func JoinProseLine(text, line string) string {
+	switch {
+	case text == "":
+		return line
+	case IsListItemLine(line):
+		return text + "\n" + line
+	}
+	return text + " " + line
+}
+
+// fbCollapse joins a multi-line paragraph into one line, except that each list
+// item keeps its own line.
 func fbCollapse(s string) string {
-	return strings.TrimSpace(fbCollapseRe.ReplaceAllString(s, " "))
+	out := ""
+	for _, line := range fbCollapseRe.Split(strings.TrimSpace(s), -1) {
+		out = JoinProseLine(out, line)
+	}
+	return out
+}
+
+// fbJoinTrailing joins the trailing paragraphs of a feature that has a spec
+// table: with a space, except that a paragraph holding a list is set apart by a
+// blank line, so that no item runs into the prose around it.
+func fbJoinTrailing(paras []string) string {
+	out, prevList := "", false
+	for _, p := range paras {
+		// fbCollapse leaves a newline only in front of a list item.
+		isList := IsListItemLine(p) || strings.Contains(p, "\n")
+		switch {
+		case out == "":
+			out = p
+		case isList || prevList:
+			out += "\n\n" + p
+		default:
+			out += " " + p
+		}
+		prevList = isList
+	}
+	return out
 }
 
 // parenToCost maps a title parenthetical to its cost label: the canonical
@@ -365,7 +410,7 @@ func parseRichFeature(block string) (RichFeature, bool) {
 		}
 	case tableSeen:
 		f.Intro = strings.Join(introProse, "\n\n")
-		f.Trailing = strings.Join(trailProse, " ")
+		f.Trailing = fbJoinTrailing(trailProse)
 	default: // tiers, no table
 		f.Intro = strings.Join(introProse, "\n\n")
 		f.Trailing = strings.Join(trailProse, "\n\n")

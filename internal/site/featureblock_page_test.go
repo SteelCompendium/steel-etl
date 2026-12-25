@@ -579,3 +579,48 @@ func TestBuildFeatureblockPage_MultiRoll_Overpower(t *testing.T) {
 		t.Fatalf("expected two distinct Reason Test heads:\n%s", s)
 	}
 }
+
+// A list in a featureblock feature is a real <ul>, in every entry kind and in
+// the flat fallback fields.
+func TestRenderFbFeat_RendersLists(t *testing.T) {
+	const list = "- One.\n- Two\n  wraps here."
+	const ul = `<ul><li>One.</li><li>Two wraps here.</li></ul>`
+	const dash = "It takes 8 - the number of squares."
+
+	got := renderFbFeats([]fbFeature{{Name: "Lists", Effects: []fbEffect{
+		{Name: "Effect", Effect: "Pick:\n" + list},
+		{Cost: "2 Malice", Effect: "Also:\n" + list},
+		{Effect: list, Tier1: "2 damage"},
+		{Effect: dash},
+	}}})
+	for _, want := range []string{
+		`<div class="sc-ability__section-body"><p>Pick:</p>` + ul + `</div>`,
+		`<div class="txt"><p>Also:</p>` + ul + `</div>`,
+		`<div class="fb__feat-intro">` + ul + "</div>\n" + `<div class="sc-ability__pr">`,
+		`<div class="fb__feat-trailing">` + dash + `</div>`,
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("want %q in:\n%s", want, got)
+		}
+	}
+
+	got = renderFbFeats([]fbFeature{{
+		Name:         "Flat",
+		Intro:        "Intro.\n" + list,
+		Sections:     []fbSection{{Label: "Effect", Text: "Section.\n" + list}},
+		Enhancements: []fbEnh{{Cost: "2 Malice", Text: "Enh.\n" + list}},
+		Body:         "Lead.\n" + list + "\n\n" + dash,
+		Trailing:     "Trailing.\n" + list,
+	}})
+	for field, want := range map[string]string{
+		"intro":        `<div class="fb__feat-intro"><p>Intro.</p>` + ul + `</div>`,
+		"sections":     `<div class="sc-ability__section-body"><p>Section.</p>` + ul + `</div>`,
+		"enhancements": `<div class="txt"><p>Enh.</p>` + ul + `</div>`,
+		"body":         `<div class="fb__feat-body"><p>Lead.</p>` + ul + `<p>` + dash + `</p></div>`,
+		"trailing":     `<div class="fb__feat-trailing"><p>Trailing.</p>` + ul + `</div>`,
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("flat %s: want %q in:\n%s", field, want, got)
+		}
+	}
+}

@@ -146,6 +146,14 @@ the fix for the Wode Hag's "Snackies for Sweeties" bug (a second, header-less ti
 used to silently overwrite the first) generalizes to a universal rule: **nothing ever
 hoists above what precedes it in the source**, single-roll features included.
 
+**List items keep their lines.** A bulleted list inside `effect` (and the featureblock
+`body` / `intro` / `trailing`) is stored one item per line, joined with `\n`; wrapped lines
+join with a space. A marker is `- ` or `* ` at the start of a trimmed source line; numbered
+lists are not recognized. All three data parsers join through `content.JoinProseLine`. Tier
+lists are unaffected. The statblock and featureblock cards draw such text as `<p>` + `<ul>`
+(`renderListText`), in a `<div>` wherever the usual wrapper is a `<p>` or `<span>`
+(`cardTextEl`).
+
 **Attachment rule.** A tier list — headered (`**Power Roll + N:**`) or not — attaches to
 the entry created by the paragraph immediately before it (a labeled section, a cost
 enhancement, or bare prose), becoming that entry's `roll`/`tier1-3`. A tier list with

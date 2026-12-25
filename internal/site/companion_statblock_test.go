@@ -199,7 +199,8 @@ func TestBuildCompanionStatblockPage_FlavorLine(t *testing.T) {
 const flavorTestTable = "| **Melee** | **Maneuver** |\n|---|---:|\n| **📏 Melee 1** | **🎯 One enemy** |"
 
 // Only a wholly italic paragraph above a feature's keyword table, with nothing
-// before it, is a flavor line. Anything else prints where and as it did before.
+// before it, is a flavor line. Anything else prints where and as it did before,
+// except that a line opening with "* " is a list item.
 func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
 	const table = flavorTestTable
 	for name, tc := range map[string]struct{ body, want string }{
@@ -210,7 +211,7 @@ func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
 		"between the table and an effect": {table + "\n\n*It watches.*\n\n**Effect:** Damage.",
 			`<p class="sb__feat-trailing">*It watches.*</p>`},
 		"space inside the stars": {"* a *\n\n" + table,
-			`<p class="sb__feat-trailing">* a *</p>`},
+			`<div class="sb__feat-trailing"><ul><li>a *</li></ul></div>`},
 		"after prose above the table": {"It waits.\n\n*It watches.*\n\n" + table,
 			`<p class="sb__feat-trailing">*It watches.*</p>`},
 		"two italic runs": {"*One* and *two*\n\n" + table,
@@ -218,7 +219,7 @@ func TestParseStatblockIslandFeature_NotAFlavorLine(t *testing.T) {
 		"italic then bold": {"*One* and **two**\n\n" + table,
 			`<p class="sb__feat-trailing">*One* and <b>two</b></p>`},
 		"bullet ending in italics": {"* one *two*\n\n" + table,
-			`<p class="sb__feat-trailing">* one *two*</p>`},
+			`<div class="sb__feat-trailing"><ul><li>one *two*</li></ul></div>`},
 	} {
 		f, ok := parseStatblockIslandFeature("• **Watcher**\n\n" + tc.body)
 		if !ok {

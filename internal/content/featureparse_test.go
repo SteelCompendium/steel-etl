@@ -1,6 +1,7 @@
 package content
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -687,5 +688,46 @@ func TestDeriveTestLabel_UsesLastPhrase(t *testing.T) {
 	got := DeriveTestLabel("Each target must make either a **Might test** or an **Agility test**.")
 	if got != "Agility Test" {
 		t.Errorf("DeriveTestLabel = %q, want 'Agility Test' (the last-named characteristic)", got)
+	}
+}
+
+// effects[], and the flat intro / body / trailing copies, keep list items on
+// their own lines.
+func TestParseRichFeatures_ListItemsKeepTheirLines(t *testing.T) {
+	parse := func(body string) RichFeature {
+		t.Helper()
+		feats := ParseRichFeatures("> ⭐️ **Lists**\n>\n> " + strings.ReplaceAll(body, "\n", "\n> "))
+		if len(feats) != 1 {
+			t.Fatalf("got %d features, want 1", len(feats))
+		}
+		return feats[0]
+	}
+
+	f := parse(listShapesBody)
+	if got, want := effectMaps(f.Effects), wantListShapes(); !reflect.DeepEqual(got, want) {
+		t.Errorf("effects = %q, want %q", got, want)
+	}
+	if want := "Choose one:\n- First item.\n- Second item wraps here."; f.Intro != want {
+		t.Errorf("intro = %q, want %q", f.Intro, want)
+	}
+	if want := "- Third item.\n* Fourth item.\n\nThe target takes 8 - the number of squares."; f.Trailing != want {
+		t.Errorf("trailing = %q, want %q", f.Trailing, want)
+	}
+
+	// Passive: the list is part of body. A labeled paragraph keeps its items too.
+	f = parse("Lead.\n\n- One.\n- Two.")
+	if want := "Lead.\n\n- One.\n- Two."; f.Body != want {
+		t.Errorf("body = %q, want %q", f.Body, want)
+	}
+	f = parse("**Effect:** Pick:\n- One.\n- Two.")
+	if want := "Pick:\n- One.\n- Two."; f.Effects[0].Effect != want {
+		t.Errorf("labeled effect = %q, want %q", f.Effects[0].Effect, want)
+	}
+
+	// With a spec table, trailing paragraphs join with a space as before, but a
+	// list is set apart so that no item runs into the prose around it.
+	f = parse("| **Magic** | **Maneuver** |\n|---|---:|\n\nOne.\n\nTwo.\n\n- A.\n- B.\n\nThree.")
+	if want := "One. Two.\n\n- A.\n- B.\n\nThree."; f.Trailing != want {
+		t.Errorf("trailing with a table = %q, want %q", f.Trailing, want)
 	}
 }

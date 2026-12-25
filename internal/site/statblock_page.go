@@ -553,7 +553,7 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		// eligible for a following tier list to attach to.
 		if m := labelRe.FindStringSubmatch(tp); m != nil {
 			label := strings.TrimSpace(m[1])
-			text := collapseLines(m[2])
+			text := collapseKeepItems(m[2])
 			// Classify on the link-stripped label ("2 [Malice](url)" → "2 Malice")
 			// but keep the raw link on the stored cost/label for display (richSb
 			// resolves it at render).
@@ -570,7 +570,7 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		// a table-less passive trait (accumulated into prose for that fallback);
 		// either way it becomes its own effects entry, eligible for a following
 		// tier list to attach to (the attachment rule applies to bare prose too).
-		collapsed := collapseLines(tp)
+		collapsed := collapseKeepItems(tp)
 		prose = append(prose, collapsed)
 		f.Effects = append(f.Effects, sbEffect{Effect: collapsed})
 		curIdx = len(f.Effects) - 1
@@ -609,6 +609,17 @@ func parseStatblockIslandFeature(block string) (sbFeature, bool) {
 		f.Usage = usage
 	}
 	return f, true
+}
+
+// collapseKeepItems is collapseLines that leaves each list item on its own line.
+func collapseKeepItems(para string) string {
+	out := ""
+	for _, ln := range strings.Split(para, "\n") {
+		if t := collapseLines(ln); t != "" {
+			out = content.JoinProseLine(out, t)
+		}
+	}
+	return out
 }
 
 // sbFlavorLine returns the text of a paragraph that is one italic run, without

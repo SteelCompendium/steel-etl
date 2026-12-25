@@ -427,3 +427,39 @@ func TestRenderStatblockSticky_MetaLinksAsPlainText(t *testing.T) {
 		t.Errorf("sticky row2 should carry link text only; got:\n%s", got)
 	}
 }
+
+// A list in a statblock feature is a real <ul>, in every entry kind; its wrapper
+// is a <div> of the same class, since a <p> or <span> cannot hold one.
+func TestStatblockCard_RendersLists(t *testing.T) {
+	render := func(body string) string {
+		t.Helper()
+		f, ok := parseStatblockIslandFeature("• **Watcher**\n\n" + body)
+		if !ok {
+			t.Fatal("not parsed")
+		}
+		return renderStatblockFeature(f)
+	}
+	const list = "- One.\n- Two\n  wraps here."
+	const ul = `<ul><li>One.</li><li>Two wraps here.</li></ul>`
+
+	got := render(flavorTestTable + "\n\n**Effect:** Pick:\n" + list +
+		"\n\n**2 Malice:** Also:\n" + list +
+		"\n\n" + list +
+		"\n\n- **≤11:** 2 damage\n- **17+:** 6 damage" +
+		"\n\nIt takes 8 - the number of squares.")
+	for _, want := range []string{
+		`<div class="sc-ability__section-body"><p>Pick:</p>` + ul + `</div>`,
+		`<div class="txt"><p>Also:</p>` + ul + `</div>`,
+		`<div class="sb__feat-trailing">` + ul + `</div><div class="sc-ability__pr">`,
+		`<p class="sb__feat-trailing">It takes 8 - the number of squares.</p>`,
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("want %q in:\n%s", want, got)
+		}
+	}
+
+	got = render("Lead.\n" + list)
+	if want := `<div class="sb__feat-body"><p>Lead.</p>` + ul + `</div>`; !strings.Contains(got, want) {
+		t.Errorf("passive body: want %q in:\n%s", want, got)
+	}
+}

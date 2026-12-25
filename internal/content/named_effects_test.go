@@ -2,6 +2,7 @@ package content
 
 import (
 	"os"
+	"reflect"
 	"testing"
 
 	"github.com/SteelCompendium/steel-etl/internal/context"
@@ -337,5 +338,39 @@ func TestBookSources_MinionBridgeEssenceCost(t *testing.T) {
 		if _, named := last["name"]; named || last["cost"] != "1 Essence" {
 			t.Errorf("%s: last effect = %v, want cost 1 Essence and no name", label, last)
 		}
+	}
+}
+
+// listShapesBody holds every list shape the effects[] parsers must handle: a
+// list directly under its lead-in (no blank line), a wrapped item, a tier list
+// next to a bullet list, a tight list on its own, and " - " inside a sentence.
+const listShapesBody = `Choose one:
+- First item.
+- Second item
+  wraps here.
+
+- **≤11:** 2 damage
+- **12-16:** 4 damage
+- **17+:** 6 damage
+
+- Third item.
+* Fourth item.
+
+The target takes 8 - the number of squares.`
+
+// wantListShapes is what listShapesBody parses to, in all three parsers.
+func wantListShapes() []map[string]any {
+	return []map[string]any{
+		{"effect": "Choose one:\n- First item.\n- Second item wraps here.",
+			"tier1": "2 damage", "tier2": "4 damage", "tier3": "6 damage"},
+		{"effect": "- Third item.\n* Fourth item."},
+		{"effect": "The target takes 8 - the number of squares."},
+	}
+}
+
+func TestAbilityParser_ListItemsKeepTheirLines(t *testing.T) {
+	got := effectsList(t, parseAbility(t, listShapesBody))
+	if want := wantListShapes(); !reflect.DeepEqual(got, want) {
+		t.Errorf("effects = %q, want %q", got, want)
 	}
 }

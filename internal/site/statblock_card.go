@@ -160,7 +160,7 @@ func renderStatblockFeature(f sbFeature) string {
 
 	// passive / malice → plain body paragraph, done.
 	if f.Body != "" {
-		b.WriteString(`<p class="sb__feat-body">` + richSb(f.Body) + `</p>`)
+		b.WriteString(cardTextEl("p", "sb__feat-body", f.Body, richSb))
 		b.WriteString(`</article>`)
 		return b.String()
 	}
@@ -203,20 +203,27 @@ func renderStatblockFeature(f sbFeature) string {
 		switch {
 		case e.Name != "":
 			b.WriteString(`<div class="sc-ability__section"><div class="sc-ability__section-head">` + dia +
-				`<span class="tag">` + richSb(e.Name) + `</span></div><div class="sc-ability__section-body"><p>` +
-				richSb(e.Effect) + `</p></div>`)
+				`<span class="tag">` + richSb(e.Name) + `</span></div><div class="sc-ability__section-body">`)
+			// Not sectionBodyHTML: it collapses whitespace, and text without a list
+			// prints as it always has.
+			if hasListLine(e.Effect) {
+				b.WriteString(renderListText(e.Effect, richSb))
+			} else {
+				b.WriteString(`<p>` + richSb(e.Effect) + `</p>`)
+			}
+			b.WriteString(`</div>`)
 			if e.Roll != nil {
 				b.WriteString(renderStatblockPowerRoll(dia, e.Roll))
 			}
 			b.WriteString(`</div>`)
 		case e.Cost != "":
 			b.WriteString(`<div class="sc-ability__enh"><span class="cost">` + richSb(e.Cost) +
-				`</span><span class="txt">` + richSb(e.Effect) + `</span></div>`)
+				`</span>` + cardTextEl("span", "txt", e.Effect, richSb) + `</div>`)
 			if e.Roll != nil {
 				b.WriteString(renderStatblockPowerRoll(dia, e.Roll))
 			}
 		case e.Effect != "":
-			b.WriteString(`<p class="sb__feat-trailing">` + richSb(e.Effect) + `</p>`)
+			b.WriteString(cardTextEl("p", "sb__feat-trailing", e.Effect, richSb))
 			if e.Roll != nil {
 				b.WriteString(renderStatblockPowerRoll(dia, e.Roll))
 			}
