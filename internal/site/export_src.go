@@ -1,7 +1,8 @@
 package site
 
 // Export-source island: carded leaf pages (ability/statblock/featureblock/
-// kit/companion/project) get their ORIGINAL markdown body stashed in a hidden
+// kit/companion/project) get the markdown body they were built from, minus the
+// attribute blocks on its headings, stashed in a hidden
 // <template class="sc-src"> so the v2 "Copy as Markdown" control
 // (sc-export.js) can read it client-side, and so the rule and project index
 // cards (cards.go) can read it at build time. <template> content is inert —
@@ -14,9 +15,30 @@ import (
 	"strings"
 )
 
-// appendSourceTemplate appends the pre-card markdown body to a carded page,
-// carried in a data-src ATTRIBUTE (not element content — python-markdown
-// re-enters raw HTML blocks at blank lines and would render the markdown).
+// headingAttrsRe matches a heading line that ends in an attribute block as
+// RenderSubtree writes them: data-* pairs and nothing else, so a book's own
+// braces and parentheses never match. Any data-* name matches, so that a new
+// attribute is dropped too. Group 1 is the heading, group 2 the attributes.
+var headingAttrsRe = regexp.MustCompile(`(?m)^(#{1,6} .*?) \{(data-[\w-]+="[^"]*"(?: data-[\w-]+="[^"]*")*)\}$`)
+
+// cleanExportHeadings drops those blocks from md: they are the site's own, and
+// only its cards read them. A cost can be recorded nowhere else, so it stays,
+// after the name, as the Heroes book prints it: "Name (5 Focus)". The action
+// type, subclass and subtype are dropped.
+func cleanExportHeadings(md string) string {
+	return headingAttrsRe.ReplaceAllStringFunc(md, func(line string) string {
+		m := headingAttrsRe.FindStringSubmatch(line)
+		if cost := traitCostRe.FindStringSubmatch(m[2]); cost != nil {
+			return m[1] + " (" + cost[1] + ")"
+		}
+		return m[1]
+	})
+}
+
+// appendSourceTemplate appends the pre-card markdown body to a carded page, with
+// its headings cleaned (cleanExportHeadings). The copy is carried in a data-src
+// ATTRIBUTE (not element content — python-markdown re-enters raw HTML blocks at
+// blank lines and would render the markdown).
 // html.EscapeString escapes quotes, so the attribute is safe; newlines are
 // legal inside attribute values.
 func appendSourceTemplate(carded []byte, origBody string) []byte {
@@ -36,7 +58,7 @@ func appendSourceTemplate(carded []byte, origBody string) []byte {
 		"[", "&#91;",
 		"`", "&#96;",
 		"\\", "&#92;",
-	).Replace(html.EscapeString(strings.TrimSpace(origBody)))
+	).Replace(html.EscapeString(strings.TrimSpace(cleanExportHeadings(origBody))))
 	out := string(carded)
 	out += "\n\n<template class=\"sc-src\" data-fmt=\"md\" data-src=\"" + src + "\"></template>\n"
 	return []byte(out)
@@ -46,9 +68,9 @@ func appendSourceTemplate(carded []byte, origBody string) []byte {
 // The value is escaped by appendSourceTemplate, so it never holds a quote.
 var srcTemplateAttrRe = regexp.MustCompile(`<template class="sc-src" data-fmt="md" data-src="([^"]*)"></template>`)
 
-// sourceMarkdown is the inverse of appendSourceTemplate: it returns the
-// pre-card markdown (trimmed) stashed on a carded page body. ok=false when the
-// body carries no template.
+// sourceMarkdown returns the markdown that appendSourceTemplate stashed on a
+// carded page body: the pre-card markdown, trimmed, with its headings cleaned.
+// ok=false when the body carries no template.
 func sourceMarkdown(body string) (string, bool) {
 	m := srcTemplateAttrRe.FindStringSubmatch(body)
 	if m == nil {

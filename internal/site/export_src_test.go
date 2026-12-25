@@ -3,6 +3,9 @@ package site
 import (
 	"strings"
 	"testing"
+
+	"github.com/SteelCompendium/steel-etl/internal/content"
+	"github.com/SteelCompendium/steel-etl/internal/parser"
 )
 
 func TestAppendSourceTemplate(t *testing.T) {
@@ -64,5 +67,103 @@ func TestSourceMarkdownRoundTrip(t *testing.T) {
 	}
 	if _, ok := sourceMarkdown("Plain markdown."); ok {
 		t.Error("found a template in a body without one")
+	}
+}
+
+// storedCopy returns the markdown that a carded page built from body offers to
+// "Copy as Markdown".
+func storedCopy(t *testing.T, body string) string {
+	t.Helper()
+	carded := appendSourceTemplate([]byte("---\nname: X\n---\n\n<article>card</article>"), body)
+	_, page := splitFrontmatter(string(carded))
+	got, ok := sourceMarkdown(page)
+	if !ok {
+		t.Fatal("no stored copy")
+	}
+	return got
+}
+
+func TestSourceTemplateCleansHeadings(t *testing.T) {
+	cases := []struct{ name, in, want string }{
+		{
+			"only a code",
+			`## This One's Yours {data-scc="mcdm.beastheart.v1/feature.ability.beastheart.level-2/this-ones-yours"}`,
+			"## This One's Yours",
+		},
+		{
+			"cost among other attributes",
+			`## Trinity of Trickery {data-scc="mcdm.heroes.v1/x" data-cost="9 Wrath" data-subclass="trickery"}`,
+			"## Trinity of Trickery (9 Wrath)",
+		},
+		{
+			"action type and subtype",
+			`### For the Pack! {data-scc="mcdm.beastheart.v1/x" data-action-type="Free triggered action" data-subtype="signature"}`,
+			"### For the Pack!",
+		},
+		{
+			"attribute name with a digit and an underscore",
+			`## Gouge {data-scc="a" data-tier_2="x"}`,
+			"## Gouge",
+		},
+		{
+			"several headings at different levels",
+			"Intro.\n\n## Fury {data-scc=\"a\"}\n\nText.\n\n### Gouge {data-scc=\"b\" data-cost=\"N+ Essence\"}\n\n" +
+				"###### Deep {data-cost=\"1 Point\"}\n\nEnd.",
+			"Intro.\n\n## Fury\n\nText.\n\n### Gouge (N+ Essence)\n\n###### Deep (1 Point)\n\nEnd.",
+		},
+		{
+			"plain heading, own parentheses and braces, braces in body text",
+			"## Kit\n\n## Signature Trait (Polder) {sic}\n\nRoll {1d10} (5 Focus).\nWrite {data-cost=\"x\"}",
+			"## Kit\n\n## Signature Trait (Polder) {sic}\n\nRoll {1d10} (5 Focus).\nWrite {data-cost=\"x\"}",
+		},
+	}
+	for _, c := range cases {
+		if got := storedCopy(t, c.in); got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
+	}
+}
+
+// The headings come from RenderSubtree itself, so the copy is checked against
+// the block as it is really written. This covers the attributes that these
+// sections set, not ones added later for other annotations.
+func TestSourceTemplateCleansRenderSubtreeHeadings(t *testing.T) {
+	ability := &parser.Section{
+		Heading:      "Trinity of Trickery",
+		HeadingLevel: 3,
+		Annotation: map[string]string{
+			"type": "ability", "cost": "9 Wrath", "subclass": "trickery",
+			"action": "Main action", "subtype": "signature",
+		},
+		BodySource: "> *flavor*",
+	}
+	trait := &parser.Section{
+		Heading:      "Prismatic Scales (1 Point)",
+		HeadingLevel: 4,
+		Annotation:   map[string]string{"type": "feature"},
+		BodySource:   "Scales.",
+	}
+	statblock := &parser.Section{
+		Heading:      "Goblin",
+		HeadingLevel: 3,
+		Annotation:   map[string]string{"type": "statblock", "classify": "false"},
+		BodySource:   "Stats.",
+	}
+	root := &parser.Section{
+		Heading:      "Trickery",
+		HeadingLevel: 2,
+		BodySource:   "Intro.",
+		Children:     []*parser.Section{ability, trait, statblock},
+	}
+	body := content.RenderSubtree(root, map[*parser.Section]string{ability: "mcdm.heroes.v1/x"})
+	for _, attr := range []string{"data-scc", "data-cost", "data-subclass", "data-action-type", "data-subtype", "data-sb-inline"} {
+		if !strings.Contains(body, attr) {
+			t.Fatalf("RenderSubtree wrote no %s, so this test does not cover it:\n%s", attr, body)
+		}
+	}
+	want := "Intro.\n\n## Trinity of Trickery (9 Wrath)\n\n*flavor*\n\n" +
+		"### Prismatic Scales (1 Point)\n\nScales.\n\n## Goblin\n\nStats."
+	if got := storedCopy(t, body); got != want {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }

@@ -399,15 +399,22 @@ treasure-granted, not a universal action, so losing the boost is correct.)
 ### `internal/site/export_src.go`
 
 **Export-source island** (P10). Carded leaf pages (`wasCarded` set by the
-ability/statblock/featureblock/kit/companion transforms in `buildSection`) get their
+ability/statblock/featureblock/kit/companion/project transforms in `buildSection`) get their
 pre-card markdown body appended as `<template class="sc-src" data-fmt="md"
 data-src="…">` — a **single line**, newlines encoded `&#10;`, because python-markdown's
 raw-HTML block detection is line-based and mangles both element content and multi-line
 attributes (two failed attempts before this shape). Consumed by v2 `sc-export.js`
 ("Copy as Markdown" via `getAttribute("data-src")`), and at build time by
-`sourceMarkdown`, the inverse, for the rule and project index cards. `dropSourceTemplate` strips the
+`sourceMarkdown`, which reads it back, for the rule and project index cards. `dropSourceTemplate` strips the
 island from transcluded cards in `embed_cards.go` `leafCard` — otherwise a class page
 would accumulate ~70 hidden source copies.
+
+The copy is not the pre-card body byte for byte. `cleanExportHeadings` first removes the
+`{data-…}` attr_list block that `RenderSubtree` puts on headings, which only the nested cards
+read, and keeps a `data-cost` after the name, as the Heroes book prints it
+(`## Trinity of Trickery (9 Wrath)`). The action type, subclass and subtype are dropped. Only
+a heading line that ends in `data-*` pairs is changed, so a book's own braces stay. The cards
+are still built from the attributes, and the data files keep them.
 
 ### `internal/site/bare_links.go`
 
