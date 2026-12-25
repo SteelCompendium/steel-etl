@@ -678,7 +678,7 @@ func TestBuildCardsContent_RuleGroupNameCollision(t *testing.T) {
 	}
 	// The group is the type label and the rule (book) crest is used — NOT the
 	// treasure-chest crest or a treasureCard layout (no Project Goal stat boxes).
-	if !strings.Contains(content, `<div class="sc-card__type">Treasures</div>`) {
+	if !strings.Contains(content, `<div class="sc-card__type">Treasure</div>`) {
 		t.Errorf("expected the group as type label, got:\n%s", content)
 	}
 	if !strings.Contains(content, `<path d="M12 21.5`) {
@@ -686,6 +686,26 @@ func TestBuildCardsContent_RuleGroupNameCollision(t *testing.T) {
 	}
 	if strings.Contains(content, "Project Goal") || strings.Contains(content, "sc-card__flavor--clamp") {
 		t.Errorf("rule term rendered as a treasure card (treasure-only markup present):\n%s", content)
+	}
+}
+
+// A rule's tile names its group in the singular (SC-369). monster, treasure and
+// negotiation are also typeTitles keys, whose plurals stay for page titles.
+func TestRuleCardGroupLabelIsSingular(t *testing.T) {
+	tests := []struct{ dir, label, title string }{
+		{"monster", "Monster", "Monsters"},
+		{"treasure", "Treasure", "Treasures"},
+		{"negotiation", "Negotiation", "Negotiations"},
+		{"dice", "Dice", "Dice"},
+	}
+	for _, tc := range tests {
+		out := ruleCard("", "", "term.md", "Term", tc.dir)
+		if !strings.Contains(out, `<div class="sc-card__type">`+tc.label+`</div>`) {
+			t.Errorf("ruleCard(%q): want type label %q, got:\n%s", tc.dir, tc.label, out)
+		}
+		if got := dirToTitle(tc.dir); got != tc.title {
+			t.Errorf("dirToTitle(%q) = %q, want %q", tc.dir, got, tc.title)
+		}
 	}
 }
 

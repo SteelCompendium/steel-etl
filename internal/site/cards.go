@@ -684,8 +684,10 @@ func projectCard(fm, body, file, name string) string {
 // "Dice", "Combat") + the term name + the first prose line of its definition.
 // Rule pages carry no structured fields beyond name/scc/type, so the blurb is
 // the only body content — a generous cap keeps short definitions whole.
+// The label uses fileToTitle, not dirToTitle: a tile names one rule's group in
+// the singular, while typeTitles holds the plural page titles.
 func ruleCard(fm, body, file, name, groupDir string) string {
-	return card(file, "rule", dirToTitle(groupDir), name, blurbBlock(bodyBlurb(body, 200)))
+	return card(file, "rule", fileToTitle(groupDir), name, blurbBlock(bodyBlurb(body, 200)))
 }
 
 // ── shared builders ─────────────────────────────────────────────────────────

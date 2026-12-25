@@ -117,7 +117,8 @@ Site builder entry point: maps ETL output to the MkDocs structure. Key mechanics
 Rich `.sc-card` index cards for Browse-tab type indexes (kit, class, ancestry, career,
 treasure, perk, title, complication, culture, condition, skill, movement, negotiation,
 `god`, `project`, plus `rule` glossary-term leaves under `rule/<group>/`, labelled by
-their topic group) — the `richCardTypes` set, each with a dedicated `*Card` builder +
+their topic group, title-cased from the directory name, not the plural `typeTitles`
+heading) — the `richCardTypes` set, each with a dedicated `*Card` builder +
 shared `card()`/`crestSVG`/`iconPaths`. `buildCardsContent`'s switch also routes the
 bestiary leaves (`statblock`/`dynamic-terrain`/`retainer` — `cardFor` dispatches to
 `bestiary_cards.go`).
