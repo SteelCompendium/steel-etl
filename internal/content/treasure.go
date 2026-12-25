@@ -61,8 +61,8 @@ func (p *TreasureParser) Parse(ctx *context.ContextStack, section *parser.Sectio
 
 	// Extract project-related fields. Source label is "Item Prerequisite" /
 	// "Project Source" (not the bare "Prerequisite" / "Source" perks use) —
-	// see e.g. "**Item Prerequisite:** … **Project Source:** …" in the
-	// Beastheart and Heroes books.
+	// see e.g. the "**Item Prerequisite:** …" and "**Project Source:** …"
+	// paragraphs in the Beastheart and Heroes books.
 	if v := extractField(body, "Item Prerequisite"); v != "" {
 		fm["item_prerequisite"] = v
 	}

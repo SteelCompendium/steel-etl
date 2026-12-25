@@ -71,11 +71,11 @@ func (p *PerkParser) Parse(ctx *context.ContextStack, section *parser.Section) (
 // value keeps any links it carries (class potency, treasure effect, perk
 // prerequisite all reference SCC codes that must survive into the data output).
 //
-// Some source lines pack several "**Label:** value" pairs onto one physical
-// line (e.g. Beastheart treasures: "**Item Prerequisite:** … **Project
-// Source:** … **Project Roll Characteristic:** …"). Each field's value must
-// stop at the next label's opening "**", not run to the end of the line — see
-// extractLineFields.
+// One physical line may hold several "**Label:** value" pairs, e.g.
+// "**Item Prerequisite:** … **Project Source:** …". The books write each
+// treasure project field as its own paragraph, but the shape is still accepted:
+// each field's value must stop at the next label's opening "**", not run to the
+// end of the line — see extractLineFields.
 func extractField(body, fieldName string) string {
 	for _, line := range strings.Split(body, "\n") {
 		if v, ok := extractLineFields(line)[fieldName]; ok {

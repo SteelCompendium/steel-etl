@@ -124,10 +124,11 @@ func TestHeadingName(t *testing.T) {
 }
 
 func TestExtractField_MultipleLabelsOnSameLine(t *testing.T) {
-	// Beastheart treasures often run several **Label:** fields together on one
-	// source line (e.g. "Precious Collar"), unlike the one-field-per-line
-	// convention used elsewhere. extractField must stop each field's value at
-	// the next label boundary rather than swallowing the rest of the line.
+	// Several **Label:** fields can share one source line (the Beastheart
+	// "Precious Collar" was once written that way), unlike the one-field-per-line
+	// convention of the books' project fields. extractField must stop each
+	// field's value at the next label boundary rather than swallowing the rest of
+	// the line.
 	body := "**Item Prerequisite:** One collar worn by a royal pet **Project Source:** Texts or lore in Vaslorian **Project Roll Characteristic:** Reason or Intuition"
 
 	tests := []struct {
@@ -146,7 +147,7 @@ func TestExtractField_MultipleLabelsOnSameLine(t *testing.T) {
 }
 
 func TestExtractField_MultipleLabels_KeywordsAndPrerequisite(t *testing.T) {
-	// "Longclaw": Keywords and Item Prerequisite share a line.
+	// Keywords and Item Prerequisite on one line, as "Longclaw" once had them.
 	body := "**Keywords:** Magic, Medium Weapon **Item Prerequisite:** The claws of a dragon"
 	if got := extractField(body, "Keywords"); got != "Magic, Medium Weapon" {
 		t.Errorf("extractField(Keywords) = %q, want %q", got, "Magic, Medium Weapon")

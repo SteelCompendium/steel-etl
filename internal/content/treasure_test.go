@@ -146,8 +146,8 @@ func TestTreasureParser_ItemPrerequisiteAndProjectSource(t *testing.T) {
 }
 
 func TestTreasureParser_ItemPrerequisiteAndProjectSource_SameLine(t *testing.T) {
-	// Beastheart's "Precious Collar": Item Prerequisite, Project Source, and
-	// Project Roll Characteristic all share one source line.
+	// Item Prerequisite, Project Source, and Project Roll Characteristic on one
+	// source line, as Beastheart's "Precious Collar" was once written.
 	p := &TreasureParser{}
 	ctx := context.NewContextStack(nil)
 
