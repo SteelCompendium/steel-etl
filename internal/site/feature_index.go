@@ -593,10 +593,18 @@ func costPrevHTML(cost string) string {
 	return html.EscapeString(cost)
 }
 
-// boldNums escapes text and wraps bare integers in <b> — matching the JS md()
+// boldNums escapes text and wraps its integers in <b> — matching the JS md()
 // helper's treatment of "Ranged **10**" without needing the markers in data.
+// It finds the numbers before escaping: an escaped apostrophe (&#39;) holds
+// digits, and bolding those breaks the entity (SC-785).
 func boldNums(s string) string {
-	return prevDigitRe.ReplaceAllString(html.EscapeString(s), "<b>$0</b>")
+	var b strings.Builder
+	last := 0
+	for _, m := range prevDigitRe.FindAllStringIndex(s, -1) {
+		b.WriteString(html.EscapeString(s[last:m[0]]) + "<b>" + s[m[0]:m[1]] + "</b>")
+		last = m[1]
+	}
+	return b.String() + html.EscapeString(s[last:])
 }
 
 // ── trait flavor / grants, parsed from the rendered .sc-trait HTML body ───────

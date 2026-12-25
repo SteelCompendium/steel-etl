@@ -735,3 +735,27 @@ func TestExtractPreviewItem_ActionLabel(t *testing.T) {
 		}
 	}
 }
+
+// SC-785: the list card bolds the numbers of the distance itself, not the digits
+// of the entity an escaped character turns into (an apostrophe is &#39;).
+func TestBoldNums(t *testing.T) {
+	cases := []struct{ in, want string }{
+		{"Ranged 10", "Ranged <b>10</b>"},
+		{"Summoner's Range", "Summoner&#39;s Range"},
+		{"Melee 1 or Summoner's Range", "Melee <b>1</b> or Summoner&#39;s Range"},
+		{"5 burst & <2 squares", "<b>5</b> burst &amp; &lt;<b>2</b> squares"},
+	}
+	for _, c := range cases {
+		if got := boldNums(c.in); got != c.want {
+			t.Errorf("boldNums(%q) = %q, want %q", c.in, got, c.want)
+		}
+	}
+}
+
+func TestAbilityPrev_DistanceWithApostrophe(t *testing.T) {
+	got := renderAbilityPrev(browseItem{Kind: "ability", Name: "Call Forth", Distance: "Summoner's Range", Href: "x/"}, false)
+	want := `<span class="l">distance</span><span class="v">Summoner&#39;s Range</span>`
+	if !strings.Contains(got, want) {
+		t.Errorf("missing %q in:\n%s", want, got)
+	}
+}
