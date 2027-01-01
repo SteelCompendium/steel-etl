@@ -18365,7 +18365,7 @@ You wear light armor and wield a shield and a light weapon.
 <!-- @type: ability | @subtype: signature -->
 ###### Raider's Awe
 
-*You execute a brutal strike that leaves your foe reeling. (Previously known as "Shock and Awe")*
+*You execute a brutal strike that leaves your foe reeling.*
 
 | **[Melee](scc.v1:mcdm.heroes.v1/rule.combat/melee), [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged), [Strike](scc.v1:mcdm.heroes.v1/rule.combat/strike), Weapon** |     **Main action** |
 |-----------------------------------|--------------------:|
@@ -24193,11 +24193,11 @@ Enterprising mages within various thieves' guilds have developed variations of t
 
 **Noxious Cloud:** Filled with a green or putrid yellow haze, this sphere spreads a choking, foul-smelling mist when broken. Each creature who enters the cloud for the first time in a [combat round](scc.v1:mcdm.heroes.v1/rule.combat/combat-round) or starts their turn there takes 5 poison damage. Additionally, any creature is [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) while in the fog.
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An ounce of undead flesh.
+**Additional [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** An ounce of undead flesh.
 
 **Thunderhead Cloud:** Small lightning bolts arc around the black cloud in this sphere, which creates a 3 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) of cloud and lightning when broken. Each creature who enters the cloud for the first time in a [combat round](scc.v1:mcdm.heroes.v1/rule.combat/combat-round) or starts their turn there takes 5 lightning damage. Additionally, any creature is [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) while in the cloud.
 
-**[Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A spool of copper wire.
+**Additional [Item Prerequisite](scc.v1:mcdm.heroes.v1/rule.downtime/item-prerequisite):** A spool of copper wire.
 
 <!-- @type: treasure -->
 ##### Professor Veratismo's Quaff 'n Huff Snuff
