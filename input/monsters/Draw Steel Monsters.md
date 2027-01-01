@@ -1518,7 +1518,7 @@ Additional rules cover a monster's characteristics and additional modifications 
 
 "Lord Alvaro, according to the broadsheets, there are many new churches in Vasloria dedicated to 'Saint' Ajax. Do you believe this is part of his grand strategy? Thank you, my lord."
 
-"That's Mortum's doing, I'm sure of it. Mortum was a great believer in the power of religion as a tool to manipulate societies. If Jack's given it any thought at all, he'd see it as a sound strategy for his plan to return as, not just the protector, but the *savior* of the land. I suspect if Mortum hadn't pushed the idea, Jack would have thought of it sooner or later. The Pharoah of Khemhara commands *enormous* power, more than any political leader in all Orden, because uniquely he is both head of state and the chief religious officer. Even the emperors of Caelila didn't think of that. Next question."
+"That's Mortum's doing, I'm sure of it. Mortum was a great believer in the power of religion as a tool to manipulate societies. If Jack's given it any thought at all, he'd see it as a sound strategy for his plan to return as, not just the protector, but the *savior* of the land. I suspect if Mortum hadn't pushed the idea, Jack would have thought of it sooner or later. The Pharaoh of Khemhara commands *enormous* power, more than any political leader in all Orden, because uniquely he is both head of state and the chief religious officer. Even the emperors of Caelila didn't think of that. Next question."
 
 "Thank you. Lord Alvaro, *if* Ajax is trying to conquer the world... do you think he will succeed?"
 
