@@ -5489,7 +5489,7 @@ You have the following ability.
 > 
 > *You project an illusory [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) that makes you and allies harder to notice.*
 > 
-> | **Area, Magic** |                          **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
+> | **Magic**       |                          **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-----------------|--------------------------------------:|
 > | **📏 3 [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura)**   | **🎯 Self and each ally in the area** |
 > 
@@ -7195,7 +7195,7 @@ You have the following ability.
 > 
 > *You project an illusory [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura) that makes you and allies harder to notice.*
 > 
-> | **Area, Magic** |                         **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)**  |
+> | **Magic**       |                         **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)**  |
 > |-----------------|--------------------------------------:|
 > | **📏 3 [aura](scc.v1:mcdm.heroes.v1/rule.combat/aura)**   | **🎯 Self and each ally in the area** |
 > 
@@ -9090,6 +9090,8 @@ Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) f
 > - **≤11:** 9 + R corruption damage
 > - **12-16:** 10 + R corruption damage; the target has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) only to creatures and objects within 4 squares of them until the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn)
 > - **17+:** 15 + R corruption damage; the target has [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) only to [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) creatures and objects until the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn)
+> 
+> **Persistent 1:** The target's limited [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) lasts until the start of your next [turn](scc.v1:mcdm.heroes.v1/rule.combat/turn).
 
 <!-- @type: ability | @cost: 9 Essence -->
 > ###### Web of All That's Come Before (9 Essence)
@@ -9135,7 +9137,7 @@ You can spend 10 uninterrupted minutes to create a freeform magic spell for a va
 <!-- @type: feature -->
 #### New 9-Essence Ability
 
-Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) from the following options, each of which costs 9 essence to use. Alternatively, you can choose one of the 9-assence abilities you didn't select at 5th level (see 5th-Level Features).
+Choose one [heroic ability](scc.v1:mcdm.heroes.v1/rule.general/heroic-ability) from the following options, each of which costs 9 essence to use. Alternatively, you can choose one of the 9-essence abilities you didn't select at 5th level (see 5th-Level Features).
 
 <!-- @type: ability | @cost: 9 Essence -->
 > ###### Luminous Champion Aloft (9 Essence)
@@ -12999,7 +13001,7 @@ Choose one of the following abilities.
 >
 > | **Area, Magic, [Ranged](scc.v1:mcdm.heroes.v1/rule.combat/ranged)** |                     **[Maneuver](scc.v1:mcdm.heroes.v1/rule.combat/turn)** |
 > |-------------------------|---------------------------------:|
-> | **📏 3 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) within 10** | **🎯 Each creature in the area** |
+> | **📏 3 [cube](scc.v1:mcdm.heroes.v1/rule.combat/cube) within 10** | **🎯 Each enemy in the area** |
 >
 > **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility):**
 >
@@ -21637,7 +21639,7 @@ While you climb or ride a creature, you gain an [edge](scc.v1:mcdm.heroes.v1/rul
 
 **[Power Roll](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) + [Might](scc.v1:mcdm.heroes.v1/rule.character/might) or [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility):**
 
-- **≤11:** You fall off the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice, taking falling damage and landing [prone](scc.v1:mcdm.heroes.v1/condition/prone) as usual (see Falling below).
+- **≤11:** You fall off the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice, taking falling damage and landing [prone](scc.v1:mcdm.heroes.v1/condition/prone) as usual.
 - **12-16:** You slide down the creature into an unoccupied [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) space of your choice and don't land [prone](scc.v1:mcdm.heroes.v1/condition/prone).
 - **17+:** You continue to hold on to the creature.
 
@@ -21693,7 +21695,7 @@ When a creature [teleports](scc.v1:mcdm.heroes.v1/movement/teleport), they move 
 
 When a creature falls 2 or more squares and lands on the ground, they take 2 damage for each square they fall (to a maximum of 50 damage) and land [prone](scc.v1:mcdm.heroes.v1/condition/prone). A creature who falls can reduce the effective height of the fall by a number of squares equal to their [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility) score (to a minimum of 0). Falling into liquid that is 1 square or more deep reduces the effective height of a fall by 4 squares (to a minimum of 0).
 
-Falling is not [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), but being force moved downward is considered falling. Movement from falling doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) (see [Opportunity Attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack) below).
+Falling is not [forced movement](scc.v1:mcdm.heroes.v1/movement/forced-movement), but being force moved downward is considered falling. Movement from falling doesn't provoke [opportunity attacks](scc.v1:mcdm.heroes.v1/rule.combat/opportunity-attack).
 
 ##### Falling Onto Another Creature
 
@@ -21949,7 +21951,7 @@ You can convert your main action into a maneuver or a move action, allowing you 
 <!-- @type: feature | @id: charge -->
 #### Charge
 
-When a creature takes the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action, they move up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) in a straight line, then make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) (see [Free Strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) below) against a target when they end their move. If the creature has an ability with the Charge keyword, they can use that ability against the target instead of a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
+When a creature takes the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action, they move up to their [speed](scc.v1:mcdm.heroes.v1/rule.character/speed) in a straight line without jumping, then make a [melee](scc.v1:mcdm.heroes.v1/rule.combat/melee) [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) (see [Free Strikes](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike) below) against a target when they end their move. If the creature has an ability with the Charge keyword, they can use that ability against the target instead of a [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
 
 A creature can't move through [difficult terrain](scc.v1:mcdm.heroes.v1/movement/difficult-terrain) or [shift](scc.v1:mcdm.heroes.v1/movement/shifting) when they charge. They can [fly](scc.v1:mcdm.heroes.v1/movement/fly) or [burrow](scc.v1:mcdm.heroes.v1/movement/burrow) as part of the [Charge](scc.v1:mcdm.heroes.v1/feature.common.main-actions/charge) main action if they have that movement available to them, but they can't climb or swim while charging unless they can automatically use that movement at full [speed](scc.v1:mcdm.heroes.v1/rule.character/speed).
 
@@ -22583,7 +22585,7 @@ The higher an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)'s Impression score, 
 
 If a hero has enough [Renown](scc.v1:mcdm.heroes.v1/rule.resource/renown) for their score to influence an [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) during negotiation, the Director decides if the hero is famous or infamous to the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc). If the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) appreciates a character's deeds and views them as a hero who makes the world a better place, that hero is famous to them. If the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc) believes the hero's accomplishments make the world worse and views them as an enemy, the hero is infamous to the [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc).
 
-###### NPCs and Impresion Table
+###### NPCs and Impression Table
 
 | Impression | Example [NPC](scc.v1:mcdm.heroes.v1/rule.general/npc)                                                 |
 |------------|-------------------------------------------------------------|
@@ -22679,7 +22681,7 @@ Zola is neutral toward the heroes when the negotiation begins. She knows them on
 >
 > **Protection:** The members of the Clock are the only family Zola's ever known. The guild's motto is "The Clock is always ticking," because they're always planning the next job and their ever-richer future. Zola doesn't want to be the guild's last master.
 >
-> ###### Pitfall
+> ###### Pitfalls
 >
 > **Higher Authority:** Zola has no interest in serving anyone other than herself, and she scoffs at the suggestion of taking orders.
 >
@@ -22836,7 +22838,7 @@ Many downtime projects have one or more special items you must possess or obtain
 
 To start a downtime project, you must have access to specific lore detailing how the project is to be undertaken. This can take the form of written information (a book, scroll, schematic, and so forth), an expert tutor with wisdom to share, a master artisan with skills to teach, a [supernatural](scc.v1:mcdm.heroes.v1/rule.general/supernatural) manifestation of the project's scope and secrets, or any other form of the Director's determination. This project-focused lore is referred to as a project source. Not only do you need project sources to start a downtime project, but you must have access to those sources whenever you make a [project roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) for that particular project (see [Project Roll](scc.v1:mcdm.heroes.v1/rule.downtime/project-roll) below).
 
-Some project sources are relatively easy to find. Building a castle doesn't require tomes filled with ancient lore, but it's also not something every stonemason knows how to do. However, the location of the tomb of Ashrya, the mummified protector of one hundred slumbering sorcerer-sovereigns, might exist only in a single tome that requires an accompanying adventure to unearth.
+Some project sources are relatively easy to find. Building a castle doesn't require tomes filled with ancient lore, but it's also not something every stonemason knows how to do. However, the location of the tomb of Ashyra, the mummified protector of one hundred slumbering sorcerer-sovereigns, might exist only in a single tome that requires an accompanying adventure to unearth.
 
 The language with which project sources are set down or can be shared is chosen by the Director. The sample projects below have suggestions using languages in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden) (see that section in Chapter 4: [Background](scc.v1:mcdm.heroes.v1/chapter/background)), though you might be able to find a version of a source in other languages as well.
 
@@ -23835,7 +23837,7 @@ Whether for sustenance, relaxation, or bragging rights, you've gone fishing, pro
 | 6   | While fishing, the hero is energized by fond memories of their life up to that point. They gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [Presence](scc.v1:mcdm.heroes.v1/rule.character/presence) [tests](scc.v1:mcdm.heroes.v1/rule.test/test) until the end of their next [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | 7   | The hero reaches a new fishing milestone, gaining the following title and benefit.<br/>**Master of Reels:** Whenever you deal damage to a target who is 2 or more squares away from you and that target isn't also [force moved](scc.v1:mcdm.heroes.v1/movement/forced-movement), you can [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) the target a number of squares equal to your [Agility](scc.v1:mcdm.heroes.v1/rule.character/agility), [Reason](scc.v1:mcdm.heroes.v1/rule.character/reason), or [Intuition](scc.v1:mcdm.heroes.v1/rule.character/intuition) score (your choice).                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 8   | While fishing, the hero engages in relaxing meditation that grants an automatic breakthrough on another project they're working on. Alternatively, they gain insight that grants an automatic breakthrough on another hero's project of their choice.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 9   | While fishing, the hero is pulled into the water by an ancient fish and must make a hard [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test). On a success, the hero reels in a humongous fish worth 100 points. On a failure, they end the current [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) with 1 fewer [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries) than usual. On a success with a complication, the hero obtains both outcomes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 9   | While fishing, the hero is pulled into the water by an ancient fish and must make a medium [Might](scc.v1:mcdm.heroes.v1/rule.character/might) [test](scc.v1:mcdm.heroes.v1/rule.test/test). On a success, the hero reels in a humongous fish worth 100 points. On a failure, they end the current [respite](scc.v1:mcdm.heroes.v1/rule.resource/respite) with 1 fewer [Recoveries](scc.v1:mcdm.heroes.v1/rule.health/recoveries) than usual. On a success with a complication, the hero obtains both outcomes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 10  | While fishing, the hero notes what appears to be an underwater cavern. If the cavern is explored, it reveals a treasure of the Director's choice guarded by a [revenant](scc.v1:mcdm.heroes.v1/ancestry/revenant) knight fulfilling their duty until their captain returns.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 <!-- @type: project -->
@@ -24372,13 +24374,13 @@ A creature with a willing soul returns to life at the end of the [respite](scc.v
 
 **Project Goal:** 90
 
-**Effect:** As a maneuver, you snap this wand in half, letting you vertically [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) one object or creature of [size](scc.v1:mcdm.heroes.v1/rule.character/size) 3 or less a number of squares based on that target's [size](scc.v1:mcdm.heroes.v1/rule.character/size):
+**Effect:** As a maneuver, you snap this wand in half, letting you vertically [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) one object or creature of [size](scc.v1:mcdm.heroes.v1/rule.character/size) 3 or less within your [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect) a number of squares based on that target's [size](scc.v1:mcdm.heroes.v1/rule.character/size):
 
 - **[Size](scc.v1:mcdm.heroes.v1/rule.character/size) 1L or smaller:** vertical [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) 6
 - **[Size](scc.v1:mcdm.heroes.v1/rule.character/size) 2:** vertical [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) 3
 - **[Size](scc.v1:mcdm.heroes.v1/rule.character/size) 3:** vertical [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) 1
 
-If you [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) a [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1T object [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you, you can catch it. This treasure can affect any target within [line of effect](scc.v1:mcdm.heroes.v1/rule.combat/line-of-effect).
+If you [pull](scc.v1:mcdm.heroes.v1/movement/forced-movement) a [size](scc.v1:mcdm.heroes.v1/rule.character/size) 1T object [adjacent](scc.v1:mcdm.heroes.v1/rule.combat/adjacent) to you, you can catch it.
 
 <!-- @type: treasure -->
 ##### Vial of Ethereal Attack
@@ -24487,7 +24489,7 @@ At the start of each of your [turns](scc.v1:mcdm.heroes.v1/rule.combat/turn), ea
 
 **Project Goal:** 180
 
-**Effect:** When you drink this potion as a maneuver, you gain a tenacious will to cling to life for 24 hours. If you are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying) during this time, you don't die until you reach the negative of your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) maximum rather than your [winded](scc.v1:mcdm.heroes.v1/rule.health/winded) value. Additionally, while you are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you gain on [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) and you take half the damage dealt by the [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). Once the potion's magic is triggered, it ends when you are no longer [dying](scc.v1:mcdm.heroes.v1/rule.health/dying).
+**Effect:** When you drink this potion as a maneuver, you gain a tenacious will to cling to life for 24 hours. If you are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying) during this time, you don't die until you reach the negative of your [Stamina](scc.v1:mcdm.heroes.v1/rule.health/stamina) maximum rather than your [winded](scc.v1:mcdm.heroes.v1/rule.health/winded) value. Additionally, while you are [dying](scc.v1:mcdm.heroes.v1/rule.health/dying), you gain an [edge](scc.v1:mcdm.heroes.v1/rule.dice/edge) on [power rolls](scc.v1:mcdm.heroes.v1/rule.dice/power-roll) and you take half the damage dealt by the [bleeding](scc.v1:mcdm.heroes.v1/condition/bleeding) [condition](scc.v1:mcdm.heroes.v1/rule.combat/condition). Once the potion's magic is triggered, it ends when you are no longer [dying](scc.v1:mcdm.heroes.v1/rule.health/dying).
 
 <!-- @type: treasure -->
 ##### Timesplitter
@@ -27369,7 +27371,7 @@ Valak-koth teaches bravery in the face of the unknown, the virtue of curiosity, 
 
 Stakros the Engineer, the Machine Mind, the Operator, founder of the Order of Fabrication.
 
-Stakros it was—*not* a steel [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf)—who forged the first strife-engine, a great war-walker manned by thirty [dwarves](scc.v1:mcdm.heroes.v1/ancestry/dwarf). At the battle of Kalas Mithral, the war-walker grappled with the legion of yllindyr the star elves summoned to defeat the walls of the steel [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) capital.
+Stakros it was—*not* a steel [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf)—who forged the first strife-engine, a great war-walker manned by thirty [dwarves](scc.v1:mcdm.heroes.v1/ancestry/dwarf). At the battle of Kalas Valiar, the war-walker grappled with the legion of yllindyr the star elves summoned to defeat the walls of the steel [dwarf](scc.v1:mcdm.heroes.v1/ancestry/dwarf) capital.
 
 After the war, Stakros turned his talents to peaceful pursuits. He forged the first magma diver, designed to withstand enormous temperatures and pressures, all the while protecting the operator within. Inside his marvel Stakros personally dove into the great volcano Oxor-myr, returning with marvelous ores never before seen in [Orden](scc.v1:mcdm.heroes.v1/rule.world/orden). His design soon evolved into a variety of armored frames to suit a variety of purposes.
 
@@ -27467,7 +27469,7 @@ At the moment of his death, when the god-caller rang the bell of souls officiall
 
 She snatched her tribe's oriflamme from her father's dead hands... and ran. For many leagues she ran and the tales of the creatures—manticores, griffins, chimeras—who barred her passage passed into legend. [Orc](scc.v1:mcdm.heroes.v1/ancestry/orc) children still delight at the tricks and wordplay Khravila employed to thwart the beasts, avoid fighting, and continue her epic run.
 
-Less than five hours after her father died, Khravila arrived at the Astragalus Court, forty leagues from home and while many elements of her legend are certainly mythical, the time and distance are well attested. Khravila held forth the oriflamme and announced that, should the elves continue their assault on the [humans](scc.v1:mcdm.heroes.v1/ancestry/human), there would be war between them and her tribe. "Chose quickly," she said. "My people are right behind me, and eager for battle." They could not have known she was bluffing.
+Less than five hours after her father died, Khravila arrived at the Astragalus Court, forty leagues from home and while many elements of her legend are certainly mythical, the time and distance are well attested. Khravila held forth the oriflamme and announced that, should the elves continue their assault on the [humans](scc.v1:mcdm.heroes.v1/ancestry/human), there would be war between them and her tribe. "Choose quickly," she said. "My people are right behind me, and eager for battle." They could not have known she was bluffing.
 
 The elves called off their attacks and Khravila brokered peace between them and the [humans](scc.v1:mcdm.heroes.v1/ancestry/human). When her brother arrived with their kin folk some hours later—itself an impressive feat—Khravila handed him the oriflamme, and collapsed, dead. It was Khravila the chieftain who ran. It was Khravila the Unstoppable who died, a legendary [orc](scc.v1:mcdm.heroes.v1/ancestry/orc) hero.
 
@@ -27947,7 +27949,7 @@ With a flash of certain insight, Eseld understood the riddle. She took a dagger 
 
 In that moment was Eseld made a [saint](scc.v1:mcdm.heroes.v1/rule.world/saint) of Cyrvis.
 
-Filled with sorcerous power, Eseld no long sought mastery of the Tower of Enchantment, returning instead to the hidden Tower of Blood, restoring it to its former glory—there to start her own cult. Eventually Eseld was overthrown by the Darkling Shades, her own cadre of elite sorceresses who pass on her lore to this day.
+Filled with sorcerous power, Eseld no longer sought mastery of the Tower of Enchantment, returning instead to the hidden Tower of Blood, restoring it to its former glory—there to start her own cult. Eventually Eseld was overthrown by the Darkling Shades, her own cadre of elite sorceresses who pass on her lore to this day.
 
 Eseld teaches that spite is a virtue. Only fools follow rules, and sorcery is a route to ultimate power.
 
