@@ -2617,7 +2617,7 @@ The Example Animals table breaks out a number of animals using this notation. Se
 >
 > - **≤11:** 7 damage
 > - **12-16:** 10 damage; M < 1 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 13 damage; M < 1 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 13 damage; M < 2 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
 > 👤 **Ready to Strike**
 >
@@ -2660,7 +2660,7 @@ The Example Animals table breaks out a number of animals using this notation. Se
 >
 > - **≤11:** 7 damage
 > - **12-16:** 11 damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 1; M < 1 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
-> - **17+:** 14 damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 2; M < 1 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
+> - **17+:** 14 damage; [push](scc.v1:mcdm.heroes.v1/movement/forced-movement) 2; M < 2 [prone](scc.v1:mcdm.heroes.v1/condition/prone)
 
 > ❇️ **Wild Swing**
 >
@@ -2914,7 +2914,7 @@ At the start of an ashen hoarder's turn, you can spend Malice to activate one of
 |:-----------------:|:----------------------:|:------------------:|:---------------------:|:------------------------:|
 |   **3**<br>Size   |     **8**<br>Speed     | **350**<br>Stamina |  **3**<br>Stability   |   **6**<br>Free Strike   |
 | **-**<br>Immunity | **Burrow**<br>Movement |         -          | **-**<br>With Captain |  **Holy 5**<br>Weakness  |
-|  **+4**<br>Might  |   **-1**<br>Agility    |  **-2**<br>Reason  |  **+0**<br>Intuition  |    **-5**<br>Presence    |
+|  **+4**<br>Might  |   **-2**<br>Agility    |  **-2**<br>Reason  |  **+0**<br>Intuition  |    **-5**<br>Presence    |
 
 > ☠️ **Solo Monster**
 >
@@ -5964,8 +5964,8 @@ At the start of any devil's turn, you can spend [Malice](scc.v1:mcdm.monsters.v1
 |    Devil, Infernal     |          -          |      Level 6       |        Leader         |        EV 32         |
 |:----------------------:|:-------------------:|:------------------:|:---------------------:|:--------------------:|
 |     **1M**<br>Size     |   **7**<br>Speed    | **181**<br>Stamina |  **2**<br>Stability   | **6**<br>Free Strike |
-| **Fire 5**<br>Immunity | **Fly**<br>Movement |         -          | **-**<br>With Captain |  **-**<br>Weakness   |
-|    **+1**<br>Might     |  **+3**<br>Agility  |  **+0**<br>Reason  |  **+1**<br>Intuition  |  **+2**<br>Presence  |
+| **Fire 8**<br>Immunity | **Fly**<br>Movement |         -          | **-**<br>With Captain |  **-**<br>Weakness   |
+|    **+1**<br>Might     |  **+3**<br>Agility  |  **+2**<br>Reason  |  **+1**<br>Intuition  |  **+4**<br>Presence  |
 
 > 🏹 **Infernal Decree (Signature Ability)**
 >
@@ -15429,12 +15429,6 @@ At the start of a medusa's turn, you can spend Malice to activate one of the fol
 > | **Area, Magic** |          **-** |
 > |-----------------|---------------:|
 > | **📏 10 burst** | **🎯 Special** |
->
-> **Power Roll + 4:**
->
-> - **≤11:** 8 acid damage; P < 3 [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
-> - **12-16:** 13 acid damage; P < 4 [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
-> - **17+:** 17 acid damage; P < 5 [weakened](scc.v1:mcdm.heroes.v1/condition/weakened) (save ends)
 >
 > **Effect:** As a free triggered action, each stone statue and creature [restrained](scc.v1:mcdm.heroes.v1/condition/restrained) or [slowed](scc.v1:mcdm.heroes.v1/condition/slowed) by Petrify within distance moves up to their speed and uses a [signature ability](scc.v1:mcdm.heroes.v1/rule.combat/signature-ability) that gains an edge, targeting an enemy of the medusa's choice. A stone statue without its own statistics has speed 5 and uses the medusa's [free strike](scc.v1:mcdm.heroes.v1/feature.common.main-actions/free-strike).
 
